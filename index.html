@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hafıza — Turkish SRS</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6e1f2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Hafıza">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+/* fonts: fully self-contained, no network needed (works offline on iPad) */
+
+:root{
+  --serif:'New York',ui-serif,Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --ink:#1a1410;
+  --paper:#f4ece0;
+  --paper2:#ebe0cf;
+  --burg:#6e1f2a;
+  --burg-d:#511620;
+  --gold:#b5832e;
+  --teal:#2f5d57;
+  --line:#cbbca3;
+  --shadow:rgba(40,25,15,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(181,131,46,.07), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(110,31,42,.06), transparent 45%);
+  color:var(--ink);
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:24px 16px 60px;
+}
+.wrap{width:100%;max-width:620px}
+
+header{text-align:center;margin-bottom:22px}
+.kicker{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--burg);font-weight:600}
+h1{font-family:var(--serif);font-weight:900;font-size:46px;line-height:1;margin:4px 0 2px;letter-spacing:-.02em}
+.sub{font-size:13px;color:#7a6a55;font-style:italic;font-family:var(--serif)}
+
+.bar{
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+  margin:18px 0 22px;
+}
+.chip{
+  font-size:11px;padding:6px 12px;border-radius:30px;border:1px solid var(--line);
+  background:var(--paper2);color:#5a4d3c;cursor:pointer;transition:.15s;font-weight:500;
+}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--burg);color:#f4ece0;border-color:var(--burg)}
+
+.stats{display:flex;justify-content:center;gap:26px;margin-bottom:20px;font-size:12px;color:#7a6a55}
+.stats b{display:block;font-family:var(--serif);font-size:24px;color:var(--ink);font-weight:600}
+.stats .due b{color:var(--burg)}
+.stats .leechstat b{color:#9a3b3b}
+
+.card .leech{position:absolute;top:38px;left:50%;transform:translateX(-50%);
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#9a3b3b;font-weight:600}
+.card .prog{position:absolute;top:16px;left:18px;font-size:10px;color:#b3a489;letter-spacing:.1em}
+.frontrow{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.spk{background:var(--paper2);border:1px solid var(--line);border-radius:50%;
+  width:34px;height:34px;cursor:pointer;font-size:15px;line-height:1;transition:.13s;
+  display:inline-flex;align-items:center;justify-content:center;flex:none}
+.spk:hover{border-color:var(--gold);background:#fff}
+.spk.sm{width:26px;height:26px;font-size:12px;vertical-align:middle}
+.typed{margin-top:18px;width:100%;max-width:340px;padding:11px 14px;border:1px solid var(--line);
+  border-radius:10px;background:#fff;font-family:var(--serif);font-size:17px;text-align:center;
+  color:var(--ink);outline:none}
+.typed:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(181,131,46,.15)}
+.answerrow{display:flex;align-items:center;gap:8px;justify-content:center}
+.tf{margin-top:10px;font-size:13px;font-family:var(--sans)}
+.tf.ok{color:#3d6b4a;font-weight:600}
+.tf.no{color:#9a3b3b}
+
+.card{
+  position:relative;background:#fbf6ec;border:1px solid var(--line);
+  border-radius:18px;padding:46px 30px;min-height:300px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  box-shadow:0 18px 40px -22px var(--shadow), inset 0 1px 0 rgba(255,255,255,.6);
+  cursor:pointer;user-select:none;transition:transform .12s;
+}
+.card:active{transform:scale(.995)}
+.card .dom{position:absolute;top:16px;left:50%;transform:translateX(-50%);
+  font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.card .dir{position:absolute;top:16px;right:18px;font-size:10px;color:#b3a489;letter-spacing:.1em}
+.front{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.front.small{font-size:30px}
+.front.cloze{font-size:24px;line-height:1.4;font-weight:500;color:var(--teal)}
+.hint{margin-top:14px;font-size:12px;color:#a8977d;font-style:italic;font-family:var(--serif)}
+.back{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);width:100%;animation:fade .25s ease}
+.answer{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--burg)}
+.example{margin-top:14px;font-size:14px;color:#5a4d3c;line-height:1.5;font-style:italic}
+.example .tr{color:var(--teal);font-style:normal;font-weight:500}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+
+.tapline{text-align:center;font-size:11px;color:#a8977d;margin-top:14px;letter-spacing:.05em}
+
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px;animation:fade .25s}
+.grade{padding:12px 4px;border:none;border-radius:11px;cursor:pointer;font-family:inherit;
+  font-weight:600;font-size:13px;color:#fff;transition:.13s;display:flex;flex-direction:column;gap:2px;align-items:center}
+.grade small{font-size:9px;opacity:.8;font-weight:400}
+.grade:hover{transform:translateY(-2px)}
+.g0{background:#9a3b3b}.g1{background:#bd7a2e}.g2{background:var(--teal)}.g3{background:#3d6b4a}
+
+.done{text-align:center;padding:60px 20px}
+.done h2{font-family:var(--serif);font-size:30px;margin-bottom:8px}
+.done p{color:#7a6a55;font-size:14px}
+.done button{margin-top:22px;background:var(--burg);color:#f4ece0;border:none;padding:11px 24px;
+  border-radius:30px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600}
+
+footer{margin-top:26px;font-size:11px;color:#b3a489;text-align:center}
+footer a{color:var(--burg);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Aralıklı Tekrar · Spaced Repetition</div>
+    <h1>Hafıza</h1>
+    <div class="sub">survival & discussion Turkish, B1–B2</div>
+  </header>
+
+  <div class="bar" id="bar"></div>
+
+  <div class="stats">
+    <div class="due"><b id="sDue">0</b>due now</div>
+    <div><b id="sNew">0</b>unseen</div>
+    <div><b id="sLearn">0</b>learned</div>
+    <div class="leechstat"><b id="sLeech">0</b>leeches</div>
+  </div>
+
+  <div id="stage"></div>
+
+  <footer>
+    Progress saved in this browser. <a id="reset">Reset all progress</a>
+  </footer>
+</div>
+
+<script>
+/* ---------- DECK ----------
+   dir is chosen adaptively: new/young cards = TR→EN (recognition),
+   matured cards flip to EN→TR (production).            */
+const DECK = [
+// ---- SURVIVAL: bureaucracy / housing ----
+{d:"Bürokrasi",tr:"ikamet izni",en:"residence permit",ex:["İkamet iznimi yeniletmem gerekiyor.","I need to renew my residence permit."]},
+{d:"Bürokrasi",tr:"randevu almak",en:"to make an appointment",ex:["Vergi dairesinden randevu aldım.","I got an appointment at the tax office."]},
+{d:"Bürokrasi",tr:"vergi numarası",en:"tax number",ex:["Hesap açmak için vergi numarası lazım.","You need a tax number to open an account."]},
+{d:"Bürokrasi",tr:"tapu",en:"title deed",ex:["Tapu işlemleri uzun sürdü.","The title-deed process took a long time."]},
+{d:"Bürokrasi",tr:"kira sözleşmesi",en:"rental contract",ex:["Kira sözleşmesini imzaladık.","We signed the rental contract."]},
+{d:"Bürokrasi",tr:"aidat",en:"building maintenance fee",ex:["Aidat her ay artıyor.","The maintenance fee goes up every month."]},
+{d:"Bürokrasi",tr:"depozito",en:"deposit",ex:["Depozitoyu geri alabildim.","I managed to get the deposit back."]},
+{d:"Bürokrasi",tr:"fatura",en:"bill / invoice",ex:["Elektrik faturası bu ay çok yüksek.","The electric bill is very high this month."]},
+
+// ---- SURVIVAL: daily life / transit / shops ----
+{d:"Günlük",tr:"yetişmek",en:"to catch (a bus) / make it in time",ex:["Son vapura zor yetiştim.","I barely caught the last ferry."]},
+{d:"Günlük",tr:"aktarma yapmak",en:"to change/transfer (transit)",ex:["Kadıköy'de aktarma yapman gerekiyor.","You have to transfer at Kadıköy."]},
+{d:"Günlük",tr:"bozuk para",en:"loose change",ex:["Bozuk paran var mı?","Do you have any change?"]},
+{d:"Günlük",tr:"hesabı bölüşmek",en:"to split the bill",ex:["Hesabı bölüşelim mi?","Shall we split the bill?"]},
+{d:"Günlük",tr:"sıraya girmek",en:"to get in line",ex:["Herkes sıraya girdi.","Everyone got in line."]},
+{d:"Günlük",tr:"indirimde",en:"on sale",ex:["Bu ayakkabılar indirimdeydi.","These shoes were on sale."]},
+{d:"Günlük",tr:"pazarlık etmek",en:"to haggle / bargain",ex:["Pazarda pazarlık etmeyi öğrendim.","I learned to haggle at the market."]},
+{d:"Günlük",tr:"taze",en:"fresh",ex:["Balık bugün çok taze.","The fish is very fresh today."]},
+{d:"Günlük",tr:"söz vermek",en:"to promise",ex:["Geleceğine söz verdi.","She promised she'd come."]},
+{d:"Günlük",tr:"vazgeçmek",en:"to give up / change one's mind",ex:["Taşınmaktan vazgeçtim.","I gave up on moving."]},
+
+// ---- DISCUSSION: civic / society ----
+{d:"Tartışma",tr:"toplum",en:"society",ex:["Toplumun beklentileri değişiyor.","Society's expectations are changing."]},
+{d:"Tartışma",tr:"birey",en:"individual",ex:["Birey ve toplum arasındaki gerilim.","The tension between individual and society."]},
+{d:"Tartışma",tr:"eşitsizlik",en:"inequality",ex:["Gelir eşitsizliği artıyor.","Income inequality is rising."]},
+{d:"Tartışma",tr:"dayanışma",en:"solidarity",ex:["Komşular arasında dayanışma var.","There is solidarity among the neighbours."]},
+{d:"Tartışma",tr:"yurttaşlık",en:"citizenship",ex:["Yurttaşlık bir sorumluluktur.","Citizenship is a responsibility."]},
+{d:"Tartışma",tr:"özgürlük",en:"freedom",ex:["İfade özgürlüğü tartışılıyor.","Freedom of expression is being debated."]},
+{d:"Tartışma",tr:"hak",en:"right (entitlement)",ex:["Bu bizim hakkımız.","This is our right."]},
+{d:"Tartışma",tr:"sorumluluk",en:"responsibility",ex:["Sorumluluğu üstlenmek lazım.","One must take on the responsibility."]},
+{d:"Tartışma",tr:"adalet",en:"justice",ex:["Adalet herkes için olmalı.","Justice should be for everyone."]},
+{d:"Tartışma",tr:"kamusal alan",en:"public space/sphere",ex:["Kamusal alan herkese ait.","The public sphere belongs to everyone."]},
+{d:"Tartışma",tr:"göç",en:"migration",ex:["Şehre göç hızlandı.","Migration to the city has accelerated."]},
+{d:"Tartışma",tr:"kuşak",en:"generation",ex:["Yeni kuşak farklı düşünüyor.","The new generation thinks differently."]},
+
+// ---- DISCUSSION: argument & opinion (the connective tissue) ----
+{d:"İfade",tr:"katılmak",en:"to agree (with)",ex:["Sana katılıyorum.","I agree with you."]},
+{d:"İfade",tr:"katılmamak",en:"to disagree",ex:["Bu konuda sana katılmıyorum.","I disagree with you on this."]},
+{d:"İfade",tr:"savunmak",en:"to defend / argue for",ex:["Görüşünü iyi savundu.","She defended her view well."]},
+{d:"İfade",tr:"ileri sürmek",en:"to put forward (a claim)",ex:["İlginç bir fikir ileri sürdü.","He put forward an interesting idea."]},
+{d:"İfade",tr:"karşı çıkmak",en:"to object / oppose",ex:["Bu öneriye karşı çıkıyorum.","I object to this proposal."]},
+{d:"İfade",tr:"ölçüde",en:"to the extent that",ex:["Bir ölçüde haklısın.","You're right to an extent."]},
+{d:"İfade",tr:"bununla birlikte",en:"that said / nevertheless",ex:["Bununla birlikte, riskler var.","That said, there are risks."]},
+{d:"İfade",tr:"söz konusu",en:"in question / at issue",ex:["Söz konusu olan özgürlük.","What's at issue is freedom."]},
+{d:"İfade",tr:"açısından",en:"from the standpoint of",ex:["Ekonomi açısından mantıklı.","It makes sense from an economic standpoint."]},
+{d:"İfade",tr:"varsaymak",en:"to assume",ex:["Herkesin bildiğini varsaydım.","I assumed everyone knew."]},
+{d:"İfade",tr:"yanılmak",en:"to be mistaken",ex:["Galiba yanılmışım.","I think I was mistaken."]},
+{d:"İfade",tr:"abartmak",en:"to exaggerate",ex:["Bence biraz abartıyorsun.","I think you're exaggerating a bit."]},
+
+// ---- DISCUSSION: abstract / mind ----
+{d:"Soyut",tr:"farkındalık",en:"awareness",ex:["Toplumsal farkındalık arttı.","Social awareness has grown."]},
+{d:"Soyut",tr:"önyargı",en:"prejudice",ex:["Önyargılarımızı sorgulamalıyız.","We should question our prejudices."]},
+{d:"Soyut",tr:"algı",en:"perception",ex:["Algı gerçeklikten farklı olabilir.","Perception can differ from reality."]},
+{d:"Soyut",tr:"anlam",en:"meaning",ex:["Kelimenin anlamı bağlama göre değişir.","A word's meaning shifts with context."]},
+{d:"Soyut",tr:"değer",en:"value",ex:["Ortak değerlerimiz var.","We have shared values."]},
+{d:"Soyut",tr:"amaç",en:"aim / purpose",ex:["Asıl amaç neydi?","What was the real purpose?"]},
+{d:"Soyut",tr:"süreç",en:"process",ex:["Öğrenmek uzun bir süreç.","Learning is a long process."]},
+{d:"Soyut",tr:"etki",en:"effect / influence",ex:["Bunun büyük bir etkisi oldu.","This had a big effect."]},
+{d:"Soyut",tr:"çelişki",en:"contradiction",ex:["Söyledikleri arasında çelişki var.","There's a contradiction in what he said."]},
+{d:"Soyut",tr:"gerçeklik",en:"reality",ex:["Gerçeklikle yüzleşmek gerek.","One must face reality."]},
+
+// ==== B1 WORKHORSES (the real "phrasal verbs" of Turkish) ====
+// cloze blank is marked with the *word* — engine hides it in sentence
+// ---- Light verbs: noun + etmek/olmak/yapmak ----
+{d:"Birleşik Fiil",tr:"fark etmek",en:"to notice / realize",ex:["Hatamı çok geç *fark ettim*.","I noticed my mistake too late."]},
+{d:"Birleşik Fiil",tr:"hayal etmek",en:"to imagine",ex:["Böyle biteceğini hiç *hayal etmemiştim*.","I never imagined it would end like this."]},
+{d:"Birleşik Fiil",tr:"merak etmek",en:"to wonder / be curious",ex:["Ne düşündüğünü *merak ediyorum*.","I wonder what you think."]},
+{d:"Birleşik Fiil",tr:"devam etmek",en:"to continue",ex:["Tartışmaya yarın *devam edelim*.","Let's continue the discussion tomorrow."]},
+{d:"Birleşik Fiil",tr:"neden olmak",en:"to cause / lead to",ex:["Bu karar büyük tartışmaya *neden oldu*.","This decision caused a big argument."]},
+{d:"Birleşik Fiil",tr:"yardım etmek",en:"to help",ex:["Taşınırken bana *yardım eder misin*?","Will you help me when I move?"]},
+{d:"Birleşik Fiil",tr:"teşekkür etmek",en:"to thank",ex:["Herkese ayrı ayrı *teşekkür etti*.","She thanked everyone one by one."]},
+{d:"Birleşik Fiil",tr:"dikkat etmek",en:"to pay attention / be careful",ex:["Yolda *dikkat et*.","Be careful on the road."]},
+{d:"Birleşik Fiil",tr:"teklif etmek",en:"to propose / offer",ex:["Bana yeni bir iş *teklif ettiler*.","They offered me a new job."]},
+{d:"Birleşik Fiil",tr:"ifade etmek",en:"to express",ex:["Fikrini açıkça *ifade etti*.","He expressed his opinion clearly."]},
+{d:"Birleşik Fiil",tr:"hayata geçirmek",en:"to put into practice",ex:["Planı sonunda *hayata geçirdik*.","We finally put the plan into practice."]},
+{d:"Birleşik Fiil",tr:"sona ermek",en:"to come to an end",ex:["Toplantı geç *sona erdi*.","The meeting came to an end late."]},
+
+// ---- Postposition + case patterns (B1 clause glue) ----
+{d:"Bağlaç",tr:"-e rağmen",en:"in spite of / despite",ex:["Yağmura *rağmen* yürüdük.","We walked despite the rain."]},
+{d:"Bağlaç",tr:"-e göre",en:"according to / for (someone)",ex:["Bana *göre* bu yanlış.","In my view this is wrong."]},
+{d:"Bağlaç",tr:"-den dolayı",en:"because of / due to",ex:["Trafikten *dolayı* geç kaldım.","I was late because of the traffic."]},
+{d:"Bağlaç",tr:"-e karşı",en:"against / towards",ex:["Bu fikre *karşı* değilim.","I'm not against this idea."]},
+{d:"Bağlaç",tr:"-e kadar",en:"until / as far as",ex:["Akşama *kadar* çalıştım.","I worked until evening."]},
+{d:"Bağlaç",tr:"-den beri",en:"since / for (duration)",ex:["Sabahtan *beri* buradayım.","I've been here since morning."]},
+{d:"Bağlaç",tr:"-e dair",en:"regarding / concerning",ex:["Konuya *dair* bir fikrim yok.","I have no idea regarding the matter."]},
+{d:"Bağlaç",tr:"-mek yerine",en:"instead of (doing)",ex:["Şikayet etmek *yerine* harekete geç.","Instead of complaining, take action."]},
+{d:"Bağlaç",tr:"-mek üzere",en:"about to / in order to",ex:["Tam çıkmak *üzereydim*.","I was just about to leave."]},
+{d:"Bağlaç",tr:"sayesinde",en:"thanks to",ex:["Senin *sayende* başardım.","I succeeded thanks to you."]},
+
+// ---- Idiomatic verb pairings (sound like you live there) ----
+{d:"Deyim",tr:"kafa yormak",en:"to rack one's brain / ponder",ex:["Bu soruna çok *kafa yordum*.","I racked my brain over this problem."]},
+{d:"Deyim",tr:"göz atmak",en:"to glance / take a look",ex:["Rapora bir *göz attım*.","I took a quick look at the report."]},
+{d:"Deyim",tr:"canı sıkılmak",en:"to be bored / down",ex:["Bütün gün evde *canım sıkıldı*.","I was bored at home all day."]},
+{d:"Deyim",tr:"aklına gelmek",en:"to come to mind",ex:["Birden *aklıma geldi*.","It suddenly came to mind."]},
+{d:"Deyim",tr:"göze almak",en:"to take the risk of",ex:["Her şeyi kaybetmeyi *göze aldı*.","He took the risk of losing everything."]},
+{d:"Deyim",tr:"hesaba katmak",en:"to take into account",ex:["Bunu da *hesaba katmalıyız*.","We should take this into account too."]},
+{d:"Deyim",tr:"yüz yüze gelmek",en:"to come face to face with",ex:["Gerçekle *yüz yüze geldik*.","We came face to face with the truth."]},
+{d:"Deyim",tr:"el atmak",en:"to take on / tackle",ex:["Yeni bir projeye *el attı*.","She took on a new project."]},
+{d:"Deyim",tr:"kulak vermek",en:"to lend an ear / heed",ex:["Eleştirilere *kulak ver*.","Lend an ear to the criticism."]},
+{d:"Deyim",tr:"söz almak",en:"to take the floor",ex:["Toplantıda *söz aldı*.","She took the floor at the meeting."]},
+
+// ---- Modal / aspect verbs (B1 nuance) ----
+{d:"Kip",tr:"-mek zorunda kalmak",en:"to be forced/obliged to",ex:["Taşınmak *zorunda kaldım*.","I was forced to move."]},
+{d:"Kip",tr:"-ar olmak",en:"to come to (do) / start to",ex:["Artık daha sık görüşür *olduk*.","We've come to meet more often now."]},
+{d:"Kip",tr:"-mış olmak",en:"to have (done) by then",ex:["Yarın bitirmiş *olacağım*.","I will have finished by tomorrow."]},
+{d:"Kip",tr:"-abilmek",en:"to be able to",ex:["Sonunda gidebildim.","I was finally able to go."]},
+{d:"Kip",tr:"-meye değmek",en:"to be worth (doing)",ex:["Bu film görülmeye *değer*.","This film is worth seeing."]},
+{d:"Kip",tr:"-mek üzere olmak",en:"to be on the verge of",ex:["Tren kalkmak *üzere*.","The train is about to leave."]},
+
+// ==== SPOKEN / SOCIAL — how friends actually talk ====
+// ---- FOOTBALL (the table-talk, not the broadcast) ----
+{d:"Futbol",tr:"taraftar",en:"supporter / fan",ex:["Koyu bir Malatyaspor *taraftarıyım*.","I'm a die-hard Malatyaspor supporter."]},
+{d:"Futbol",tr:"maçı kaçırmak",en:"to miss the match",ex:["Dün *maçı kaçırdım*, ne oldu?","I missed the match yesterday, what happened?"]},
+{d:"Futbol",tr:"yenmek",en:"to beat / defeat",ex:["Bizimkiler deplasmanda *yendi*.","Our lot won away."]},
+{d:"Futbol",tr:"berabere kalmak",en:"to draw / tie",ex:["Maç 1-1 *berabere kaldı*.","The match ended 1-1."]},
+{d:"Futbol",tr:"penaltı",en:"penalty",ex:["O *penaltı* kesinlikle yanlıştı.","That penalty was definitely wrong."]},
+{d:"Futbol",tr:"hakem",en:"referee",ex:["*Hakem* bizi yaktı resmen.","The ref totally screwed us."]},
+{d:"Futbol",tr:"gol atmak",en:"to score a goal",ex:["Son dakikada *gol attı*.","He scored in the last minute."]},
+{d:"Futbol",tr:"forma",en:"jersey / kit",ex:["Yeni *formayı* gördün mü?","Did you see the new kit?"]},
+{d:"Futbol",tr:"küme düşmek",en:"to be relegated",ex:["Bu sene *küme düşeriz* diye korkuyorum.","I'm afraid we'll get relegated this year."]},
+{d:"Futbol",tr:"şampiyon olmak",en:"to become champion",ex:["İnşallah bu sene *şampiyon oluruz*.","Hopefully we'll be champions this year."]},
+{d:"Futbol",tr:"tuttuğun takım",en:"the team you support",ex:["Sen hangi takımı *tutuyorsun*?","Which team do you support?"]},
+{d:"Futbol",tr:"rezalet",en:"a disgrace / shambles",ex:["İkinci yarı tam bir *rezaletti*.","The second half was an absolute shambles."]},
+
+// ---- MUSIC (gigs, Anatolian rock, listening together) ----
+{d:"Müzik",tr:"şarkı sözü",en:"lyrics",ex:["Bu *şarkının sözleri* çok güçlü.","This song's lyrics are really powerful."]},
+{d:"Müzik",tr:"konser",en:"concert / gig",ex:["Cuma akşamı bir *konsere* gidiyoruz.","We're going to a gig on Friday night."]},
+{d:"Müzik",tr:"grup",en:"band",ex:["En sevdiğin *grup* hangisi?","Which is your favourite band?"]},
+{d:"Müzik",tr:"çalmak",en:"to play (an instrument/song)",ex:["Gitar *çalabiliyor musun*?","Can you play the guitar?"]},
+{d:"Müzik",tr:"bağlama",en:"bağlama (saz)",ex:["*Bağlama* Anadolu rock'ının ruhu.","The bağlama is the soul of Anatolian rock."]},
+{d:"Müzik",tr:"dinlemeye doyamamak",en:"can't get enough of listening",ex:["Selda'yı *dinlemeye doyamıyorum*.","I can't get enough of listening to Selda."]},
+{d:"Müzik",tr:"nostaljik",en:"nostalgic",ex:["Cem Karaca bana hep *nostaljik* gelir.","Cem Karaca always feels nostalgic to me."]},
+{d:"Müzik",tr:"akustik",en:"acoustic",ex:["*Akustik* versiyonu daha güzel.","The acoustic version is nicer."]},
+{d:"Müzik",tr:"hit olmak",en:"to become a hit",ex:["O şarkı bir anda *hit oldu*.","That song became a hit overnight."]},
+{d:"Müzik",tr:"piyasa",en:"the (music) scene/market",ex:["Bugünlerde *piyasa* çok değişti.","The scene has changed a lot these days."]},
+
+// ---- POLITICS, the way friends gripe (not the debate club) ----
+{d:"Sohbet Siyaset",tr:"gündem",en:"the (news) agenda / what's going on",ex:["*Gündem* o kadar hızlı değişiyor ki.","The agenda changes so fast."]},
+{d:"Sohbet Siyaset",tr:"zam",en:"price hike",ex:["Yine *zam* gelmiş, inanılmaz.","There's been another price hike, unbelievable."]},
+{d:"Sohbet Siyaset",tr:"geçim derdi",en:"struggle to make ends meet",ex:["Herkesin derdi *geçim derdi*.","Everyone's worry is making ends meet."]},
+{d:"Sohbet Siyaset",tr:"ülkenin hali",en:"the state of the country",ex:["*Ülkenin haline* bak bir.","Just look at the state of the country."]},
+{d:"Sohbet Siyaset",tr:"umursamak",en:"to care about / give a damn",ex:["Kimse bizi *umursamıyor*.","Nobody gives a damn about us."]},
+{d:"Sohbet Siyaset",tr:"bıkmak",en:"to be fed up",ex:["Bu işlerden *bıktım* artık.","I'm fed up with all this now."]},
+{d:"Sohbet Siyaset",tr:"saçmalık",en:"nonsense / absurdity",ex:["Tam bir *saçmalık* bence.","It's complete nonsense if you ask me."]},
+{d:"Sohbet Siyaset",tr:"umut etmek",en:"to hope",ex:["Yine de iyi olur diye *umut ediyorum*.","Still, I hope it'll turn out well."]},
+
+// ---- CONVERSATIONAL GLUE & SLANG (sound like a mate) ----
+{d:"Günlük Konuşma",tr:"yani",en:"I mean / so / like (filler)",ex:["*Yani* ne demek istiyorsun?","I mean, what are you trying to say?"]},
+{d:"Günlük Konuşma",tr:"valla",en:"honestly / I swear",ex:["*Valla* hiç bilmiyorum.","Honestly, I have no idea."]},
+{d:"Günlük Konuşma",tr:"aynen",en:"exactly / for real",ex:["*Aynen*, ben de öyle düşünüyorum.","Exactly, I think so too."]},
+{d:"Günlük Konuşma",tr:"hadi canım",en:"come on / no way",ex:["*Hadi canım*, inanmıyorum!","Come on, I don't believe it!"]},
+{d:"Günlük Konuşma",tr:"boş ver",en:"never mind / forget it",ex:["*Boş ver* gitsin, önemli değil.","Forget it, it's not important."]},
+{d:"Günlük Konuşma",tr:"kafam karıştı",en:"I'm confused",ex:["Açıkçası biraz *kafam karıştı*.","Honestly I'm a bit confused."]},
+{d:"Günlük Konuşma",tr:"helal olsun",en:"good on you / well done",ex:["*Helal olsun* sana, başardın!","Good on you, you did it!"]},
+{d:"Günlük Konuşma",tr:"ne haber",en:"what's up / how's it going",ex:["Naber kanka, *ne haber*?","Hey mate, what's up?"]},
+{d:"Günlük Konuşma",tr:"kanka",en:"mate / buddy",ex:["*Kankamla* maça gidiyoruz.","I'm going to the match with my mate."]},
+{d:"Günlük Konuşma",tr:"of ya",en:"ugh / damn (frustration)",ex:["*Of ya*, yine geç kaldık.","Ugh, we're late again."]},
+{d:"Günlük Konuşma",tr:"süper olur",en:"that'd be great",ex:["Sen de gelirsen *süper olur*.","If you come too, that'd be great."]},
+{d:"Günlük Konuşma",tr:"bana uyar",en:"works for me / fine by me",ex:["Saat sekiz mi? *Bana uyar*.","Eight o'clock? Works for me."]},
+{d:"Günlük Konuşma",tr:"ne olursa olsun",en:"no matter what",ex:["*Ne olursa olsun* yanındayım.","No matter what, I'm with you."]},
+{d:"Günlük Konuşma",tr:"katılıyorum sana",en:"I'm with you on that",ex:["Bu konuda kesinlikle *katılıyorum sana*.","I'm absolutely with you on that."]},
+
+// ==== IMPRESS THEM — idioms, rituals, proverbs, reactions ====
+// ---- Ritual phrases (the ones foreigners never learn — huge impact) ----
+{d:"Adab",tr:"kolay gelsin",en:"may it come easy (to someone working)",ex:["Çalışana *kolay gelsin* denir.","You say 'kolay gelsin' to someone working."]},
+{d:"Adab",tr:"eline sağlık",en:"bless your hands (to whoever cooked)",ex:["Yemek harikaydı, *eline sağlık*.","The food was wonderful, bless your hands."]},
+{d:"Adab",tr:"geçmiş olsun",en:"may it be in the past (get well / after misfortune)",ex:["Hasta olduğunu duydum, *geçmiş olsun*.","I heard you were ill, get well soon."]},
+{d:"Adab",tr:"afiyet olsun",en:"bon appétit / you're welcome (for food)",ex:["Buyurun, *afiyet olsun*.","Here you go, enjoy your meal."]},
+{d:"Adab",tr:"başın sağ olsun",en:"my condolences",ex:["Çok üzüldüm, *başın sağ olsun*.","I'm so sorry, my condolences."]},
+{d:"Adab",tr:"hayırlı olsun",en:"may it be blessed (on something new)",ex:["Yeni eviniz *hayırlı olsun*.","Congratulations on the new home."]},
+{d:"Adab",tr:"çok yaşa",en:"bless you (after a sneeze)",ex:["Hapşırınca *çok yaşa* denir.","You say 'çok yaşa' when someone sneezes."]},
+{d:"Adab",tr:"sen de gör",en:"and you too (reply to 'çok yaşa')",ex:["— Çok yaşa! — *Sen de gör*.","— Bless you! — And you too."]},
+{d:"Adab",tr:"sıhhatler olsun",en:"to your health (after a bath/haircut)",ex:["Tıraştan sonra *sıhhatler olsun*.","'To your health' after a haircut."]},
+{d:"Adab",tr:"gözün aydın",en:"good news for you / congrats",ex:["Oğlun dönmüş, *gözün aydın*!","Your son's back, what good news!"]},
+{d:"Adab",tr:"Allah analı babalı büyütsün",en:"may God raise the child with both parents",ex:["Bebek için *Allah analı babalı büyütsün* denir.","You say this blessing over a baby."]},
+{d:"Adab",tr:"ellerine sağlık",en:"bless your hands (plural/formal)",ex:["Bu kahve için *ellerine sağlık*.","Bless your hands for this coffee."]},
+
+// ---- High-frequency idioms (sound native) ----
+{d:"Atasözü-Deyim",tr:"kafayı yemek",en:"to lose it / go crazy",ex:["Bu gürültüden *kafayı yiyeceğim*.","This noise is going to drive me crazy."]},
+{d:"Atasözü-Deyim",tr:"etekleri zil çalmak",en:"to be over the moon",ex:["Haberi duyunca *etekleri zil çaldı*.","She was over the moon at the news."]},
+{d:"Atasözü-Deyim",tr:"ağzından baklayı çıkarmak",en:"to finally spit it out",ex:["Hadi *ağzındaki baklayı çıkar* artık.","Come on, just spit it out already."]},
+{d:"Atasözü-Deyim",tr:"havadan sudan konuşmak",en:"to make small talk",ex:["Bir saat *havadan sudan konuştuk*.","We made small talk for an hour."]},
+{d:"Atasözü-Deyim",tr:"pabucu dama atılmak",en:"to fall out of favour",ex:["Yeni gelenle *pabucu dama atıldı*.","He fell out of favour when the new one arrived."]},
+{d:"Atasözü-Deyim",tr:"göz var nizam var",en:"it's obvious / use your eyes",ex:["*Göz var nizam var*, belli işte.","It's plain to see, obviously."]},
+{d:"Atasözü-Deyim",tr:"iğneyle kuyu kazmak",en:"to do sth painstakingly slowly",ex:["Bu işi *iğneyle kuyu kazıyorum* sanki.","I'm doing this at a snail's pace."]},
+{d:"Atasözü-Deyim",tr:"pireyi deve yapmak",en:"to make a mountain of a molehill",ex:["Boş ver, *pireyi deve yapma*.","Forget it, don't blow it out of proportion."]},
+{d:"Atasözü-Deyim",tr:"el ele vermek",en:"to join forces",ex:["Hep birlikte *el ele verdik*.","We all joined forces together."]},
+{d:"Atasözü-Deyim",tr:"içi rahat etmek",en:"to feel at ease / relieved",ex:["Görünce *içim rahat etti*.","I felt relieved when I saw it."]},
+{d:"Atasözü-Deyim",tr:"ayağına dolaşmak",en:"to backfire / trip oneself up",ex:["Yalanı *ayağına dolaştı*.","His lie tripped him up."]},
+{d:"Atasözü-Deyim",tr:"gözünde büyütmek",en:"to over-dread / build up in one's mind",ex:["Sınavı fazla *gözünde büyütme*.","Don't build the exam up so much in your head."]},
+{d:"Atasözü-Deyim",tr:"burnundan kıl aldırmamak",en:"to be touchy / unapproachable",ex:["Bugün *burnundan kıl aldırmıyor*.","He's impossible to approach today."]},
+{d:"Atasözü-Deyim",tr:"çantada keklik",en:"in the bag / a sure thing",ex:["Bu maç *çantada keklik* sanma.","Don't assume this match is in the bag."]},
+
+// ---- Proverbs (deploy one at the right moment = legend) ----
+{d:"Atasözü-Deyim",tr:"Damlaya damlaya göl olur",en:"drop by drop a lake forms (small efforts add up)",ex:["Az az biriktir, *damlaya damlaya göl olur*.","Save little by little — it adds up."]},
+{d:"Atasözü-Deyim",tr:"Ayağını yorganına göre uzat",en:"live within your means",ex:["Borca girme, *ayağını yorganına göre uzat*.","Don't go into debt, live within your means."]},
+{d:"Atasözü-Deyim",tr:"Bir elin nesi var, iki elin sesi var",en:"two hands are better than one",ex:["Beraber yapalım, *bir elin nesi var iki elin sesi var*.","Let's do it together — many hands make light work."]},
+{d:"Atasözü-Deyim",tr:"Sakla samanı, gelir zamanı",en:"keep it, its time will come",ex:["Atma onu, *sakla samanı gelir zamanı*.","Don't throw it out — it'll come in handy someday."]},
+{d:"Atasözü-Deyim",tr:"Ağaç yaşken eğilir",en:"bend the tree while it's young",ex:["Çocuk küçükken öğret, *ağaç yaşken eğilir*.","Teach them young — bend the tree while it's green."]},
+{d:"Atasözü-Deyim",tr:"Tatlı dil yılanı deliğinden çıkarır",en:"kind words work wonders",ex:["Sakin ol, *tatlı dil yılanı deliğinden çıkarır*.","Stay calm — honey catches more flies than vinegar."]},
+{d:"Atasözü-Deyim",tr:"Son pişmanlık fayda etmez",en:"regret afterwards is useless",ex:["İyi düşün, *son pişmanlık fayda etmez*.","Think it through — hindsight won't help you."]},
+{d:"Atasözü-Deyim",tr:"Gülü seven dikenine katlanır",en:"who loves the rose bears its thorns",ex:["Sabret biraz, *gülü seven dikenine katlanır*.","Be patient — love has its costs."]},
+
+// ---- Conversational reactions (instant fluency signals) ----
+{d:"Tepki",tr:"yok artık",en:"no way / get out of here",ex:["*Yok artık*, gerçekten mi oldu?","No way, did that really happen?"]},
+{d:"Tepki",tr:"cidden mi",en:"seriously?",ex:["*Cidden mi* söylüyorsun?","Are you serious?"]},
+{d:"Tepki",tr:"bence de",en:"I think so too",ex:["Evet, *bence de* öyle.","Yes, I think so too."]},
+{d:"Tepki",tr:"ne münasebet",en:"don't be silly / no need (polite refusal)",ex:["Para mı, *ne münasebet*!","Money? Don't be silly!"]},
+{d:"Tepki",tr:"eyvallah",en:"cheers / thanks / no worries (casual)",ex:["*Eyvallah* kardeşim, sağ ol.","Cheers brother, thanks."]},
+{d:"Tepki",tr:"valla bak",en:"honestly, look / I swear",ex:["*Valla bak*, ben demedim.","Honestly, I didn't say it."]},
+{d:"Tepki",tr:"aman be",en:"oh come on / never mind (dismissive)",ex:["*Aman be*, takma kafana.","Oh come on, don't worry about it."]},
+{d:"Tepki",tr:"hayhay",en:"sure thing / certainly",ex:["Tabii efendim, *hayhay*.","Of course sir, certainly."]},
+{d:"Tepki",tr:"olur mu öyle şey",en:"how could that be / no way",ex:["*Olur mu öyle şey* hiç!","How could that ever be!"]},
+{d:"Tepki",tr:"bana mı kaldı",en:"why is it on me / as if it's my job",ex:["Herkes gitti, temizlik *bana mı kaldı*?","Everyone left — am I the one stuck cleaning?"]},
+{d:"Tepki",tr:"deme ya",en:"you don't say / really?",ex:["Ayrılmışlar mı? *Deme ya*!","They split up? You don't say!"]},
+{d:"Tepki",tr:"sağ ol be",en:"thanks a lot, man",ex:["*Sağ ol be* kanka, kurtardın.","Thanks a lot man, you saved me."]},
+{d:"Tepki",tr:"vay be",en:"wow / well well",ex:["*Vay be*, hiç beklemiyordum.","Wow, I didn't expect that at all."]},
+{d:"Tepki",tr:"neyse",en:"anyway / whatever (moving on)",ex:["*Neyse*, konuyu kapatalım.","Anyway, let's drop the subject."]},
+
+// ==== SPEAK LIKE A NATIVE — chunks in their situations ====
+// ---- Fiil + Hâl: verbs locked to the case they demand (cloze drills the case) ----
+{d:"Fiil + Hâl",tr:"birine güvenmek",en:"to trust someone (DAT)",ex:["Ben *sana* güveniyorum.","I trust you."]},
+{d:"Fiil + Hâl",tr:"bir şeye başlamak",en:"to start sth (DAT)",ex:["Yeni *bir işe* başladım.","I started a new job."]},
+{d:"Fiil + Hâl",tr:"bir şeyden vazgeçmek",en:"to give up sth (ABL)",ex:["Bu *fikirden* vazgeçtim.","I gave up on this idea."]},
+{d:"Fiil + Hâl",tr:"birinden hoşlanmak",en:"to fancy/like someone (ABL)",ex:["Galiba *ondan* hoşlanıyorum.","I think I fancy them."]},
+{d:"Fiil + Hâl",tr:"bir şeyle ilgilenmek",en:"to be interested in (INSTR)",ex:["Eskiden *müzikle* ilgilenirdim.","I used to be into music."]},
+{d:"Fiil + Hâl",tr:"bir şeyle uğraşmak",en:"to deal with / struggle with (INSTR)",ex:["Bütün gün *bu sorunla* uğraştım.","I dealt with this problem all day."]},
+{d:"Fiil + Hâl",tr:"bir şeye alışmak",en:"to get used to (DAT)",ex:["İstanbul'un *trafiğine* alıştım.","I got used to Istanbul's traffic."]},
+{d:"Fiil + Hâl",tr:"birinden korkmak",en:"to be afraid of (ABL)",ex:["Hiçbir *şeyden* korkmuyorum.","I'm not afraid of anything."]},
+{d:"Fiil + Hâl",tr:"bir işe karışmak",en:"to interfere in (DAT)",ex:["Sen *benim işime* karışma.","Don't interfere in my business."]},
+{d:"Fiil + Hâl",tr:"birine kızmak",en:"to get angry at (DAT)",ex:["Neden *bana* kızdın bilmiyorum.","I don't know why you got angry at me."]},
+{d:"Fiil + Hâl",tr:"bir şeyden bıkmak",en:"to be sick of (ABL)",ex:["Bu *gürültüden* bıktım.","I'm sick of this noise."]},
+{d:"Fiil + Hâl",tr:"birine âşık olmak",en:"to fall in love with (DAT)",ex:["İlk görüşte *ona* âşık oldum.","I fell in love with them at first sight."]},
+{d:"Fiil + Hâl",tr:"bir şeye değmek",en:"to be worth it (DAT)",ex:["Bu film *paraya* değdi.","This film was worth the money."]},
+{d:"Fiil + Hâl",tr:"bir şeye katlanmak",en:"to put up with (DAT)",ex:["Daha fazla *buna* katlanamam.","I can't put up with this anymore."]},
+{d:"Fiil + Hâl",tr:"birine inanmak",en:"to believe someone (DAT)",ex:["Açıkçası *sana* inanmıyorum.","Honestly I don't believe you."]},
+{d:"Fiil + Hâl",tr:"bir şeyden vazgeçememek",en:"can't give up (ABL)",ex:["Bir türlü *kahveden* vazgeçemiyorum.","I just can't give up coffee."]},
+
+// ---- Hisler: naming inner states fluently (express yourself freely) ----
+{d:"Hisler",tr:"moralim bozuk",en:"I'm down / in low spirits",ex:["Bugün biraz *moralim bozuk*.","I'm a bit down today."]},
+{d:"Hisler",tr:"keyfim yerinde",en:"I'm in good spirits",ex:["Bugün *keyfim yerinde*, hadi çıkalım.","I'm in good spirits today, let's go out."]},
+{d:"Hisler",tr:"gıcık olmak",en:"to be irritated/annoyed by",ex:["O tavrına resmen *gıcık oldum*.","That attitude of his really annoyed me."]},
+{d:"Hisler",tr:"bunalmak",en:"to feel overwhelmed/suffocated",ex:["Şehirde bazen *bunalıyorum*.","I sometimes feel overwhelmed in the city."]},
+{d:"Hisler",tr:"içim rahat",en:"my mind is at ease",ex:["Hallettik, artık *içim rahat*.","We sorted it, now my mind's at ease."]},
+{d:"Hisler",tr:"içim içime sığmıyor",en:"I'm bursting with excitement",ex:["Heyecandan *içim içime sığmıyor*.","I'm bursting with excitement."]},
+{d:"Hisler",tr:"canım sıkkın",en:"I'm feeling glum/bored",ex:["Sebepsiz yere *canım sıkkın*.","I feel glum for no reason."]},
+{d:"Hisler",tr:"tadım kaçtı",en:"my mood is spoiled",ex:["O lafla resmen *tadım kaçtı*.","That comment totally spoiled my mood."]},
+{d:"Hisler",tr:"içime sinmedi",en:"it didn't sit right with me",ex:["Karar verdik ama *içime sinmedi*.","We decided, but it didn't sit right with me."]},
+{d:"Hisler",tr:"yüreğim ferahladı",en:"my heart felt relieved",ex:["Haberi duyunca *yüreğim ferahladı*.","My heart felt relieved at the news."]},
+{d:"Hisler",tr:"kafam dağınık",en:"my head's all over the place",ex:["Bugün *kafam çok dağınık*.","My head's all over the place today."]},
+{d:"Hisler",tr:"içim burkuldu",en:"my heart ached",ex:["O manzarayı görünce *içim burkuldu*.","My heart ached at that sight."]},
+
+// ---- Anlatırken: storytelling & HOLDING THE FLOOR (heavy focus) ----
+{d:"Anlatırken",tr:"neyse",en:"anyway (resuming the story)",ex:["*Neyse*, dediğim gibi oraya vardık.","Anyway, like I said, we got there."]},
+{d:"Anlatırken",tr:"derken",en:"and just then / before you know it",ex:["Tam çıkıyorduk, *derken* yağmur başladı.","We were just leaving, and just then it started raining."]},
+{d:"Anlatırken",tr:"bir baktım ki",en:"and then I saw that / next thing I knew",ex:["*Bir baktım ki* herkes gitmiş.","Next thing I knew, everyone had left."]},
+{d:"Anlatırken",tr:"o sırada",en:"at that moment / meanwhile",ex:["*O sırada* telefonum çaldı.","At that moment my phone rang."]},
+{d:"Anlatırken",tr:"meğerse",en:"as it turned out / little did I know",ex:["*Meğerse* hepsi planmış.","As it turned out, it was all a plan."]},
+{d:"Anlatırken",tr:"az kalsın",en:"I nearly / almost",ex:["*Az kalsın* treni kaçırıyordum.","I nearly missed the train."]},
+{d:"Anlatırken",tr:"neyse ki",en:"luckily / thankfully",ex:["*Neyse ki* vaktinde yetiştik.","Luckily we made it in time."]},
+{d:"Anlatırken",tr:"sonunda",en:"finally / in the end",ex:["*Sonunda* anlaştık.","In the end we came to an agreement."]},
+{d:"Anlatırken",tr:"uzatmayayım",en:"to cut a long story short",ex:["*Uzatmayayım*, sonunda barıştık.","Long story short, we made up in the end."]},
+{d:"Anlatırken",tr:"velhasıl",en:"in short / to sum up",ex:["*Velhasıl* iş çığırından çıktı.","In short, things got out of hand."]},
+{d:"Anlatırken",tr:"dur dur, en güzel yeri",en:"wait, here's the best part",ex:["*Dur dur*, en güzel yeri geliyor.","Wait wait — here comes the best part."]},
+{d:"Anlatırken",tr:"yani diyorum ki",en:"what I'm saying is",ex:["*Yani diyorum ki* hiç gerek yoktu.","What I'm saying is, there was no need at all."]},
+{d:"Anlatırken",tr:"lafı açılmışken",en:"now that it's come up / speaking of which",ex:["*Lafı açılmışken*, sana bir şey soracaktım.","Speaking of which, I wanted to ask you something."]},
+{d:"Anlatırken",tr:"sözün özü",en:"the upshot / the bottom line",ex:["*Sözün özü*, bir daha gitmem.","The bottom line is, I won't go again."]},
+{d:"Anlatırken",tr:"daha neler",en:"and that's not even all / what else",ex:["Bir de geç kaldı, *daha neler*!","And on top of that he was late — and there's more!"]},
+{d:"Anlatırken",tr:"tam o an",en:"right at that instant",ex:["*Tam o an* kapı çaldı.","Right at that instant the door knocked."]},
+
+// ---- Hâl hatır: warm small talk & catching up with friends ----
+{d:"Hâl Hatır",tr:"ne var ne yok",en:"what's new / how are things",ex:["Eee, *ne var ne yok* bakalım?","So, what's new with you?"]},
+{d:"Hâl Hatır",tr:"görüşmeyeli",en:"since we last met",ex:["*Görüşmeyeli* neler değişti?","What's changed since we last met?"]},
+{d:"Hâl Hatır",tr:"ne ara bu kadar oldu",en:"where did the time go",ex:["Yıllar geçmiş, *ne ara bu kadar oldu*?","Years have passed — where did the time go?"]},
+{d:"Hâl Hatır",tr:"eskisi gibi değil",en:"it's not like it used to be",ex:["Buralar *eskisi gibi değil* artık.","This place isn't like it used to be."]},
+{d:"Hâl Hatır",tr:"aramızda kalsın",en:"keep this between us",ex:["*Aramızda kalsın* ama ayrılıyorlar.","Keep this between us, but they're splitting up."]},
+{d:"Hâl Hatır",tr:"sözünü kesmek istemem ama",en:"I don't mean to interrupt, but",ex:["*Sözünü kesmek istemem ama* geç kaldık.","I don't mean to interrupt, but we're late."]},
+{d:"Hâl Hatır",tr:"senden ne haber",en:"what about you / how about you",ex:["Ben iyiyim, *senden ne haber*?","I'm good — how about you?"]},
+{d:"Hâl Hatır",tr:"uğrasana bir ara",en:"drop by sometime",ex:["Boş bir gün *uğrasana bir ara*.","Drop by some free day."]},
+{d:"Hâl Hatır",tr:"hayırdır",en:"everything okay? / what's up? (concern)",ex:["*Hayırdır*, bir sorun mu var?","Everything okay? Is something wrong?"]},
+{d:"Hâl Hatır",tr:"kusura bakma",en:"sorry / don't take it the wrong way",ex:["Geciktim, *kusura bakma*.","I'm late, sorry about that."]},
+{d:"Hâl Hatır",tr:"ne demek, rica ederim",en:"not at all, you're welcome",ex:["— Sağ ol! — *Ne demek, rica ederim*.","— Thanks! — Not at all, you're welcome."]},
+{d:"Hâl Hatır",tr:"görüşürüz inşallah",en:"see you, hopefully",ex:["Hadi *görüşürüz inşallah*.","Alright, see you soon hopefully."]},
+
+// ---- PAZARLIK: property negotiation — vocab ----
+{d:"Pazarlık",tr:"kaparo",en:"earnest money / holding deposit",ex:["Anlaşırsak hemen *kaparo* verebilirim.","If we agree I can put down a deposit right away."]},
+{d:"Pazarlık",tr:"tapu harcı",en:"title-deed tax",ex:["*Tapu harcını* kimin ödeyeceği önemli.","Who pays the title-deed tax matters."]},
+{d:"Pazarlık",tr:"satış vaadi sözleşmesi",en:"preliminary sale contract",ex:["Avukatım *satış vaadi sözleşmesini* hazırlayacak.","My lawyer will prepare the preliminary sale contract."]},
+{d:"Pazarlık",tr:"ekspertiz raporu",en:"valuation / appraisal report",ex:["Daire için *ekspertiz raporu* yaptırmak istiyorum.","I want to get a valuation report done for the flat."]},
+{d:"Pazarlık",tr:"pazarlık payı",en:"room for negotiation",ex:["Fiyatta *pazarlık payı* var mı?","Is there room for negotiation on the price?"]},
+{d:"Pazarlık",tr:"son teklif",en:"final offer",ex:["Bu benim *son teklifim*, üstüne çıkamam.","This is my final offer, I can't go above it."]},
+{d:"Pazarlık",tr:"teslim tarihi",en:"handover date",ex:["Daire ne zaman *teslim* edilir?","When will the flat be handed over?"]},
+{d:"Pazarlık",tr:"ek masraf",en:"extra cost / expense",ex:["Bunların hepsi *ek masraf*.","These are all extra costs."]},
+
+// ---- PAZARLIK: opening — establishing who you are ----
+{d:"Pazarlık",tr:"Merhaba, ilanla çok ilgileniyorum.",en:"Hello, I'm very interested in the listing.",ex:["Merhaba, *ilanla* çok ilgileniyorum.","Hello, I'm very interested in the listing."]},
+{d:"Pazarlık",tr:"Peşin alıcıyım, krediye ihtiyacım yok.",en:"I'm a cash buyer, I don't need a mortgage.",ex:["*Peşin* alıcıyım, krediye ihtiyacım yok.","I'm a cash buyer, I don't need a mortgage."]},
+{d:"Pazarlık",tr:"Hızlı ve sorunsuz kapatabilirim.",en:"I can close fast and cleanly.",ex:["Hızlı ve *sorunsuz* kapatabilirim.","I can close fast and cleanly."]},
+{d:"Pazarlık",tr:"Avukatım tapuyu çoktan kontrol etti, hazırım.",en:"My lawyer has already checked the title, I'm ready.",ex:["Avukatım tapuyu *çoktan* kontrol etti, hazırım.","My lawyer has already checked the title, I'm ready."]},
+{d:"Pazarlık",tr:"Bir aydır İstanbul'dayım, başka daireler de görüyorum.",en:"I've been in Istanbul a month, I'm also viewing other flats.",ex:["*Bir aydır* İstanbul'dayım, başka daireler de görüyorum.","I've been in Istanbul a month, I'm also viewing other flats."]},
+
+// ---- PAZARLIK: the opening offer ----
+{d:"Pazarlık",tr:"Teklifim 11 milyon 500 bin lira.",en:"My offer is 11.5 million lira.",ex:["*Teklifim* 11 milyon 500 bin lira.","My offer is 11.5 million lira."]},
+{d:"Pazarlık",tr:"Moda'da benzer bir daire yakın zamanda 11,5'e satıldı, onu referans alıyorum.",en:"A similar flat in Moda recently sold for 11.5, I'm taking that as my reference.",ex:["Moda'da benzer bir daire yakın zamanda 11,5'e satıldı, onu *referans alıyorum*.","A similar flat in Moda recently sold for 11.5, I'm taking that as my reference."]},
+{d:"Pazarlık",tr:"Bu fiyatta hemen ilerleyebiliriz.",en:"At this price we can proceed immediately.",ex:["Bu fiyatta hemen *ilerleyebiliriz*.","At this price we can proceed immediately."]},
+
+// ---- PAZARLIK: naming the flaws calmly ----
+{d:"Pazarlık",tr:"Otopark yok, bu benim için bir eksik.",en:"There's no parking, that's a drawback for me.",ex:["Otopark yok, bu benim için bir *eksik*.","There's no parking, that's a drawback for me."]},
+{d:"Pazarlık",tr:"Cadde oldukça işlek, gürültü olabilir.",en:"The street is quite busy, there could be noise.",ex:["Cadde oldukça *işlek*, gürültü olabilir.","The street is quite busy, there could be noise."]},
+{d:"Pazarlık",tr:"Daire boş ve eşyasız, beyaz eşya da yok — bunların hepsi ek masraf.",en:"The flat is empty and unfurnished, no appliances either — these are all extra costs.",ex:["Daire boş ve eşyasız, *beyaz eşya* da yok — bunların hepsi ek masraf.","The flat is empty and unfurnished, no appliances either — all extra costs."]},
+{d:"Pazarlık",tr:"İçeride biraz yıpranma var.",en:"There's some wear and tear inside.",ex:["İçeride biraz *yıpranma* var.","There's some wear and tear inside."]},
+
+// ---- PAZARLIK: the core trade — price for tapu ----
+{d:"Pazarlık",tr:"Fiyatı biraz yükseltebilirim, ama tapu harcını satıcı ödesin.",en:"I can raise the price a bit, but the seller should pay the tapu tax.",ex:["Fiyatı biraz yükseltebilirim, ama tapu harcını satıcı *ödesin*.","I can raise the price a bit, but the seller should pay the tapu tax."]},
+{d:"Pazarlık",tr:"11,7'ye çıkarım; şartım, tapu harcının tamamını satıcının karşılaması — alıcı payı dahil.",en:"I'll go to 11.7; my condition is the seller covers the full tapu tax, including the buyer's share.",ex:["11,7'ye çıkarım; şartım, tapu harcının tamamını satıcının *karşılaması* — alıcı payı dahil.","I'll go to 11.7; my condition is the seller covers the full tapu tax, including the buyer's share."]},
+{d:"Pazarlık",tr:"Tapuyu siz öderseniz, fiyatta size gelebilirim.",en:"If you pay the tapu, I can come up on price for you.",ex:["Tapuyu siz *öderseniz*, fiyatta size gelebilirim.","If you pay the tapu, I can come up on price for you."]},
+
+// ---- PAZARLIK: commission (with the agent, separately) ----
+{d:"Pazarlık",tr:"Sizinle ilerlerim, ama komisyonu biraz düşürebilir misiniz?",en:"I'll proceed through you, but could you lower the commission a little?",ex:["Sizinle ilerlerim, ama *komisyonu* biraz düşürebilir misiniz?","I'll proceed through you, but could you lower the commission a little?"]},
+{d:"Pazarlık",tr:"Yüzde 1,7 olur mu? Temiz ve hızlı bir satış.",en:"Could it be 1.7%? It's a clean, fast sale.",ex:["Yüzde 1,7 *olur mu*? Temiz ve hızlı bir satış.","Could it be 1.7%? It's a clean, fast sale."]},
+
+// ---- PAZARLIK: the inheritance ceiling — the wall ----
+{d:"Pazarlık",tr:"Bu benim sınırım. Bu para mirasım, daha fazlasını veremem.",en:"This is my limit. This money is my inheritance, I can't give more.",ex:["Bu benim sınırım. Bu para *mirasım*, daha fazlasını veremem.","This is my limit. This money is my inheritance, I can't give more."]},
+{d:"Pazarlık",tr:"Bu rakamda hemen kapatırız; üstüne çıkamam.",en:"At this number we close immediately; I can't go above it.",ex:["Bu rakamda hemen kapatırız; üstüne *çıkamam*.","At this number we close immediately; I can't go above it."]},
+{d:"Pazarlık",tr:"Maalesef bu benim için son nokta.",en:"Unfortunately this is the final point for me.",ex:["Maalesef bu benim için *son nokta*.","Unfortunately this is the final point for me."]},
+
+// ---- PAZARLIK: holding firm / silence ----
+{d:"Pazarlık",tr:"Düşüneyim.",en:"Let me think about it.",ex:["*Düşüneyim* — sonra konuşalım.","Let me think about it — let's talk later."]},
+{d:"Pazarlık",tr:"Bu rakamda değilse, başka daireleri de değerlendiriyorum.",en:"If it's not at this number, I'm also considering other flats.",ex:["Bu rakamda değilse, başka daireleri de *değerlendiriyorum*.","If it's not at this number, I'm also considering other flats."]},
+{d:"Pazarlık",tr:"Acele etmiyorum.",en:"I'm not in a hurry.",ex:["*Acele etmiyorum*, doğru daireyi bekliyorum.","I'm not in a hurry, I'm waiting for the right flat."]},
+
+// ---- PAZARLIK: closing the deal ----
+{d:"Pazarlık",tr:"Anlaştık.",en:"We have a deal. / Agreed.",ex:["Tamam, *anlaştık*. Elinizi sıkayım.","Okay, we have a deal. Let me shake your hand."]},
+{d:"Pazarlık",tr:"Tapu randevusunu ne zaman alabiliriz?",en:"When can we get the title-deed appointment?",ex:["Tapu *randevusunu* ne zaman alabiliriz?","When can we get the title-deed appointment?"]},
+{d:"Pazarlık",tr:"Tapu harcını kimin ödeyeceğini sözleşmeye yazalım.",en:"Let's put in the contract who pays the tapu tax.",ex:["Tapu harcını kimin ödeyeceğini *sözleşmeye yazalım*.","Let's put in the contract who pays the tapu tax."]},
+{d:"Pazarlık",tr:"Avukatım sözleşmeyi inceleyecek.",en:"My lawyer will review the contract.",ex:["Avukatım sözleşmeyi *inceleyecek*.","My lawyer will review the contract."]},
+
+// ---- PAZARLIK: key questions at the viewing ----
+{d:"Pazarlık",tr:"Beyaz eşya dahil mi?",en:"Are the appliances included?",ex:["*Beyaz eşya* dahil mi?","Are the appliances included?"]},
+{d:"Pazarlık",tr:"Aidat ne kadar?",en:"How much is the maintenance fee?",ex:["*Aidat* ne kadar?","How much is the maintenance fee?"]},
+{d:"Pazarlık",tr:"Tapuda ipotek veya haciz var mı?",en:"Are there any mortgages or liens on the title?",ex:["Tapuda *ipotek veya haciz* var mı?","Are there any mortgages or liens on the title?"]},
+{d:"Pazarlık",tr:"Satıcı neden satıyor?",en:"Why is the seller selling?",ex:["Satıcı *neden* satıyor?","Why is the seller selling?"]},
+{d:"Pazarlık",tr:"Ne kadar süredir satışta?",en:"How long has it been on the market?",ex:["*Ne kadar süredir* satışta?","How long has it been on the market?"]},
+];
+
+/* ---------- SRS ENGINE (SM-2 lite + leeches) ---------- */
+const KEY="hafiza_tr_v3";
+const DAY=864e5;
+const SESSION_CAP=20;       // cards per daily mix
+const NEW_PER_SESSION=6;    // unseen cards introduced per session
+const LEECH_AT=4;           // lapses before a card is flagged a leech
+let state=load();
+
+function load(){
+  let raw=null;try{raw=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  const s=raw||{cards:{}};
+  DECK.forEach((c,i)=>{
+    if(!s.cards[i]) s.cards[i]={ease:2.5,interval:0,reps:0,due:0,seen:false,lapses:0,leech:false};
+    else{ // backfill new fields if upgrading
+      if(s.cards[i].lapses===undefined)s.cards[i].lapses=0;
+      if(s.cards[i].leech===undefined)s.cards[i].leech=false;
+    }
+  });
+  return s;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+function grade(i,q){ // q: 0 again,1 hard,2 good,3 easy
+  const c=state.cards[i]; c.seen=true;
+  if(q===0){
+    c.lapses++;                               // a miss = a lapse
+    if(c.lapses>=LEECH_AT)c.leech=true;       // flag chronic failures
+    c.reps=0;c.interval=0;c.due=Date.now()+(1/24)*DAY; // resurface ~1h
+  }else{
+    c.reps++;
+    if(c.reps===1)c.interval=1;
+    else if(c.reps===2)c.interval=q===3?6:3;
+    else c.interval=Math.round(c.interval*(q===1?1.25:q===3?c.ease+0.15:c.ease));
+    c.ease=Math.max(1.3,c.ease+(q===3?0.1:q===1?-0.15:0));
+    c.due=Date.now()+c.interval*DAY;
+    if(c.leech&&q>=2&&c.reps>=2)c.leech=false; // recovered → clear flag
+  }
+  save();
+}
+
+/* card is "mature" once it has survived a few reps → flip to production */
+function hasCloze(i){return /\*[^*]+\*/.test(DECK[i].ex[0]);}
+function dirFor(i){
+  const reps=state.cards[i].reps;
+  // stage 3: cloze (produce in context) once well-matured AND a blank exists
+  if(reps>=5&&hasCloze(i))return"cloze";
+  // stage 2: production (EN→TR) once it has survived a few reps
+  if(reps>=3)return"production";
+  // stage 1: recognition (TR→EN)
+  return"recognition";
+}
+/* build the cloze sentence: hide the *marked* span, keep the rest */
+function clozeParts(i){
+  const raw=DECK[i].ex[0];
+  const m=raw.match(/\*([^*]+)\*/);
+  const target=m?m[1]:DECK[i].tr;
+  const blanked=raw.replace(/\*([^*]+)\*/,"_____");
+  return{blanked,target,clean:raw.replace(/\*/g,"")};
+}
+/* strip asterisks for normal example display */
+function cleanEx(i,n){return DECK[i].ex[n].replace(/\*/g,"");}
+
+/* ---------- DOMAIN FILTER ---------- */
+const DOMAINS=["Hepsi",...[...new Set(DECK.map(c=>c.d))]];
+let activeDom="Hepsi";
+
+function indices(){
+  return DECK.map((c,i)=>i).filter(i=>activeDom==="Hepsi"||DECK[i].d===activeDom);
+}
+/* ---------- SESSION BUILDER ----------
+   Builds a capped daily mix: leeches & lapsed cards first,
+   then other due cards, then a few new ones. */
+let sessionDone=0;
+function buildSession(){
+  const now=Date.now();
+  const pool=indices();
+  const due=pool.filter(i=>state.cards[i].seen&&state.cards[i].due<=now);
+  // weak first: leeches, then by lapse count, then earliest due
+  due.sort((a,b)=>{
+    const A=state.cards[a],B=state.cards[b];
+    if(A.leech!==B.leech)return A.leech?-1:1;
+    if(A.lapses!==B.lapses)return B.lapses-A.lapses;
+    return A.due-B.due;
+  });
+  const fresh=pool.filter(i=>!state.cards[i].seen).slice(0,NEW_PER_SESSION);
+  // interleave new cards after the first few reviews so they don't clump
+  const sess=due.slice(0,SESSION_CAP);
+  const room=SESSION_CAP-sess.length;
+  return [...sess,...fresh.slice(0,Math.max(room,fresh.length>0?Math.min(NEW_PER_SESSION,SESSION_CAP):0))].slice(0,SESSION_CAP);
+}
+
+/* ---------- UI ---------- */
+const bar=document.getElementById("bar");
+DOMAINS.forEach(d=>{
+  const b=document.createElement("div");
+  b.className="chip"+(d===activeDom?" on":"");b.textContent=d;
+  b.onclick=()=>{activeDom=d;[...bar.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");queue=[];render();};
+  bar.appendChild(b);
+});
+
+const stage=document.getElementById("stage");
+let queue=[],cur=null,flipped=false;
+let sessionTotal=0,typedVal="";
+
+/* ---------- AUDIO (browser Web Speech, Turkish) ---------- */
+let trVoice=null;
+function pickVoice(){
+  const vs=speechSynthesis.getVoices();
+  trVoice=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith("tr"))||null;
+}
+if("speechSynthesis"in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+/* iOS Safari blocks speech until a user gesture; prime it on first tap */
+let audioPrimed=false;
+function primeAudio(){
+  if(audioPrimed||!("speechSynthesis"in window))return;
+  try{const u=new SpeechSynthesisUtterance("");u.volume=0;speechSynthesis.speak(u);}catch(e){}
+  audioPrimed=true;
+}
+document.addEventListener("touchstart",primeAudio,{once:true,passive:true});
+document.addEventListener("click",primeAudio,{once:true});
+function speak(text){
+  if(!("speechSynthesis"in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text.replace(/\*/g,""));
+  u.lang="tr-TR";if(trVoice)u.voice=trVoice;u.rate=.92;
+  speechSynthesis.speak(u);
+}
+/* normalize for typed-answer comparison (case + Turkish chars, ignore punctuation) */
+function norm(s){
+  return s.toLocaleLowerCase("tr-TR")
+    .replace(/[.,!?;:()"'…]/g,"").replace(/\s+/g," ").trim();
+}
+
+function refreshStats(){
+  const now=Date.now(),pool=indices();
+  document.getElementById("sDue").textContent=pool.filter(i=>state.cards[i].seen&&state.cards[i].due<=now).length;
+  document.getElementById("sNew").textContent=pool.filter(i=>!state.cards[i].seen).length;
+  document.getElementById("sLearn").textContent=pool.filter(i=>state.cards[i].reps>=1).length;
+  const leeches=pool.filter(i=>state.cards[i].leech).length;
+  const el=document.getElementById("sLeech");
+  if(el)el.textContent=leeches;
+}
+
+function render(){
+  refreshStats();
+  if(!queue.length){
+    queue=buildSession();
+    sessionTotal=queue.length;sessionDone=0;
+  }
+  if(!queue.length){
+    stage.innerHTML=`<div class="done"><h2>Tamamdır.</h2><p>Nothing due in this set right now. Switch decks above, or come back later — cards resurface when they're due.</p><button onclick="location.reload()">Reload</button></div>`;
+    return;
+  }
+  cur=queue[0];flipped=false;typedVal="";
+  drawCard();
+}
+
+/* advance: pull current off the queue, refill if empty */
+function next(){
+  queue.shift();sessionDone++;
+  if(!queue.length){
+    // session finished — show a finish line before rebuilding
+    refreshStats();
+    stage.innerHTML=`<div class="done"><h2>Seans bitti 👏</h2><p>You finished ${sessionTotal} card${sessionTotal!==1?"s":""} this round.</p><button id="again">Another round</button></div>`;
+    document.getElementById("again").onclick=()=>{queue=[];render();};
+    return;
+  }
+  cur=queue[0];flipped=false;typedVal="";
+  drawCard();
+}
+
+function drawCard(){
+  const c=DECK[cur],mode=dirFor(cur),st=state.cards[cur];
+  let face,ans,dirLabel,backExTR,backExEN,sayThis;
+  backExEN=c.ex[1];
+
+  if(mode==="cloze"){
+    const p=clozeParts(cur);
+    face=p.blanked; ans=p.target; dirLabel="Cloze · boşluğu doldur";
+    backExTR=p.clean; sayThis=p.clean;
+  }else if(mode==="production"){
+    face=c.en; ans=c.tr; dirLabel="EN → TR · üret";
+    backExTR=cleanEx(cur,0); sayThis=c.tr;
+  }else{
+    face=c.tr; ans=c.en; dirLabel="TR → EN";
+    backExTR=cleanEx(cur,0); sayThis=c.tr;
+  }
+
+  const isProd=(mode==="production"||mode==="cloze"); // production-direction = say aloud
+  const small=mode==="cloze"?" cloze":(face.length>16?" small":"");
+  const leechBadge=st.leech?'<div class="leech">⚑ leech</div>':"";
+  const progress=`<div class="prog">${sessionDone+1} / ${sessionTotal}</div>`;
+
+  // front-side hint differs: production cards prompt you to say it aloud
+  let hint;
+  if(mode==="cloze") hint='<div class="hint">say the full sentence aloud, then check</div>';
+  else if(mode==="production") hint='<div class="hint">say it in Turkish aloud — then reveal</div>';
+  else hint='<div class="hint">tap to reveal</div>';
+
+  // typed input only on cloze (real production test)
+  const typeBox=(mode==="cloze"&&!flipped)
+    ? `<input id="typed" class="typed" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type the missing word… (optional)" value="${typedVal}">`
+    : "";
+
+  // audio: TR side is the front for recognition, the answer otherwise
+  const frontAudio=(mode==="recognition")
+    ? `<button class="spk" id="spkFront" title="hear it">🔊</button>` : "";
+
+  stage.innerHTML=`
+    <div class="card" id="card">
+      <div class="dom">${c.d}</div>
+      <div class="dir">${dirLabel}</div>
+      ${leechBadge}${progress}
+      <div class="frontrow">
+        <div class="front${small}">${face}</div>${frontAudio}
+      </div>
+      ${typeBox}
+      ${flipped?`
+        <div class="back">
+          <div class="answerrow"><span class="answer">${ans}</span> <button class="spk" id="spkAns" title="hear it">🔊</button></div>
+          ${typedFeedback(mode,ans)}
+          <div class="example"><span class="tr">${backExTR}</span> <button class="spk sm" id="spkEx" title="hear sentence">🔊</button><br>${backExEN}</div>
+        </div>`:hint}
+    </div>
+    ${flipped?gradesHTML():`<div class="tapline">space / tap the card · ${isProd?"speak before flipping":"see it, then flip"}</div>`}
+  `;
+
+  const card=document.getElementById("card");
+  card.onclick=(e)=>{
+    if(e.target.closest(".spk")||e.target.id==="typed")return; // don't flip on button/input
+    if(!flipped){flip();}
+  };
+  const ti=document.getElementById("typed");
+  if(ti){
+    ti.oninput=e=>{typedVal=e.target.value;};
+    ti.onkeydown=e=>{if(e.key==="Enter"){flip();}};
+    ti.focus();
+  }
+  const bind=(id,txt)=>{const b=document.getElementById(id);if(b)b.onclick=ev=>{ev.stopPropagation();speak(txt);};};
+  bind("spkFront",face);
+  if(flipped){
+    bind("spkAns",ans); bind("spkEx",sayThis);
+    speak(sayThis); // auto-play the Turkish on reveal — train the ear
+    [["g0",0],["g1",1],["g2",2],["g3",3]]
+      .forEach(([id,q])=>{document.getElementById(id).onclick=()=>{grade(cur,q);next();};});
+  }
+}
+
+function flip(){flipped=true;drawCard();}
+
+/* show whether a typed cloze answer matched */
+function typedFeedback(mode,ans){
+  if(mode!=="cloze"||!typedVal.trim())return"";
+  const ok=norm(typedVal)===norm(ans);
+  return ok
+    ? `<div class="tf ok">✓ typed: ${typedVal}</div>`
+    : `<div class="tf no">✗ you typed: ${typedVal}</div>`;
+}
+function gradesHTML(){
+  const c=state.cards[cur];
+  const lbl=q=>{
+    if(q===0)return"&lt;1h";
+    let iv;const e=c.ease;
+    if(q===1)iv=c.reps===0?1:Math.max(1,Math.round(c.interval*1.25));
+    if(q===2)iv=c.reps===0?1:c.reps===1?3:Math.round(c.interval*e);
+    if(q===3)iv=c.reps===0?1:c.reps===1?6:Math.round(c.interval*(e+0.15));
+    return iv+"d";
+  };
+  return `<div class="grades">
+    <button class="grade g0" id="g0">Again<small>${lbl(0)}</small></button>
+    <button class="grade g1" id="g1">Hard<small>${lbl(1)}</small></button>
+    <button class="grade g2" id="g2">Good<small>${lbl(2)}</small></button>
+    <button class="grade g3" id="g3">Easy<small>${lbl(3)}</small></button>
+  </div>`;
+}
+
+document.addEventListener("keydown",e=>{
+  if(!cur)return;
+  if(document.activeElement&&document.activeElement.id==="typed"&&e.code!=="Space")return;
+  if(e.code==="Space"){e.preventDefault();if(!flipped)flip();return;}
+  if(flipped&&["1","2","3","4"].includes(e.key)){grade(cur,+e.key-1);next();}
+});
+
+document.getElementById("reset").onclick=()=>{
+  if(confirm("Reset all progress?")){localStorage.removeItem(KEY);state=load();queue=[];render();}
+};
+
+render();
+
+/* ---------- PWA: offline service worker ---------- */
+if("serviceWorker"in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
