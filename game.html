@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Hafıza Oyun — Turkish Practice</title>
+<style>
+:root{
+  --serif:'New York',ui-serif,Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --ink:#1a1410;
+  --paper:#f4ece0;
+  --paper2:#ebe0cf;
+  --card:#fbf6ec;
+  --burg:#6e1f2a;
+  --burg-d:#511620;
+  --gold:#b5832e;
+  --teal:#2f5d57;
+  --line:#cbbca3;
+  --ok:#3d6b4a;
+  --no:#9a3b3b;
+  --shadow:rgba(40,25,15,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+button,.mode,.choice,.token{touch-action:manipulation}
+html,body{height:100%}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(181,131,46,.08), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(110,31,42,.06), transparent 46%);
+  color:var(--ink);
+  min-height:100vh;
+  -webkit-user-select:none;user-select:none;
+  overflow-x:hidden;
+}
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px 80px}
+
+/* ---------- HOME ---------- */
+header{text-align:center;margin-bottom:26px}
+.kicker{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--burg);font-weight:600}
+h1{font-family:var(--serif);font-weight:600;font-size:44px;line-height:1;margin:6px 0 4px;letter-spacing:-.02em}
+.sub{font-size:13px;color:#7a6a55;font-style:italic;font-family:var(--serif)}
+
+.deckpick{display:flex;align-items:center;gap:10px;justify-content:center;margin:20px 0 4px;flex-wrap:wrap}
+.deckpick label{font-size:12px;color:#7a6a55;letter-spacing:.02em}
+select{
+  font-family:var(--sans);font-size:14px;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:9px 13px;max-width:230px;cursor:pointer;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' stroke='%236e1f2a' stroke-width='1.5' fill='none'/></svg>");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;
+}
+
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+@media(max-width:520px){.modes{grid-template-columns:1fr}}
+.mode{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:20px 18px;cursor:pointer;text-align:left;transition:transform .13s,box-shadow .13s,border-color .13s;
+  box-shadow:0 10px 26px -20px var(--shadow);position:relative;overflow:hidden;
+}
+.mode:active{transform:scale(.98)}
+.mode:hover{border-color:var(--gold)}
+.mode .mi{font-size:22px;margin-bottom:9px;display:block}
+.mode h3{font-family:var(--serif);font-size:20px;font-weight:600;margin-bottom:5px}
+.mode p{font-size:12.5px;color:#7a6a55;line-height:1.45}
+.mode .tag{position:absolute;top:14px;right:14px;font-size:9px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--gold);font-weight:600}
+
+.loading,.errbox{text-align:center;padding:50px 20px;color:#7a6a55;font-size:14px}
+.errbox b{color:var(--burg);font-family:var(--serif)}
+
+/* ---------- IN-GAME SHELL ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.back{background:none;border:1px solid var(--line);border-radius:30px;padding:8px 15px;
+  font-family:var(--sans);font-size:13px;color:#5a4d3c;cursor:pointer;transition:.13s}
+.back:hover{border-color:var(--gold)}
+.score{font-size:13px;color:#7a6a55}
+.score b{font-family:var(--serif);color:var(--ink);font-size:18px}
+.modetitle{font-family:var(--serif);font-size:15px;color:var(--burg);font-weight:600}
+
+.play{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:32px 24px;min-height:340px;box-shadow:0 16px 38px -24px var(--shadow);
+  display:flex;flex-direction:column;
+}
+.prompt{text-align:center;margin-bottom:8px}
+.plabel{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px}
+.sentence{font-family:var(--serif);font-size:26px;line-height:1.4;text-align:center;color:var(--ink)}
+.sentence .gap{display:inline-block;min-width:82px;border-bottom:3px solid var(--gold);
+  margin:0 5px;color:var(--gold);font-weight:600}
+.sentence .filled{color:var(--teal);border-bottom-color:var(--teal)}
+.en{font-size:14px;color:#8a7a63;font-style:italic;text-align:center;margin-top:14px;font-family:var(--serif)}
+.big{font-family:var(--serif);font-size:38px;font-weight:600;text-align:center;color:var(--ink);margin:8px 0}
+
+/* choice buttons (tap answers) */
+.choices{display:grid;gap:11px;margin-top:26px}
+.choice{
+  background:var(--paper);border:1px solid var(--line);border-radius:13px;
+  padding:15px 18px;font-family:var(--serif);font-size:19px;color:var(--ink);
+  cursor:pointer;text-align:center;transition:.12s;
+}
+.choice:active{transform:scale(.98)}
+.choice:hover{border-color:var(--gold)}
+.choice.correct{background:rgba(61,107,74,.14);border-color:var(--ok);color:var(--ok)}
+.choice.wrong{background:rgba(154,59,59,.12);border-color:var(--no);color:var(--no)}
+.choice.dim{opacity:.4}
+
+/* scramble tokens */
+.assembled{min-height:56px;border:2px dashed var(--line);border-radius:13px;
+  padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;margin-top:20px;
+  background:rgba(255,255,255,.4)}
+.assembled:empty::before{content:'tap words below in order';color:#b3a489;font-size:13px;
+  font-style:italic;font-family:var(--serif);margin:auto}
+.bank{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:18px}
+.token{
+  background:var(--card);border:1px solid var(--line);border-radius:11px;
+  padding:11px 15px;font-family:var(--serif);font-size:19px;color:var(--ink);cursor:pointer;transition:.12s;
+}
+.token:active{transform:scale(.95)}
+.token:hover{border-color:var(--gold)}
+.token.used{opacity:.28;pointer-events:none}
+.tok-in{background:rgba(47,93,87,.1);border-color:var(--teal);color:var(--teal)}
+
+/* grammar note block */
+.gnote{margin:6px auto 18px;max-width:480px;font-size:14px;line-height:1.55;color:#5a4d3c;
+  text-align:left;background:rgba(181,131,46,.09);border-left:3px solid var(--gold);
+  padding:13px 16px;border-radius:6px}
+.gnote b{color:var(--burg);font-weight:600}
+.gnote i{color:var(--teal);font-style:normal;font-weight:500}
+
+/* write & check (pencil mode) */
+.writ{text-align:center}
+.writ .cue{font-size:12px;color:#8a7a63;margin:18px 0 8px;font-style:italic;font-family:var(--serif)}
+.reveal{background:rgba(47,93,87,.08);border:1px solid var(--line);border-radius:14px;
+  padding:22px;margin-top:18px;animation:fade .3s}
+.reveal .answer{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--teal)}
+.reveal .rex{font-size:14px;color:#5a4d3c;font-style:italic;margin-top:12px;font-family:var(--serif)}
+
+/* feedback + controls */
+.fb{text-align:center;font-family:var(--serif);font-size:16px;margin-top:20px;min-height:24px;font-weight:600}
+.fb.ok{color:var(--ok)}
+.fb.no{color:var(--no)}
+.controls{display:flex;gap:10px;margin-top:auto;padding-top:24px}
+.btn{flex:1;border:none;border-radius:13px;padding:15px;font-family:var(--sans);
+  font-size:15px;font-weight:600;cursor:pointer;transition:.13s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--burg);color:var(--paper)}
+.btn-primary:hover{background:var(--burg-d)}
+.btn-ghost{background:var(--paper);color:#5a4d3c;border:1px solid var(--line);flex:0 0 auto;padding:15px 20px}
+.spk{background:var(--paper2);border:1px solid var(--line);border-radius:50%;width:44px;height:44px;
+  cursor:pointer;font-size:19px;display:inline-flex;align-items:center;justify-content:center;transition:.13s}
+.spk:hover{border-color:var(--gold);background:#fff}
+.audiorow{text-align:center;margin:6px 0 10px}
+
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.grade2 .btn{width:100%}
+.btn-no{background:rgba(154,59,59,.12);color:var(--no);border:1px solid var(--no)}
+.btn-ok{background:rgba(61,107,74,.14);color:var(--ok);border:1px solid var(--ok)}
+
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.hidden{display:none!important}
+
+/* session summary */
+.summary{text-align:center;animation:fade .3s}
+.summary h2{font-family:var(--serif);font-size:30px;font-weight:600;margin-bottom:6px}
+.summary .sc{font-family:var(--serif);font-size:52px;font-weight:600;color:var(--burg);margin:10px 0 4px}
+.summary .sc small{font-size:20px;color:#8a7a63}
+.summary p{color:#7a6a55;font-size:13.5px}
+.misslist{margin:20px auto 0;max-width:440px;text-align:left}
+.misslist h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px;text-align:center}
+.miss{display:flex;justify-content:space-between;gap:14px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.miss .mq{color:#5a4d3c}
+.miss .ma{font-family:var(--serif);color:var(--teal);font-weight:600;text-align:right}
+footer a{color:var(--burg);cursor:pointer}
+footer{text-align:center;margin-top:26px;font-size:11px;color:#b3a489}
+footer a{color:var(--burg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- HOME -->
+  <div id="home">
+    <header>
+      <div class="kicker">Alıştırma · Practice</div>
+      <h1>Hafıza Oyun</h1>
+      <div class="sub">tap, drag & write — put the words to work</div>
+    </header>
+
+    <div class="deckpick">
+      <label for="deck">Deck:</label>
+      <select id="deck"><option>Loading…</option></select>
+    </div>
+
+    <div id="modeGrid" class="modes"></div>
+    <div id="homeMsg"></div>
+
+    <footer>Pulls its words from your flashcards. <a href="index.html">‹ Back to flashcards</a> · <a id="reloadLink">Reload</a></footer>
+  </div>
+
+  <!-- GAME -->
+  <div id="game" class="hidden">
+    <div class="topbar">
+      <button class="back" id="backBtn">‹ Modes</button>
+      <div class="modetitle" id="gTitle"></div>
+      <div class="score">Score <b id="gScore">0</b></div>
+    </div>
+    <div class="play" id="stage"></div>
+  </div>
+</div>
+
+<script>
+/* ============ DATA: read the deck from the flashcard file ============ */
+let DECK=[], DECKS=[], activeDeck="Hepsi", curMode=null, score=0, round=null;
+let qNum=0, misses=[], curMiss=null;
+const ROUND_LEN=10;
+
+const FLASHCARD_FILE="index.html"; // same repo
+
+async function loadDeck(){
+  // Try to fetch the flashcard file and extract its DECK array.
+  try{
+    const res=await fetch(FLASHCARD_FILE,{cache:"no-store"});
+    if(!res.ok) throw new Error("fetch failed");
+    const txt=await res.text();
+    const m=txt.match(/const DECK\s*=\s*(\[[\s\S]*?\n\]);/);
+    if(!m) throw new Error("deck not found");
+    // safe-ish parse: the array is plain object literals, evaluate in a Function
+    DECK=Function('"use strict";return ('+m[1]+')')();
+    return true;
+  }catch(e){
+    return false;
+  }
+}
+
+function buildDeckList(){
+  DECKS=["Hepsi",...[...new Set(DECK.map(c=>c.d))]];
+  const sel=document.getElementById("deck");
+  sel.innerHTML=DECKS.map(d=>`<option value="${d}">${d==="Hepsi"?"All decks":d}</option>`).join("");
+  sel.onchange=()=>{activeDeck=sel.value;};
+}
+
+/* pool for the active deck */
+function pool(){return DECK.filter(c=>activeDeck==="Hepsi"||c.d===activeDeck);}
+/* cards whose example has a *marked* target */
+function clozePool(){return pool().filter(c=>c.ex&&/\*[^*]+\*/.test(c.ex[0]));}
+function notePool(){return pool().filter(c=>c.note);}
+function casePool(){return pool().filter(c=>/\((DAT|ABL|INSTR|LOC|ACC)\)/.test(c.en));}
+
+/* helpers */
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function clean(s){return s.replace(/\*/g,"");}
+function target(ex){const m=ex.match(/\*([^*]+)\*/);return m?m[1]:"";}
+function blanked(ex){return ex.replace(/\*([^*]+)\*/,'<span class="gap" id="gap">_____</span>');}
+
+/* ---------- AUDIO ---------- */
+let trVoice=null;
+function pickVoice(){try{trVoice=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith("tr"))||null;}catch(e){}}
+if("speechSynthesis"in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+let primed=false;
+function prime(){if(primed||!("speechSynthesis"in window))return;try{const u=new SpeechSynthesisUtterance("");u.volume=0;speechSynthesis.speak(u);}catch(e){}primed=true;}
+document.addEventListener("touchstart",prime,{once:true,passive:true});
+document.addEventListener("click",prime,{once:true});
+function speak(t){if(!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(clean(t));u.lang="tr-TR";if(trVoice)u.voice=trVoice;u.rate=.9;speechSynthesis.speak(u);}
+function norm(s){return s.toLocaleLowerCase("tr-TR").replace(/[.,!?;:()"'…]/g,"").replace(/\s+/g," ").trim();}
+
+/* ============ MODES ============ */
+const MODES=[
+  {id:"blank", icon:"◱", name:"Fill the blank", tag:"tap", desc:"A sentence with a gap — tap the word that fits.", need:()=>clozePool().length>=4},
+  {id:"match", icon:"⇄", name:"Meaning match", tag:"tap", desc:"See a word, tap its meaning. Quick warm-up.", need:()=>pool().length>=4},
+  {id:"scramble", icon:"⤮", name:"Word scramble", tag:"tap", desc:"Rebuild a jumbled Turkish sentence, word by word.", need:()=>clozePool().length>=1},
+  {id:"case", icon:"⌥", name:"Which case?", tag:"tap", desc:"Pick the case a verb demands: -e, -den, -le…", need:()=>casePool().length>=1},
+  {id:"grammar", icon:"❧", name:"Grammar check", tag:"tap", desc:"Read the rule, then name it or pick the form.", need:()=>notePool().length>=4},
+  {id:"listen", icon:"◉", name:"Listen & pick", tag:"tap · audio", desc:"Hear the Turkish, tap what you heard. Needs sound on.", need:()=>pool().length>=4},
+  {id:"write", icon:"✎", name:"Write & check", tag:"pencil", desc:"Write the Turkish on paper, then reveal and self-grade.", need:()=>pool().length>=1},
+];
+
+function renderHome(){
+  const grid=document.getElementById("modeGrid");
+  grid.innerHTML=MODES.map(m=>`
+    <div class="mode" data-m="${m.id}">
+      <span class="tag">${m.tag}</span>
+      <span class="mi">${m.icon}</span>
+      <h3>${m.name}</h3>
+      <p>${m.desc}</p>
+    </div>`).join("");
+  grid.querySelectorAll(".mode").forEach(el=>{
+    el.onclick=()=>startMode(el.dataset.m);
+  });
+}
+
+function startMode(id){
+  const m=MODES.find(x=>x.id===id);
+  if(!m.need()){
+    flashHomeMsg(`Not enough cards in “${activeDeck==="Hepsi"?"All decks":activeDeck}” for ${m.name}. Try another deck.`);
+    return;
+  }
+  curMode=id;score=0;qNum=0;misses=[];
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  document.getElementById("gTitle").textContent=m.name;
+  updateScore();
+  nextRound();
+}
+function flashHomeMsg(t){
+  const el=document.getElementById("homeMsg");
+  el.innerHTML=`<div class="errbox">${t}</div>`;
+  setTimeout(()=>{el.innerHTML="";},3200);
+}
+function updateScore(){document.getElementById("gScore").textContent=`${score} · ${Math.min(qNum,ROUND_LEN)}/${ROUND_LEN}`;}
+function goHome(){
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
+  document.getElementById("homeMsg").innerHTML="";
+}
+function recordMiss(){if(curMiss)misses.push(curMiss);}
+
+function nextRound(){
+  if(qNum>=ROUND_LEN){showSummary();return;}
+  qNum++;updateScore();curMiss=null;
+  const dispatch={blank:roundBlank,match:roundMatch,scramble:roundScramble,case:roundCase,grammar:roundGrammar,listen:roundListen,write:roundWrite};
+  dispatch[curMode]();
+}
+
+function showSummary(){
+  const stage=document.getElementById("stage");
+  const perfect=score===ROUND_LEN;
+  stage.innerHTML=`
+    <div class="summary">
+      <h2>${perfect?"Mükemmel!":"Seans bitti"}</h2>
+      <div class="sc">${score}<small> / ${ROUND_LEN}</small></div>
+      <p>${perfect?"A clean round — well earned.":misses.length?"Worth a second look at the ones below.":"Solid round."}</p>
+      ${misses.length?`
+        <div class="misslist">
+          <h4>Missed this round</h4>
+          ${misses.map(m=>`<div class="miss"><span class="mq">${m.q}</span><span class="ma">${m.a}</span></div>`).join("")}
+        </div>`:""}
+      <div class="controls" style="margin-top:26px">
+        <button class="btn btn-ghost" id="toModes">Modes</button>
+        <button class="btn btn-primary" id="again">Another round ›</button>
+      </div>
+    </div>`;
+  document.getElementById("again").onclick=()=>{score=0;qNum=0;misses=[];updateScore();nextRound();};
+  document.getElementById("toModes").onclick=goHome;
+}
+
+/* ---------- MODE 1: FILL THE BLANK ---------- */
+function roundBlank(){
+  const cp=clozePool();
+  const card=rnd(cp);
+  const ans=target(card.ex[0]);
+  curMiss={q:clean(card.ex[0]),a:ans};
+  // distractors: other target words, deduped against the answer and each other
+  const seen=new Set([ans]);
+  const others=[];
+  for(const c of shuffle(cp)){
+    const t=target(c.ex[0]);
+    if(!seen.has(t)){seen.add(t);others.push(t);}
+    if(others.length===3)break;
+  }
+  const opts=shuffle([ans,...others]);
+  const stage=document.getElementById("stage");
+  stage.innerHTML=`
+    <div class="prompt">
+      <div class="plabel">Fill the blank</div>
+      <div class="sentence">${blanked(card.ex[0])}</div>
+      <div class="en">${card.ex[1]||""}</div>
+    </div>
+    <div class="audiorow"><button class="spk" id="hear">🔊</button></div>
+    <div class="choices" id="choices"></div>
+    <div class="fb" id="fb"></div>
+    <div class="controls hidden" id="ctrl">
+      <button class="btn btn-primary" id="nextBtn">Next ›</button>
+    </div>`;
+  const box=document.getElementById("choices");
+  opts.forEach(o=>{
+    const b=document.createElement("button");b.className="choice";b.textContent=o;
+    b.onclick=()=>{
+      if(box.dataset.done)return;box.dataset.done="1";
+      const gap=document.getElementById("gap");
+      if(o===ans){
+        b.classList.add("correct");score++;updateScore();
+        if(gap){gap.textContent=o;gap.classList.add("filled");}
+        feedback(true);speak(clean(card.ex[0]));
+      }else{
+        b.classList.add("wrong");
+        [...box.children].forEach(c=>{if(c.textContent===ans)c.classList.add("correct");});
+        if(gap){gap.textContent=ans;gap.classList.add("filled");}
+        feedback(false);recordMiss();
+      }
+      [...box.children].forEach(c=>{if(!c.classList.contains("correct")&&!c.classList.contains("wrong"))c.classList.add("dim");});
+      showNext();
+    };
+    box.appendChild(b);
+  });
+  document.getElementById("hear").onclick=()=>speak(clean(card.ex[0]));
+}
+
+/* ---------- MODE 2: MEANING MATCH ---------- */
+function roundMatch(){
+  const p=pool();
+  const card=rnd(p);
+  const tr2en=Math.random()<0.5;
+  const q=tr2en?card.tr:card.en;
+  const ans=tr2en?card.en:card.tr;
+  curMiss={q,a:ans};
+  const seen=new Set([ans]);
+  const others=[];
+  for(const c of shuffle(p)){
+    const t=tr2en?c.en:c.tr;
+    if(!seen.has(t)){seen.add(t);others.push(t);}
+    if(others.length===3)break;
+  }
+  const opts=shuffle([ans,...others]);
+  const stage=document.getElementById("stage");
+  stage.innerHTML=`
+    <div class="prompt">
+      <div class="plabel">${tr2en?"What does it mean?":"Say it in Turkish"}</div>
+      <div class="big">${q}</div>
+      ${tr2en?'<div class="audiorow"><button class="spk" id="hear">🔊</button></div>':''}
+    </div>
+    <div class="choices" id="choices"></div>
+    <div class="fb" id="fb"></div>
+    <div class="controls hidden" id="ctrl"><button class="btn btn-primary" id="nextBtn">Next ›</button></div>`;
+  const box=document.getElementById("choices");
+  opts.forEach(o=>{
+    const b=document.createElement("button");b.className="choice";b.textContent=o;
+    b.onclick=()=>{
+      if(box.dataset.done)return;box.dataset.done="1";
+      if(o===ans){b.classList.add("correct");score++;updateScore();feedback(true);}
+      else{b.classList.add("wrong");[...box.children].forEach(c=>{if(c.textContent===ans)c.classList.add("correct");});feedback(false);recordMiss();}
+      [...box.children].forEach(c=>{if(!c.classList.contains("correct")&&!c.classList.contains("wrong"))c.classList.add("dim");});
+      if(!tr2en)speak(card.tr);
+      showNext();
+    };
+    box.appendChild(b);
+  });
+  const h=document.getElementById("hear");if(h)h.onclick=()=>speak(card.tr);
+}
+
+/* ---------- MODE 3: WORD SCRAMBLE ---------- */
+function roundScramble(){
+  const cp=clozePool();
+  // prefer sentences of a friendly length
+  const cands=cp.filter(c=>{const w=clean(c.ex[0]).split(/\s+/).length;return w>=3&&w<=8;});
+  const card=rnd(cands.length?cands:cp);
+  const sentence=clean(card.ex[0]).replace(/[.!?]$/,"");
+  curMiss={q:card.ex[1]||"—",a:sentence};
+  let missFlagged=false;
+  const words=sentence.split(/\s+/);
+  const stage=document.getElementById("stage");
+  stage.innerHTML=`
+    <div class="prompt">
+      <div class="plabel">Put it in order</div>
+      <div class="en" style="font-size:16px;margin-top:0">${card.ex[1]||""}</div>
+    </div>
+    <div class="assembled" id="asm"></div>
+    <div class="bank" id="bank"></div>
+    <div class="fb" id="fb"></div>
+    <div class="controls" id="ctrl">
+      <button class="btn btn-ghost" id="undo">Undo</button>
+      <button class="btn btn-primary" id="check">Check</button>
+    </div>`;
+  const asm=document.getElementById("asm"),bank=document.getElementById("bank");
+  const order=[];
+  shuffle(words.map((w,i)=>({w,i}))).forEach(({w,i})=>{
+    const t=document.createElement("button");t.className="token";t.textContent=w;t.dataset.i=i;
+    t.onclick=()=>{
+      if(t.classList.contains("used"))return;
+      t.classList.add("used");
+      const placed=document.createElement("button");placed.className="token tok-in";placed.textContent=w;
+      placed.onclick=()=>{placed.remove();t.classList.remove("used");order.splice(order.indexOf(t),1);};
+      asm.appendChild(placed);order.push(t);
+    };
+    bank.appendChild(t);
+  });
+  document.getElementById("undo").onclick=()=>{
+    const last=order.pop();if(!last)return;last.classList.remove("used");
+    asm.lastChild&&asm.lastChild.remove();
+  };
+  document.getElementById("check").onclick=()=>{
+    const built=[...asm.children].map(c=>c.textContent).join(" ");
+    const fb=document.getElementById("fb");
+    if(norm(built)===norm(sentence)){
+      score++;updateScore();fb.className="fb ok";fb.textContent="Doğru! ✓";
+      speak(sentence);
+      document.getElementById("ctrl").innerHTML='<button class="btn btn-primary" id="nextBtn">Next ›</button>';
+      document.getElementById("nextBtn").onclick=nextRound;
+    }else{
+      fb.className="fb no";fb.textContent="Not quite — try rearranging.";
+      if(!missFlagged){missFlagged=true;recordMiss();}
+    }
+  };
+}
+
+/* ---------- MODE 4: WHICH CASE? ---------- */
+const CASES=[
+  {k:"DAT",label:"-e / -a",gloss:"dative (to)"},
+  {k:"ABL",label:"-den / -dan",gloss:"ablative (from)"},
+  {k:"INSTR",label:"-le / ile",gloss:"instrumental (with)"},
+  {k:"LOC",label:"-de / -da",gloss:"locative (at/in)"},
+  {k:"ACC",label:"-i / -ı",gloss:"accusative (the …)"},
+];
+function roundCase(){
+  const cp=casePool();
+  const card=rnd(cp);
+  const k=(card.en.match(/\((DAT|ABL|INSTR|LOC|ACC)\)/)||[])[1];
+  const correct=CASES.find(c=>c.k===k);
+  const others=shuffle(CASES.filter(c=>c.k!==k)).slice(0,3);
+  const opts=shuffle([correct,...others]);
+  const verb=card.tr;
+  const gloss=card.en.replace(/\s*\((DAT|ABL|INSTR|LOC|ACC)\)/,"");
+  curMiss={q:verb,a:correct.label};
+  const stage=document.getElementById("stage");
+  stage.innerHTML=`
+    <div class="prompt">
+      <div class="plabel">Which case does it take?</div>
+      <div class="big">${verb}</div>
+      <div class="en">${gloss}</div>
+    </div>
+    <div class="choices" id="choices"></div>
+    <div class="fb" id="fb"></div>
+    <div class="controls hidden" id="ctrl"><button class="btn btn-primary" id="nextBtn">Next ›</button></div>`;
+  const box=document.getElementById("choices");
+  opts.forEach(o=>{
+    const b=document.createElement("button");b.className="choice";b.innerHTML=`${o.label} <span style="font-size:13px;color:#8a7a63">· ${o.gloss}</span>`;
+    b.onclick=()=>{
+      if(box.dataset.done)return;box.dataset.done="1";
+      if(o.k===correct.k){b.classList.add("correct");score++;updateScore();feedback(true);}
+      else{b.classList.add("wrong");[...box.children].forEach(c=>{if(c.textContent.includes(correct.label))c.classList.add("correct");});feedback(false);recordMiss();}
+      [...box.children].forEach(c=>{if(!c.classList.contains("correct")&&!c.classList.contains("wrong"))c.classList.add("dim");});
+      // show the example to reinforce
+      const fb=document.getElementById("fb");
+      fb.innerHTML+=`<div class="en" style="margin-top:10px">${clean(card.ex[0])}</div>`;
+      speak(clean(card.ex[0]));
+      showNext();
+    };
+    box.appendChild(b);
+  });
+}
+
+/* ---------- MODE 5: GRAMMAR CHECK ---------- */
+function roundGrammar(){
+  const np=notePool();
+  const card=rnd(np);
+  const ans=card.tr; // the rule name
+  curMiss={q:clean(card.ex[0]),a:ans};
+  const seen=new Set([ans]);
+  const others=[];
+  for(const c of shuffle(np)){
+    if(!seen.has(c.tr)){seen.add(c.tr);others.push(c.tr);}
+    if(others.length===3)break;
+  }
+  const opts=shuffle([ans,...others]);
+  const stage=document.getElementById("stage");
+  stage.innerHTML=`
+    <div class="prompt">
+      <div class="plabel">Which rule is this?</div>
+      <div class="gnote">${card.note}</div>
+      <div class="en">${clean(card.ex[0])}</div>
+    </div>
+    <div class="choices" id="choices"></div>
+    <div class="fb" id="fb"></div>
+    <div class="controls hidden" id="ctrl"><button class="btn btn-primary" id="nextBtn">Next ›</button></div>`;
+  const box=document.getElementById("choices");
+  opts.forEach(o=>{
+    const b=document.createElement("button");b.className="choice";b.style.fontSize="17px";b.textContent=o;
+    b.onclick=()=>{
+      if(box.dataset.done)return;box.dataset.done="1";
+      if(o===ans){b.classList.add("correct");score++;updateScore();feedback(true);}
+      else{b.classList.add("wrong");[...box.children].forEach(c=>{if(c.textContent===ans)c.classList.add("correct");});feedback(false);recordMiss();}
+      [...box.children].forEach(c=>{if(!c.classList.contains("correct")&&!c.classList.contains("wrong"))c.classList.add("dim");});
+      showNext();
+    };
+    box.appendChild(b);
+  });
+}
+
+/* ---------- MODE: LISTEN & PICK ---------- */
+function roundListen(){
+  const p=pool();
+  const card=rnd(p);
+  const ans=card.tr;
+  curMiss={q:"🔊 "+(card.en||""),a:ans};
+  const seen=new Set([ans]);
+  const others=[];
+  for(const c of shuffle(p)){
+    if(!seen.has(c.tr)){seen.add(c.tr);others.push(c.tr);}
+    if(others.length===3)break;
+  }
+  const opts=shuffle([ans,...others]);
+  const stage=document.getElementById("stage");
+  stage.innerHTML=`
+    <div class="prompt">
+      <div class="plabel">What did you hear?</div>
+      <div class="audiorow" style="margin:14px 0 6px">
+        <button class="spk" id="hear" style="width:64px;height:64px;font-size:26px">🔊</button>
+      </div>
+      <div class="en">tap to replay · pick the phrase you heard</div>
+    </div>
+    <div class="choices" id="choices"></div>
+    <div class="fb" id="fb"></div>
+    <div class="controls hidden" id="ctrl"><button class="btn btn-primary" id="nextBtn">Next ›</button></div>`;
+  const play=()=>speak(ans);
+  document.getElementById("hear").onclick=play;
+  setTimeout(play,300); // auto-play once
+  const box=document.getElementById("choices");
+  opts.forEach(o=>{
+    const b=document.createElement("button");b.className="choice";b.textContent=o;
+    b.onclick=()=>{
+      if(box.dataset.done)return;box.dataset.done="1";
+      if(o===ans){b.classList.add("correct");score++;updateScore();feedback(true);}
+      else{b.classList.add("wrong");[...box.children].forEach(c=>{if(c.textContent===ans)c.classList.add("correct");});feedback(false);recordMiss();}
+      [...box.children].forEach(c=>{if(!c.classList.contains("correct")&&!c.classList.contains("wrong"))c.classList.add("dim");});
+      const fb=document.getElementById("fb");
+      fb.innerHTML+=`<div class="en" style="margin-top:8px">${card.en||""}</div>`;
+      showNext();
+    };
+    box.appendChild(b);
+  });
+}
+
+/* ---------- MODE 6: WRITE & CHECK (pencil) ---------- */
+function roundWrite(){
+  const p=pool();
+  const card=rnd(p);
+  curMiss={q:card.en,a:card.tr};
+  const stage=document.getElementById("stage");
+  stage.innerHTML=`
+    <div class="writ">
+      <div class="plabel">Write it in Turkish</div>
+      <div class="big" style="font-size:30px">${card.en}</div>
+      <div class="cue">write your answer on paper / with the Pencil, then reveal</div>
+      <div id="revealSlot"></div>
+    </div>
+    <div class="controls" id="ctrl">
+      <button class="btn btn-primary" id="revealBtn">Reveal answer</button>
+    </div>`;
+  document.getElementById("revealBtn").onclick=()=>{
+    document.getElementById("revealSlot").innerHTML=`
+      <div class="reveal">
+        <div class="answer">${card.tr}</div>
+        <div class="audiorow"><button class="spk" id="hear">🔊</button></div>
+        <div class="rex">${clean(card.ex[0])}<br><span style="color:#8a7a63">${card.ex[1]||""}</span></div>
+      </div>`;
+    document.getElementById("hear").onclick=()=>speak(card.tr);
+    speak(card.tr);
+    document.getElementById("ctrl").innerHTML=`
+      <div class="grade2" style="width:100%">
+        <button class="btn btn-no" id="gNo">Missed it</button>
+        <button class="btn btn-ok" id="gOk">Got it ✓</button>
+      </div>`;
+    document.getElementById("gOk").onclick=()=>{score++;updateScore();nextRound();};
+    document.getElementById("gNo").onclick=()=>{recordMiss();nextRound();};
+  };
+}
+
+/* ---------- shared feedback / next ---------- */
+function feedback(ok){
+  const fb=document.getElementById("fb");
+  if(!fb)return;
+  fb.className="fb "+(ok?"ok":"no");
+  fb.textContent=ok?rnd(["Doğru! ✓","Aynen! ✓","Harika ✓","Tamam ✓"]):"Not this one";
+}
+function showNext(){
+  const c=document.getElementById("ctrl");
+  if(!c)return;c.classList.remove("hidden");
+  const n=document.getElementById("nextBtn");if(n)n.onclick=nextRound;
+}
+
+/* ============ BOOT ============ */
+document.getElementById("backBtn").onclick=goHome;
+document.getElementById("reloadLink").onclick=()=>location.reload();
+
+(async function init(){
+  const grid=document.getElementById("modeGrid");
+  grid.innerHTML='<div class="loading">Loading your words…</div>';
+  const ok=await loadDeck();
+  if(!ok || !DECK.length){
+    document.getElementById("deck").innerHTML='<option>—</option>';
+    grid.innerHTML=`<div class="errbox">
+      <b>Couldn't load your flashcard words.</b><br><br>
+      This game reads them from <code>index.html</code> in the same folder.
+      It works once both files are hosted together (like on your GitHub Pages site).
+      If you're opening this file on its own, upload it next to your flashcards first.
+    </div>`;
+    return;
+  }
+  buildDeckList();
+  renderHome();
+})();
+</script>
+</body>
+</html>
