@@ -4,12 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hafıza — Turkish SRS</title>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#6e1f2a">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Hafıza">
-<link rel="apple-touch-icon" href="icon-180.png">
 <style>
 /* fonts: fully self-contained, no network needed (works offline on iPad) */
 
@@ -79,6 +73,11 @@ h1{font-family:var(--serif);font-weight:900;font-size:46px;line-height:1;margin:
 .tf{margin-top:10px;font-size:13px;font-family:var(--sans)}
 .tf.ok{color:#3d6b4a;font-weight:600}
 .tf.no{color:#9a3b3b}
+.gnote{margin:14px auto 4px;max-width:440px;font-size:13.5px;line-height:1.55;color:#5a4d3c;
+  text-align:left;background:rgba(181,131,46,.09);border-left:3px solid var(--gold);
+  padding:11px 14px;border-radius:6px}
+.gnote b{color:var(--burg);font-weight:600}
+.gnote i{color:var(--teal);font-style:normal;font-weight:500}
 
 .card{
   position:relative;background:#fbf6ec;border:1px solid var(--line);
@@ -434,65 +433,179 @@ const DECK = [
 {d:"Hâl Hatır",tr:"ne demek, rica ederim",en:"not at all, you're welcome",ex:["— Sağ ol! — *Ne demek, rica ederim*.","— Thanks! — Not at all, you're welcome."]},
 {d:"Hâl Hatır",tr:"görüşürüz inşallah",en:"see you, hopefully",ex:["Hadi *görüşürüz inşallah*.","Alright, see you soon hopefully."]},
 
-// ---- PAZARLIK: property negotiation — vocab ----
-{d:"Pazarlık",tr:"kaparo",en:"earnest money / holding deposit",ex:["Anlaşırsak hemen *kaparo* verebilirim.","If we agree I can put down a deposit right away."]},
-{d:"Pazarlık",tr:"tapu harcı",en:"title-deed tax",ex:["*Tapu harcını* kimin ödeyeceği önemli.","Who pays the title-deed tax matters."]},
-{d:"Pazarlık",tr:"satış vaadi sözleşmesi",en:"preliminary sale contract",ex:["Avukatım *satış vaadi sözleşmesini* hazırlayacak.","My lawyer will prepare the preliminary sale contract."]},
-{d:"Pazarlık",tr:"ekspertiz raporu",en:"valuation / appraisal report",ex:["Daire için *ekspertiz raporu* yaptırmak istiyorum.","I want to get a valuation report done for the flat."]},
-{d:"Pazarlık",tr:"pazarlık payı",en:"room for negotiation",ex:["Fiyatta *pazarlık payı* var mı?","Is there room for negotiation on the price?"]},
-{d:"Pazarlık",tr:"son teklif",en:"final offer",ex:["Bu benim *son teklifim*, üstüne çıkamam.","This is my final offer, I can't go above it."]},
-{d:"Pazarlık",tr:"teslim tarihi",en:"handover date",ex:["Daire ne zaman *teslim* edilir?","When will the flat be handed over?"]},
-{d:"Pazarlık",tr:"ek masraf",en:"extra cost / expense",ex:["Bunların hepsi *ek masraf*.","These are all extra costs."]},
+// ==== DİLBİLGİSİ I — core grammar (concept + cloze pairs) ====
+// each rule: one concept card (with note) + one or two cloze practice cards
+{d:"Dilbilgisi I",tr:"Şimdiki zaman: -iyor",en:"present continuous tense",note:"<b>-(i)yor</b> = the present/now tense: an action happening now or these days. Stem + buffer vowel + <i>yor</i> + person ending. <i>gel-iyor-um</i> = I am coming. Vowel harmony: yaz→yaz<i>ı</i>yor, gör→gör<i>ü</i>yor.",ex:["Şu an kitap oku*yorum*.","I am reading a book right now."]},
+{d:"Dilbilgisi I",tr:"-iyor pratik (gitmek)",en:"continuous practice: 'she is going'",ex:["O şimdi eve *gidiyor*.","She is going home now."]},
+{d:"Dilbilgisi I",tr:"Geniş zaman: -ar/-er",en:"aorist (habitual/general) tense",note:"The <b>aorist</b> <b>-ar/-er/-ir</b> marks habits, general truths, and willingness — not a specific moment. <i>Her sabah çay içerim</i> = I drink tea every morning. Contrast with -iyor (right now). Also used for offers: <i>Çay içer misin?</i>",ex:["Her sabah kahve *içerim*.","I drink coffee every morning."]},
+{d:"Dilbilgisi I",tr:"Belirli geçmiş: -di",en:"definite past tense (witnessed)",note:"<b>-di/-dı/-du/-dü</b> = the seen/certain past: something you witnessed or know happened. <i>geldi</i> = he came (I know it). Consonant-hardens after voiceless stems: <i>git→gitti</i>, <i>yaz→yazdı</i>.",ex:["Dün sinemaya *gittik*.","We went to the cinema yesterday."]},
+{d:"Dilbilgisi I",tr:"Belirsiz geçmiş: -miş",en:"reported/evidential past (-miş)",note:"<b>-miş/-mış</b> = the <i>evidential</i> past: hearsay, inference, or something you didn't witness directly. <i>gelmiş</i> = he came (apparently / I heard / I gather). Central to Turkish — English has no direct equivalent; you add 'apparently'.",ex:["Duyduğuma göre taşınmış*lar*.","Apparently they've moved, from what I hear."]},
+{d:"Dilbilgisi I",tr:"Gelecek zaman: -ecek",en:"future tense",note:"<b>-ecek/-acak</b> = will/going to. <i>gel-eceğim</i> = I will come (k softens to ğ before a vowel). <i>yap-acağım</i> = I'll do it.",ex:["Yarın seni *arayacağım*.","I will call you tomorrow."]},
+{d:"Dilbilgisi I",tr:"Ulaç -ip: gelip gidip",en:"the -ip converb (linking actions)",note:"<b>-ip</b> is a <i>converb</i>: it chains successive actions by the same subject, carrying the tense/person from the final verb. <i>Kalkıp gitti</i> = he got up and left. <i>Gelip beni gördü</i> = he came and saw me. Avoids repeating endings — very natural in speech.",ex:["Sabah erken *kalkıp* işe gitti.","He got up early and went to work."]},
+{d:"Dilbilgisi I",tr:"-ip pratik (alıp)",en:"-ip converb practice",ex:["Ekmeği *alıp* eve döndüm.","I bought the bread and returned home."]},
+{d:"Dilbilgisi I",tr:"Belirlilik: -i hâli",en:"definiteness via the accusative",note:"Turkish has <b>no 'the'</b>. Definiteness is shown by the <b>accusative suffix -i/-ı/-u/-ü</b> on a specific object. <i>Kitabı okudum</i> = I read <i>the</i> book (specific). <i>Kitap okudum</i> = I read <i>a</i> book / I did some reading. The suffix is the closest thing to 'the'.",ex:["*Kitabı* okudum, çok beğendim.","I read the book, I liked it a lot."]},
+{d:"Dilbilgisi I",tr:"Belirsizlik: bir",en:"indefiniteness with 'bir'",note:"<b>bir</b> ('one') doubles as the closest thing to <b>'a/an'</b>. <i>Bir kitap aldım</i> = I bought a book. Dropping <i>bir</i> makes it generic/plural-ish: <i>kitap aldım</i>. So <i>bir</i> ≈ a, and accusative -i ≈ the.",ex:["Dün *bir* film izledim.","I watched a film yesterday."]},
+{d:"Dilbilgisi I",tr:"İyelik ekleri: -im -in -i",en:"possessive suffixes",note:"Possession is a <b>suffix</b>, not a separate word. <i>ev</i> = house → <i>ev-im</i> my house, <i>ev-in</i> your house, <i>ev-i</i> his/her house, <i>ev-imiz</i> our house. Often paired with a genitive owner: <i>benim evim</i>.",ex:["Bu benim *evim*.","This is my house."]},
+{d:"Dilbilgisi I",tr:"Bulunma/yönelme/çıkma",en:"locative / dative / ablative cases",note:"Three spatial cases: <b>-de</b> (locative, at/in), <b>-e</b> (dative, to), <b>-den</b> (ablative, from). <i>ev-de</i> at home, <i>ev-e</i> to home, <i>ev-den</i> from home. These attach directly to the noun and carry huge meaning.",ex:["Okul*dan* çıkıp ev*e* gittim.","I left from school and went home."]},
+{d:"Dilbilgisi I",tr:"Soru eki: mi",en:"the question particle 'mi'",note:"<b>mi/mı/mu/mü</b> is a separate <i>clitic</i> that turns a statement into a yes/no question. <i>Geliyor musun?</i> = Are you coming? It harmonises with the preceding vowel and takes the person ending. Written separately but pronounced attached.",ex:["Sen de bizimle geliyor *musun*?","Are you coming with us too?"]},
 
-// ---- PAZARLIK: opening — establishing who you are ----
-{d:"Pazarlık",tr:"Merhaba, ilanla çok ilgileniyorum.",en:"Hello, I'm very interested in the listing.",ex:["Merhaba, *ilanla* çok ilgileniyorum.","Hello, I'm very interested in the listing."]},
-{d:"Pazarlık",tr:"Peşin alıcıyım, krediye ihtiyacım yok.",en:"I'm a cash buyer, I don't need a mortgage.",ex:["*Peşin* alıcıyım, krediye ihtiyacım yok.","I'm a cash buyer, I don't need a mortgage."]},
-{d:"Pazarlık",tr:"Hızlı ve sorunsuz kapatabilirim.",en:"I can close fast and cleanly.",ex:["Hızlı ve *sorunsuz* kapatabilirim.","I can close fast and cleanly."]},
-{d:"Pazarlık",tr:"Avukatım tapuyu çoktan kontrol etti, hazırım.",en:"My lawyer has already checked the title, I'm ready.",ex:["Avukatım tapuyu *çoktan* kontrol etti, hazırım.","My lawyer has already checked the title, I'm ready."]},
-{d:"Pazarlık",tr:"Bir aydır İstanbul'dayım, başka daireler de görüyorum.",en:"I've been in Istanbul a month, I'm also viewing other flats.",ex:["*Bir aydır* İstanbul'dayım, başka daireler de görüyorum.","I've been in Istanbul a month, I'm also viewing other flats."]},
+// ==== DİLBİLGİSİ II — advanced grammar ====
+{d:"Dilbilgisi II",tr:"Şart: -se/-sa",en:"conditional (if) mood",note:"<b>-se/-sa</b> = the conditional 'if'. <i>gelirsen</i> = if you come. Combine with the aorist for real conditions (<i>gelirse</i>, if he comes) or with past for hypotheticals (<i>gelseydi</i>, if he had come).",ex:["Vaktin olursa bana *uğrarsın*.","If you have time, drop by."]},
+{d:"Dilbilgisi II",tr:"Zarf-fiil: -ken",en:"the -ken converb (while)",note:"<b>-ken</b> = 'while / when', attached to a verb or even a noun. <i>gelirken</i> = while coming, <i>çocukken</i> = when (I was) a child. Sets a background action against which something else happens.",ex:["Eve *gelirken* seni gördüm.","I saw you while coming home."]},
+{d:"Dilbilgisi II",tr:"Ortaç: -en/-an",en:"present participle (the ...-ing one)",note:"<b>-en/-an</b> turns a verb into an adjective describing the doer: a <i>relative clause</i> on the subject. <i>gelen adam</i> = the man who is coming / the coming man. <i>koşan çocuk</i> = the running child.",ex:["Kapıda *bekleyen* adam kim?","Who is the man waiting at the door?"]},
+{d:"Dilbilgisi II",tr:"Ortaç: -dik",en:"object participle (-dik relative clause)",note:"<b>-dik</b> builds relative clauses on the <i>object</i>, with a possessive for the subject. <i>okuduğum kitap</i> = the book (that) I read; <i>gittiğin yer</i> = the place you went. The trickiest, most essential B2 structure — it replaces English 'that/which' clauses.",ex:["Dün *aldığım* kitabı çok sevdim.","I really liked the book I bought yesterday."]},
+{d:"Dilbilgisi II",tr:"İsim-fiil: -mek / -me / -iş",en:"verbal nouns (gerunds)",note:"Three ways to nominalise a verb: <b>-mek</b> (the infinitive, <i>yüzmek</i> = to swim/swimming), <b>-me</b> (the action noun, <i>yüzme</i> = swimming as an activity), <b>-iş</b> (the manner, <i>yüzüş</i> = way of swimming). Choosing among them is a real B2 skill.",ex:["*Yüzmeyi* çok severim.","I love swimming."]},
+{d:"Dilbilgisi II",tr:"Ettirgen: -dir/-t",en:"causative voice (make/have sb do)",note:"The <b>causative</b> <b>-dir/-t/-ir</b> means you make/have someone else do it. <i>yap-mak</i> do → <i>yap-tır-mak</i> have (it) done. <i>Saçımı kestirdim</i> = I got my hair cut (I had it cut).",ex:["Dün saçımı *kestirdim*.","I got my hair cut yesterday."]},
+{d:"Dilbilgisi II",tr:"Edilgen: -il/-in",en:"passive voice",note:"The <b>passive</b> <b>-il/-in/-n</b> removes the doer. <i>yaz-mak</i> write → <i>yaz-ıl-mak</i> be written. <i>Kapı açıldı</i> = the door was opened / opened. Common in signs and formal register: <i>sigara içilmez</i> = smoking is not done.",ex:["Bu kitap 1950'de *yazıldı*.","This book was written in 1950."]},
+{d:"Dilbilgisi II",tr:"Gereklilik: -meli",en:"necessitative (must/should)",note:"<b>-meli/-malı</b> = must/should, an obligation from the speaker. <i>gitmeliyim</i> = I must go. Contrast with <i>-mek zorundayım</i> (external compulsion) — a nuance worth teaching.",ex:["Artık daha çok *çalışmalıyım*.","I should study more now."]},
+{d:"Dilbilgisi II",tr:"İstek: -e (subjunctive)",en:"optative / let's mood",note:"The <b>optative -e/-a</b> expresses wishes and suggestions, esp. 1st person. <i>gidelim</i> = let's go; <i>gideyim mi?</i> = shall I go? Fills the role English gives to 'let's' and 'shall'.",ex:["Hadi biraz *yürüyelim*.","Come on, let's walk a bit."]},
+{d:"Dilbilgisi II",tr:"Birleşik zaman: -iyordu",en:"compound/past continuous (was ...-ing)",note:"Stacking <b>-iyor + -du</b> gives past continuous: <i>geliyordu</i> = he was coming. Turkish freely stacks tense markers (<i>gelecekti</i> = he was going to come). Naming this 'compound tense' matters for your metalanguage.",ex:["Seni ararken telefonum *kapanıyordu*.","My phone was dying while I was calling you."]},
 
-// ---- PAZARLIK: the opening offer ----
-{d:"Pazarlık",tr:"Teklifim 11 milyon 500 bin lira.",en:"My offer is 11.5 million lira.",ex:["*Teklifim* 11 milyon 500 bin lira.","My offer is 11.5 million lira."]},
-{d:"Pazarlık",tr:"Moda'da benzer bir daire yakın zamanda 11,5'e satıldı, onu referans alıyorum.",en:"A similar flat in Moda recently sold for 11.5, I'm taking that as my reference.",ex:["Moda'da benzer bir daire yakın zamanda 11,5'e satıldı, onu *referans alıyorum*.","A similar flat in Moda recently sold for 11.5, I'm taking that as my reference."]},
-{d:"Pazarlık",tr:"Bu fiyatta hemen ilerleyebiliriz.",en:"At this price we can proceed immediately.",ex:["Bu fiyatta hemen *ilerleyebiliriz*.","At this price we can proceed immediately."]},
+// ==== SÖZCÜK TÜRLERİ — parts of speech & metalanguage (for teaching/MA) ====
+{d:"Sözcük Türleri",tr:"isim / ad",en:"noun",note:"A <b>noun</b> (<i>isim/ad</i>): a person, place, thing, or concept. In Turkish, nouns take case, possessive and plural suffixes but — crucially — <b>no gender and no articles</b>.",ex:["'Kitap' bir *isimdir*.","'Book' is a noun."]},
+{d:"Sözcük Türleri",tr:"fiil / eylem",en:"verb",note:"A <b>verb</b> (<i>fiil/eylem</i>): an action or state. Turkish verbs are heavily agglutinative — tense, mood, voice, person all stack as suffixes on one stem.",ex:["'Koşmak' bir *fiildir*.","'To run' is a verb."]},
+{d:"Sözcük Türleri",tr:"sıfat",en:"adjective",note:"A <b>sıfat</b> (adjective) describes a noun and comes <i>before</i> it, unchanging: <i>güzel ev</i> = beautiful house. No agreement for number or case — unlike many European languages.",ex:["'Güzel' bir *sıfattır*.","'Beautiful' is an adjective."]},
+{d:"Sözcük Türleri",tr:"zarf",en:"adverb",note:"A <b>zarf</b> (adverb) modifies a verb, adjective, or another adverb — telling how/when/where: <i>hızlı koştu</i> = he ran fast. Many adjectives double as adverbs without change.",ex:["'Yavaşça' bir *zarftır*.","'Slowly' is an adverb."]},
+{d:"Sözcük Türleri",tr:"zamir / adıl",en:"pronoun",note:"A <b>zamir</b> (pronoun) stands in for a noun: <i>ben, sen, o, biz, siz, onlar</i>. Turkish is <i>pro-drop</i> — the verb ending already shows the person, so pronouns are often omitted.",ex:["'O' bir *zamirdir*.","'He/she/it' is a pronoun."]},
+{d:"Sözcük Türleri",tr:"edat",en:"postposition",note:"An <b>edat</b> is a <i>postposition</i> — like an English preposition but it comes <i>after</i> its noun and governs a case: <i>senin için</i> = for you, <i>okula kadar</i> = up to school.",ex:["'İçin' bir *edattır*.","'For' is a postposition."]},
+{d:"Sözcük Türleri",tr:"bağlaç",en:"conjunction",note:"A <b>bağlaç</b> (conjunction) links words or clauses: <i>ve</i> (and), <i>ama</i> (but), <i>çünkü</i> (because), <i>ki</i> (that). Many were borrowed from Persian/Arabic.",ex:["'Ama' bir *bağlaçtır*.","'But' is a conjunction."]},
+{d:"Sözcük Türleri",tr:"ünlem",en:"interjection",note:"An <b>ünlem</b> (interjection) expresses sudden feeling: <i>Aman! Vay! Eyvah! Of!</i> Grammatically independent — stands outside sentence structure.",ex:["'Eyvah' bir *ünlemdir*.","'Oh no' is an interjection."]},
+{d:"Sözcük Türleri",tr:"ek",en:"affix / suffix",note:"An <b>ek</b> is a bound morpheme — a suffix. Turkish is <i>agglutinative</i>: <i>yapım ekleri</i> (derivational) build new words, <i>çekim ekleri</i> (inflectional) mark case/tense/person. The engine of the whole language.",ex:["'-ler' bir çokluk *ekidir*.","'-ler' is a plural suffix."]},
+{d:"Sözcük Türleri",tr:"kök",en:"root",note:"A <b>kök</b> is the irreducible root a word is built from: <i>göz</i> (eye) → <i>gözlük</i> (glasses) → <i>gözlükçü</i> (optician). Distinguishing kök from ek is fundamental morphological analysis.",ex:["'Gözlükçü' kelimesinin *kökü* 'göz'dür.","The root of 'optician' is 'eye'."]},
+{d:"Sözcük Türleri",tr:"ünlü uyumu",en:"vowel harmony",note:"<b>Ünlü uyumu</b> (vowel harmony): suffix vowels change to match the last vowel of the stem, along front/back (<i>e/a</i>) and rounded/unrounded (<i>i/ı/u/ü</i>) axes. Why it's <i>ev-ler</i> but <i>okul-lar</i>. The signature feature of Turkish phonology.",ex:["'Evler' ve 'okullar' *ünlü uyumu* örnektir.","'Houses' and 'schools' show vowel harmony."]},
 
-// ---- PAZARLIK: naming the flaws calmly ----
-{d:"Pazarlık",tr:"Otopark yok, bu benim için bir eksik.",en:"There's no parking, that's a drawback for me.",ex:["Otopark yok, bu benim için bir *eksik*.","There's no parking, that's a drawback for me."]},
-{d:"Pazarlık",tr:"Cadde oldukça işlek, gürültü olabilir.",en:"The street is quite busy, there could be noise.",ex:["Cadde oldukça *işlek*, gürültü olabilir.","The street is quite busy, there could be noise."]},
-{d:"Pazarlık",tr:"Daire boş ve eşyasız, beyaz eşya da yok — bunların hepsi ek masraf.",en:"The flat is empty and unfurnished, no appliances either — these are all extra costs.",ex:["Daire boş ve eşyasız, *beyaz eşya* da yok — bunların hepsi ek masraf.","The flat is empty and unfurnished, no appliances either — all extra costs."]},
-{d:"Pazarlık",tr:"İçeride biraz yıpranma var.",en:"There's some wear and tear inside.",ex:["İçeride biraz *yıpranma* var.","There's some wear and tear inside."]},
+// ==== BAĞLAÇLAR — connectors for real sentences ====
+{d:"Bağlaçlar",tr:"ayrıca",en:"besides / additionally / moreover",ex:["Yorgundum; *ayrıca* vaktim de yoktu.","I was tired; besides, I had no time."]},
+{d:"Bağlaçlar",tr:"üstelik",en:"what's more / on top of that",ex:["Geç geldi, *üstelik* özür bile dilemedi.","He came late, and what's more, didn't even apologise."]},
+{d:"Bağlaçlar",tr:"bunun dışında",en:"apart from that / otherwise",ex:["Bir hata var; *bunun dışında* mükemmel.","There's one error; apart from that it's perfect."]},
+{d:"Bağlaçlar",tr:"hariç",en:"except (for)",ex:["Herkes geldi, sen *hariç*.","Everyone came, except you."]},
+{d:"Bağlaçlar",tr:"dışında",en:"other than / outside of",ex:["Ondan *dışında* kimseye söylemedim.","I told no one other than her."]},
+{d:"Bağlaçlar",tr:"-in yanı sıra",en:"as well as / alongside",ex:["İngilizce*nin yanı sıra* Türkçe de öğretiyor.","He teaches Turkish as well as English."]},
+{d:"Bağlaçlar",tr:"da / de",en:"too / also (as well)",ex:["Ben *de* seninle gelmek istiyorum.","I want to come with you too."]},
+{d:"Bağlaçlar",tr:"öte yandan",en:"on the other hand",ex:["Pahalı; *öte yandan* çok kaliteli.","It's expensive; on the other hand, very high quality."]},
+{d:"Bağlaçlar",tr:"buna rağmen",en:"nevertheless / despite this",ex:["Zordu; *buna rağmen* başardık.","It was hard; nevertheless we managed."]},
+{d:"Bağlaçlar",tr:"yine de",en:"still / even so",ex:["Haklısın ama *yine de* denemeliyiz.","You're right, but even so we should try."]},
+{d:"Bağlaçlar",tr:"dolayısıyla",en:"therefore / consequently",ex:["Yağmur yağdı, *dolayısıyla* maç ertelendi.","It rained, therefore the match was postponed."]},
+{d:"Bağlaçlar",tr:"aksine",en:"on the contrary",ex:["Kızmadım; *aksine* çok sevindim.","I wasn't angry; on the contrary, I was delighted."]},
+{d:"Bağlaçlar",tr:"kısacası",en:"in short",ex:["*Kısacası*, bu iş burada bitmez.","In short, this matter won't end here."]},
+{d:"Bağlaçlar",tr:"özellikle",en:"especially / in particular",ex:["Herkesi, *özellikle* seni özledim.","I missed everyone, especially you."]},
+{d:"Bağlaçlar",tr:"mesela / örneğin",en:"for example",ex:["*Mesela* dün ne yaptın?","For example, what did you do yesterday?"]},
+{d:"Bağlaçlar",tr:"-e gelince",en:"as for / when it comes to",ex:["Paraya *gelince*, merak etme.","As for money, don't worry."]},
 
-// ---- PAZARLIK: the core trade — price for tapu ----
-{d:"Pazarlık",tr:"Fiyatı biraz yükseltebilirim, ama tapu harcını satıcı ödesin.",en:"I can raise the price a bit, but the seller should pay the tapu tax.",ex:["Fiyatı biraz yükseltebilirim, ama tapu harcını satıcı *ödesin*.","I can raise the price a bit, but the seller should pay the tapu tax."]},
-{d:"Pazarlık",tr:"11,7'ye çıkarım; şartım, tapu harcının tamamını satıcının karşılaması — alıcı payı dahil.",en:"I'll go to 11.7; my condition is the seller covers the full tapu tax, including the buyer's share.",ex:["11,7'ye çıkarım; şartım, tapu harcının tamamını satıcının *karşılaması* — alıcı payı dahil.","I'll go to 11.7; my condition is the seller covers the full tapu tax, including the buyer's share."]},
-{d:"Pazarlık",tr:"Tapuyu siz öderseniz, fiyatta size gelebilirim.",en:"If you pay the tapu, I can come up on price for you.",ex:["Tapuyu siz *öderseniz*, fiyatta size gelebilirim.","If you pay the tapu, I can come up on price for you."]},
+// ==== SAYILAR & ZAMAN — numbers, time, quantities (daily scaffolding) ====
+{d:"Sayı & Zaman",tr:"kaç",en:"how many / how much",ex:["Saat *kaç*?","What time is it?"]},
+{d:"Sayı & Zaman",tr:"kaç tane",en:"how many (countable)",ex:["*Kaç tane* ekmek aldın?","How many loaves did you buy?"]},
+{d:"Sayı & Zaman",tr:"saat kaçta",en:"at what time",ex:["*Saat kaçta* buluşalım?","At what time shall we meet?"]},
+{d:"Sayı & Zaman",tr:"buçuk",en:"half (past the hour)",ex:["Saat üç *buçukta* geldi.","He came at half past three."]},
+{d:"Sayı & Zaman",tr:"çeyrek",en:"quarter (of an hour)",ex:["Dörde *çeyrek* var.","It's quarter to four."]},
+{d:"Sayı & Zaman",tr:"-e doğru",en:"towards / around (a time)",ex:["Akşama *doğru* geliriz.","We'll come towards evening."]},
+{d:"Sayı & Zaman",tr:"biraz",en:"a little / a bit",ex:["*Biraz* daha bekleyelim.","Let's wait a bit longer."]},
+{d:"Sayı & Zaman",tr:"birkaç",en:"a few / several",ex:["*Birkaç* gün sonra dönerim.","I'll return in a few days."]},
+{d:"Sayı & Zaman",tr:"birçok",en:"many / a lot of",ex:["*Birçok* insan aynı şeyi düşünüyor.","Many people think the same thing."]},
+{d:"Sayı & Zaman",tr:"yarım",en:"half (a whole)",ex:["*Yarım* ekmek yeter.","Half a loaf is enough."]},
+{d:"Sayı & Zaman",tr:"birer",en:"one each",ex:["Herkese *birer* çay söyledim.","I ordered one tea for each of us."]},
+{d:"Sayı & Zaman",tr:"-den önce",en:"before (a time)",ex:["Yemek*ten önce* ellerini yıka.","Wash your hands before the meal."]},
+{d:"Sayı & Zaman",tr:"-den sonra",en:"after (a time)",ex:["İş*ten sonra* görüşürüz.","See you after work."]},
+{d:"Sayı & Zaman",tr:"geçiyor / var",en:"past / to (telling time)",ex:["Üçü on *geçiyor*.","It's ten past three."]},
+{d:"Sayı & Zaman",tr:"neredeyse",en:"almost / nearly",ex:["*Neredeyse* bitti.","It's almost done."]},
+{d:"Sayı & Zaman",tr:"en az / en çok",en:"at least / at most",ex:["*En az* iki saat sürer.","It takes at least two hours."]},
 
-// ---- PAZARLIK: commission (with the agent, separately) ----
-{d:"Pazarlık",tr:"Sizinle ilerlerim, ama komisyonu biraz düşürebilir misiniz?",en:"I'll proceed through you, but could you lower the commission a little?",ex:["Sizinle ilerlerim, ama *komisyonu* biraz düşürebilir misiniz?","I'll proceed through you, but could you lower the commission a little?"]},
-{d:"Pazarlık",tr:"Yüzde 1,7 olur mu? Temiz ve hızlı bir satış.",en:"Could it be 1.7%? It's a clean, fast sale.",ex:["Yüzde 1,7 *olur mu*? Temiz ve hızlı bir satış.","Could it be 1.7%? It's a clean, fast sale."]},
+// ==== SORU SÖZCÜKLERİ — question words (the skeleton of talk) ====
+{d:"Soru Sözcükleri",tr:"ne",en:"what",ex:["*Ne* yapıyorsun?","What are you doing?"]},
+{d:"Soru Sözcükleri",tr:"kim",en:"who",ex:["Bu adam *kim*?","Who is this man?"]},
+{d:"Soru Sözcükleri",tr:"nerede",en:"where (at)",ex:["Şu an *nerede*sin?","Where are you right now?"]},
+{d:"Soru Sözcükleri",tr:"nereye",en:"where to",ex:["Bu yaz *nereye* gidiyorsun?","Where are you going this summer?"]},
+{d:"Soru Sözcükleri",tr:"nereden",en:"where from",ex:["*Nereden* geliyorsun?","Where are you coming from?"]},
+{d:"Soru Sözcükleri",tr:"ne zaman",en:"when",ex:["*Ne zaman* döneceksin?","When will you come back?"]},
+{d:"Soru Sözcükleri",tr:"nasıl",en:"how / what kind",ex:["*Nasıl* geçti günün?","How did your day go?"]},
+{d:"Soru Sözcükleri",tr:"neden / niçin",en:"why",ex:["*Neden* gelmedin?","Why didn't you come?"]},
+{d:"Soru Sözcükleri",tr:"hangi",en:"which",ex:["*Hangi* takımı tutuyorsun?","Which team do you support?"]},
+{d:"Soru Sözcükleri",tr:"ne kadar",en:"how much / how long",ex:["Bu *ne kadar*?","How much is this?"]},
+{d:"Soru Sözcükleri",tr:"kimin",en:"whose",ex:["Bu çanta *kimin*?","Whose bag is this?"]},
+{d:"Soru Sözcükleri",tr:"ne demek",en:"what does it mean / what do you mean",ex:["'Bargah' *ne demek*?","What does 'bargah' mean?"]},
 
-// ---- PAZARLIK: the inheritance ceiling — the wall ----
-{d:"Pazarlık",tr:"Bu benim sınırım. Bu para mirasım, daha fazlasını veremem.",en:"This is my limit. This money is my inheritance, I can't give more.",ex:["Bu benim sınırım. Bu para *mirasım*, daha fazlasını veremem.","This is my limit. This money is my inheritance, I can't give more."]},
-{d:"Pazarlık",tr:"Bu rakamda hemen kapatırız; üstüne çıkamam.",en:"At this number we close immediately; I can't go above it.",ex:["Bu rakamda hemen kapatırız; üstüne *çıkamam*.","At this number we close immediately; I can't go above it."]},
-{d:"Pazarlık",tr:"Maalesef bu benim için son nokta.",en:"Unfortunately this is the final point for me.",ex:["Maalesef bu benim için *son nokta*.","Unfortunately this is the final point for me."]},
+// ==== OLUMSUZLUK & YETERLİK — negation & can/can't ====
+{d:"Olumsuzluk",tr:"fiil olumsuzu: -me",en:"verb negation (-me/-ma)",note:"Verbs negate with <b>-me/-ma</b> right after the stem, before tense. <i>gel-mi-yor-um</i> = I'm not coming; <i>gel-me-di-m</i> = I didn't come. The negative suffix harmonises but never takes the rounded form.",ex:["Bugün hiç *çalışmadım*.","I didn't work at all today."]},
+{d:"Olumsuzluk",tr:"değil",en:"not (with nouns/adjectives)",note:"<b>değil</b> negates nouns and adjectives (where -me can't go). <i>Yorgun değilim</i> = I'm not tired; <i>o değil</i> = not that one. It carries the person ending: <i>değilim, değilsin, değil</i>.",ex:["Ben yorgun *değilim*.","I'm not tired."]},
+{d:"Olumsuzluk",tr:"yok",en:"there isn't / don't have",note:"<b>yok</b> = non-existence or not-having (the opposite of <i>var</i>). <i>Param yok</i> = I have no money; <i>burada kimse yok</i> = there's no one here. One of the most-used words in Turkish.",ex:["Maalesef hiç vaktim *yok*.","Unfortunately I have no time at all."]},
+{d:"Olumsuzluk",tr:"yeterlik olumsuzu: -eme",en:"cannot (negative ability)",note:"Ability is <b>-ebil</b> (can); its negative is <b>-eme/-ama</b> = cannot. <i>gid-eme-di-m</i> = I couldn't go; <i>anla-ya-mı-yor-um</i> = I can't understand. Note the collapsed vowel — a classic learner stumble.",ex:["Kusura bakma, bugün *gelemem*.","Sorry, I can't come today."]},
+{d:"Olumsuzluk",tr:"hiç",en:"never / (not) at all",ex:["Onu *hiç* görmedim.","I've never seen him."]},
+{d:"Olumsuzluk",tr:"asla",en:"never (emphatic)",ex:["Bunu *asla* unutmayacağım.","I'll never forget this."]},
+{d:"Olumsuzluk",tr:"artık ...-me",en:"not anymore",ex:["*Artık* sigara içmiyorum.","I don't smoke anymore."]},
+{d:"Olumsuzluk",tr:"henüz ...-me",en:"not yet",ex:["*Henüz* bitirmedim.","I haven't finished yet."]},
+{d:"Olumsuzluk",tr:"ne ... ne ...",en:"neither ... nor ...",ex:["*Ne* param *ne* vaktim var.","I have neither money nor time."]},
+{d:"Olumsuzluk",tr:"hiçbir şey",en:"nothing",ex:["*Hiçbir şey* anlamadım.","I understood nothing."]},
+{d:"Olumsuzluk",tr:"kimse",en:"no one / anyone",ex:["*Kimse* gelmedi.","No one came."]},
 
-// ---- PAZARLIK: holding firm / silence ----
-{d:"Pazarlık",tr:"Düşüneyim.",en:"Let me think about it.",ex:["*Düşüneyim* — sonra konuşalım.","Let me think about it — let's talk later."]},
-{d:"Pazarlık",tr:"Bu rakamda değilse, başka daireleri de değerlendiriyorum.",en:"If it's not at this number, I'm also considering other flats.",ex:["Bu rakamda değilse, başka daireleri de *değerlendiriyorum*.","If it's not at this number, I'm also considering other flats."]},
-{d:"Pazarlık",tr:"Acele etmiyorum.",en:"I'm not in a hurry.",ex:["*Acele etmiyorum*, doğru daireyi bekliyorum.","I'm not in a hurry, I'm waiting for the right flat."]},
+// ==== EMİR & RİCA — imperatives & requests (don't sound blunt) ====
+{d:"Emir & Rica",tr:"emir kipi: gel! / git!",en:"imperative (bare command)",note:"The bare stem <i>is</i> the 2nd-person singular command: <i>gel!</i> come, <i>git!</i> go, <i>bak!</i> look. Plural/polite adds <b>-in/-iniz</b>: <i>gelin, geliniz</i>. Bare imperatives can sound blunt — soften them (see below).",ex:["Buraya *gel* lütfen.","Come here please."]},
+{d:"Emir & Rica",tr:"-sene / -senize",en:"softened suggestion (why don't you)",note:"<b>-sene</b> (sing.) / <b>-senize</b> (pl.) softens a command into a friendly nudge: <i>gelsene</i> = why don't you come / come on then. Warm and colloquial — makes requests sound like invitations, not orders.",ex:["Otur*sana*, çay içeriz.","Sit down, why don't you — we'll have tea."]},
+{d:"Emir & Rica",tr:"-ir misin?",en:"would you ...? (polite request)",note:"Aorist + question = a polite request: <i>verir misin?</i> = would you give? <i>gelir misiniz?</i> = would you come? The everyday polite way to ask someone to do something.",ex:["Tuzu uzatır *mısın*?","Would you pass the salt?"]},
+{d:"Emir & Rica",tr:"lütfen",en:"please",ex:["*Lütfen* biraz sessiz olun.","Please be a little quiet."]},
+{d:"Emir & Rica",tr:"rica etsem",en:"if I might ask (very polite)",ex:["*Rica etsem* kapıyı kapatır mısınız?","If I might ask, would you close the door?"]},
+{d:"Emir & Rica",tr:"-ma / -mayın",en:"negative command (don't)",note:"Add <b>-ma/-me</b> to the stem for 'don't': <i>gitme!</i> don't go, <i>yapmayın</i> don't do it (pl.). Soften the same way: <i>gitmesene</i> = don't go, come on.",ex:["Sakın *unutma*!","Don't you dare forget!"]},
+{d:"Emir & Rica",tr:"hadi / haydi",en:"come on / let's go",ex:["*Hadi* geç kalıyoruz!","Come on, we're getting late!"]},
+{d:"Emir & Rica",tr:"buyurun",en:"here you are / go ahead / please (courteous)",ex:["*Buyurun*, içeri geçin.","Please, come inside."]},
+{d:"Emir & Rica",tr:"-alım / -alım mı",en:"let's / shall we",ex:["Hadi bir kahve *içelim*.","Come on, let's have a coffee."]},
+{d:"Emir & Rica",tr:"bir saniye / bir dakika",en:"just a second / hang on",ex:["*Bir saniye*, hemen geliyorum.","Just a second, I'm coming."]},
 
-// ---- PAZARLIK: closing the deal ----
-{d:"Pazarlık",tr:"Anlaştık.",en:"We have a deal. / Agreed.",ex:["Tamam, *anlaştık*. Elinizi sıkayım.","Okay, we have a deal. Let me shake your hand."]},
-{d:"Pazarlık",tr:"Tapu randevusunu ne zaman alabiliriz?",en:"When can we get the title-deed appointment?",ex:["Tapu *randevusunu* ne zaman alabiliriz?","When can we get the title-deed appointment?"]},
-{d:"Pazarlık",tr:"Tapu harcını kimin ödeyeceğini sözleşmeye yazalım.",en:"Let's put in the contract who pays the tapu tax.",ex:["Tapu harcını kimin ödeyeceğini *sözleşmeye yazalım*.","Let's put in the contract who pays the tapu tax."]},
-{d:"Pazarlık",tr:"Avukatım sözleşmeyi inceleyecek.",en:"My lawyer will review the contract.",ex:["Avukatım sözleşmeyi *inceleyecek*.","My lawyer will review the contract."]},
+// ==== FİİLLER B1 — everyday verbs you'll hear constantly ====
+{d:"Fiiller B1",tr:"denemek",en:"to try / attempt",ex:["Bir kere daha *deneyelim*.","Let's try one more time."]},
+{d:"Fiiller B1",tr:"beğenmek",en:"to like / find pleasing",ex:["Bu ceketi çok *beğendim*.","I really liked this jacket."]},
+{d:"Fiiller B1",tr:"unutmak",en:"to forget",ex:["Şemsiyemi yine *unuttum*.","I forgot my umbrella again."]},
+{d:"Fiiller B1",tr:"hatırlamak",en:"to remember",ex:["Onun adını *hatırlamıyorum*.","I don't remember his name."]},
+{d:"Fiiller B1",tr:"beklemek",en:"to wait / expect",ex:["Seni yarım saattir *bekliyorum*.","I've been waiting for you half an hour."]},
+{d:"Fiiller B1",tr:"dönmek",en:"to return / turn",ex:["Akşam geç *döneceğim*.","I'll return late in the evening."]},
+{d:"Fiiller B1",tr:"kalmak",en:"to stay / remain",ex:["Bu gece burada *kalıyorum*.","I'm staying here tonight."]},
+{d:"Fiiller B1",tr:"bulmak",en:"to find",ex:["Anahtarımı sonunda *buldum*.","I finally found my key."]},
+{d:"Fiiller B1",tr:"kaybetmek",en:"to lose",ex:["Telefonumu metroda *kaybettim*.","I lost my phone on the metro."]},
+{d:"Fiiller B1",tr:"göndermek",en:"to send",ex:["Sana mesaj *gönderdim*.","I sent you a message."]},
+{d:"Fiiller B1",tr:"kullanmak",en:"to use",ex:["Bu uygulamayı sık *kullanıyorum*.","I use this app often."]},
+{d:"Fiiller B1",tr:"anlatmak",en:"to tell / explain (a story)",ex:["Bana her şeyi *anlattı*.","She told me everything."]},
+{d:"Fiiller B1",tr:"sormak",en:"to ask (a question)",ex:["Sana bir şey *soracağım*.","I'm going to ask you something."]},
+{d:"Fiiller B1",tr:"yorulmak",en:"to get tired",ex:["Bugün çok *yoruldum*.","I got really tired today."]},
+{d:"Fiiller B1",tr:"acıkmak",en:"to get hungry",ex:["Baya *acıktım*, yemek yiyelim.","I've got quite hungry, let's eat."]},
+{d:"Fiiller B1",tr:"uğramak",en:"to drop by (DAT)",ex:["Dönüşte markete *uğrarım*.","I'll drop by the shop on the way back."]},
+{d:"Fiiller B1",tr:"yetiştirmek",en:"to raise / grow / deliver on time",ex:["Bu çiçekleri kendim *yetiştirdim*.","I grew these flowers myself."]},
+{d:"Fiiller B1",tr:"seçmek",en:"to choose / select",ex:["İkisinden birini *seç*.","Choose one of the two."]},
 
-// ---- PAZARLIK: key questions at the viewing ----
-{d:"Pazarlık",tr:"Beyaz eşya dahil mi?",en:"Are the appliances included?",ex:["*Beyaz eşya* dahil mi?","Are the appliances included?"]},
-{d:"Pazarlık",tr:"Aidat ne kadar?",en:"How much is the maintenance fee?",ex:["*Aidat* ne kadar?","How much is the maintenance fee?"]},
-{d:"Pazarlık",tr:"Tapuda ipotek veya haciz var mı?",en:"Are there any mortgages or liens on the title?",ex:["Tapuda *ipotek veya haciz* var mı?","Are there any mortgages or liens on the title?"]},
-{d:"Pazarlık",tr:"Satıcı neden satıyor?",en:"Why is the seller selling?",ex:["Satıcı *neden* satıyor?","Why is the seller selling?"]},
-{d:"Pazarlık",tr:"Ne kadar süredir satışta?",en:"How long has it been on the market?",ex:["*Ne kadar süredir* satışta?","How long has it been on the market?"]},
+// ==== FİİLLER B1+ — a step up, common but less obvious ====
+{d:"Fiiller B1+",tr:"başarmak",en:"to succeed / manage to",ex:["Sonunda *başardık*!","We finally did it!"]},
+{d:"Fiiller B1+",tr:"kırmak",en:"to break / hurt (feelings)",ex:["Bardağı *kırdım*, pardon.","I broke the glass, sorry."]},
+{d:"Fiiller B1+",tr:"bozmak",en:"to spoil / break down / break (a note)",ex:["Makineyi yine *bozdun*.","You broke the machine again."]},
+{d:"Fiiller B1+",tr:"düzeltmek",en:"to fix / correct",ex:["Hatanı *düzelttim*.","I corrected your mistake."]},
+{d:"Fiiller B1+",tr:"başvurmak",en:"to apply / resort to (DAT)",ex:["Yeni bir işe *başvurdum*.","I applied for a new job."]},
+{d:"Fiiller B1+",tr:"şaşırmak",en:"to be surprised / confused",ex:["Haberi duyunca çok *şaşırdım*.","I was very surprised at the news."]},
+{d:"Fiiller B1+",tr:"sinirlenmek",en:"to get angry (DAT)",ex:["Bu duruma çok *sinirlendim*.","I got really angry at this situation."]},
+{d:"Fiiller B1+",tr:"kandırmak",en:"to trick / deceive",ex:["Beni resmen *kandırdılar*.","They totally tricked me."]},
+{d:"Fiiller B1+",tr:"ısmarlamak",en:"to treat / order for someone",ex:["Kahveni ben *ısmarlıyorum*.","I'm treating you to your coffee."]},
+{d:"Fiiller B1+",tr:"kaçırmak",en:"to miss (a bus/chance) / abduct",ex:["Filmi *kaçırdım* maalesef.","I missed the film unfortunately."]},
+{d:"Fiiller B1+",tr:"yakalamak",en:"to catch / grab",ex:["Hırsızı *yakaladılar*.","They caught the thief."]},
+{d:"Fiiller B1+",tr:"saklamak",en:"to hide / keep",ex:["Bunu benden neden *sakladın*?","Why did you hide this from me?"]},
+{d:"Fiiller B1+",tr:"dayanmak",en:"to endure / lean on (DAT)",ex:["Bu sıcağa artık *dayanamıyorum*.","I can't endure this heat anymore."]},
+{d:"Fiiller B1+",tr:"kavga etmek",en:"to quarrel / fight (with)",ex:["Dün akşam biraz *kavga ettik*.","We had a bit of a row last night."]},
+{d:"Fiiller B1+",tr:"barışmak",en:"to make up / reconcile",ex:["Neyse ki hemen *barıştık*.","Luckily we made up right away."]},
+{d:"Fiiller B1+",tr:"vazgeçirmek",en:"to talk sb out of (ABL)",ex:["Onu bu fikirden *vazgeçirdim*.","I talked him out of this idea."]},
+
+// ==== FİİLLER B2 — richer, more precise verbs ====
+{d:"Fiiller B2",tr:"gerçekleşmek",en:"to come true / materialize",ex:["Hayalim sonunda *gerçekleşti*.","My dream finally came true."]},
+{d:"Fiiller B2",tr:"sağlamak",en:"to provide / ensure",ex:["Bu yöntem büyük kolaylık *sağlıyor*.","This method provides great convenience."]},
+{d:"Fiiller B2",tr:"karşılaşmak",en:"to encounter / come across (INSTR)",ex:["Yolda eski bir dostla *karşılaştım*.","I ran into an old friend on the way."]},
+{d:"Fiiller B2",tr:"katkıda bulunmak",en:"to contribute (DAT)",ex:["Projeye çok *katkıda bulundu*.","She contributed a lot to the project."]},
+{d:"Fiiller B2",tr:"sürdürmek",en:"to maintain / carry on",ex:["Aynı disiplini *sürdürmeliyim*.","I must maintain the same discipline."]},
+{d:"Fiiller B2",tr:"vurgulamak",en:"to emphasize / stress",ex:["Bu noktayı özellikle *vurguladı*.","He especially emphasized this point."]},
+{d:"Fiiller B2",tr:"eleştirmek",en:"to criticize",ex:["Kararı sertçe *eleştirdi*.","She sharply criticized the decision."]},
+{d:"Fiiller B2",tr:"algılamak",en:"to perceive",ex:["Bunu farklı *algılamış*.","He apparently perceived it differently."]},
+{d:"Fiiller B2",tr:"etkilemek",en:"to affect / impress",ex:["Konuşması herkesi *etkiledi*.","His speech impressed everyone."]},
+{d:"Fiiller B2",tr:"aşmak",en:"to overcome / exceed",ex:["Bu engeli birlikte *aşarız*.","We'll overcome this obstacle together."]},
+{d:"Fiiller B2",tr:"zorlanmak",en:"to struggle / have difficulty",ex:["Gramerde biraz *zorlanıyorum*.","I struggle a bit with grammar."]},
+{d:"Fiiller B2",tr:"benimsemek",en:"to adopt / embrace (an idea)",ex:["Bu yaklaşımı çabuk *benimsedi*.","She quickly embraced this approach."]},
+{d:"Fiiller B2",tr:"göze çarpmak",en:"to stand out / be noticeable",ex:["Bir hata hemen *göze çarptı*.","One error immediately stood out."]},
+{d:"Fiiller B2",tr:"ısrar etmek",en:"to insist (on) (LOC)",ex:["Gelmem için çok *ısrar etti*.","He really insisted that I come."]},
+{d:"Fiiller B2",tr:"ertelemek",en:"to postpone",ex:["Toplantıyı haftaya *erteledik*.","We postponed the meeting to next week."]},
+{d:"Fiiller B2",tr:"üstlenmek",en:"to take on / assume (responsibility)",ex:["Sorumluluğu o *üstlendi*.","He took on the responsibility."]},
+{d:"Fiiller B2",tr:"yansıtmak",en:"to reflect / convey",ex:["Bu tablo ruh halini *yansıtıyor*.","This painting reflects one's mood."]},
+{d:"Fiiller B2",tr:"kuşkulanmak",en:"to be suspicious of (ABL)",ex:["Onun niyetinden *kuşkulandım*.","I grew suspicious of his intentions."]},
 ];
 
 /* ---------- SRS ENGINE (SM-2 lite + leeches) ---------- */
@@ -716,6 +829,7 @@ function drawCard(){
         <div class="back">
           <div class="answerrow"><span class="answer">${ans}</span> <button class="spk" id="spkAns" title="hear it">🔊</button></div>
           ${typedFeedback(mode,ans)}
+          ${c.note?`<div class="gnote">${c.note}</div>`:""}
           <div class="example"><span class="tr">${backExTR}</span> <button class="spk sm" id="spkEx" title="hear sentence">🔊</button><br>${backExEN}</div>
         </div>`:hint}
     </div>
@@ -783,13 +897,6 @@ document.getElementById("reset").onclick=()=>{
 };
 
 render();
-
-/* ---------- PWA: offline service worker ---------- */
-if("serviceWorker"in navigator){
-  window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js").catch(()=>{});
-  });
-}
 </script>
 </body>
 </html>
