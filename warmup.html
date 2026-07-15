@@ -8,62 +8,52 @@
 :root{
   --serif:'New York',ui-serif,Georgia,'Times New Roman',serif;
   --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  --ink:#1a1410;
-  --paper:#f4ece0;
-  --paper2:#ebe0cf;
-  --card:#fbf6ec;
-  --burg:#6e1f2a;
-  --burg-d:#511620;
-  --gold:#b5832e;
-  --teal:#2f5d57;
-  --line:#cbbca3;
-  --ok:#3d6b4a;
-  --no:#9a3b3b;
-  --shadow:rgba(40,25,15,.18);
+  --ink:#1a1410;--paper:#f4ece0;--paper2:#ebe0cf;--card:#fbf6ec;
+  --burg:#6e1f2a;--burg-d:#511620;--gold:#b5832e;--teal:#2f5d57;
+  --line:#cbbca3;--ok:#3d6b4a;--no:#9a3b3b;--shadow:rgba(40,25,15,.18);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-button,.cat,.piece,.choice{touch-action:manipulation}
+button,.cat,.piece,.choice,.scen{touch-action:manipulation}
 html,body{height:100%}
 body{
-  font-family:var(--sans);
-  background:var(--paper);
-  background-image:
-    radial-gradient(circle at 12% 8%, rgba(181,131,46,.08), transparent 42%),
+  font-family:var(--sans);background:var(--paper);
+  background-image:radial-gradient(circle at 12% 8%, rgba(181,131,46,.08), transparent 42%),
     radial-gradient(circle at 88% 92%, rgba(110,31,42,.06), transparent 46%);
-  color:var(--ink);min-height:100vh;
-  -webkit-user-select:none;user-select:none;overflow-x:hidden;
+  color:var(--ink);min-height:100vh;-webkit-user-select:none;user-select:none;overflow-x:hidden;
 }
 .wrap{max-width:640px;margin:0 auto;padding:26px 18px 70px}
-
-header{text-align:center;margin-bottom:20px}
+header{text-align:center;margin-bottom:18px}
 .kicker{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--burg);font-weight:600}
 h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1;margin:6px 0 4px;letter-spacing:-.02em}
 .sub{font-size:13px;color:#7a6a55;font-style:italic;font-family:var(--serif)}
 
-.mixbtn{
-  display:block;width:100%;margin:18px 0 22px;padding:17px;border:none;border-radius:15px;
+.mixbtn{display:block;width:100%;margin:16px 0 8px;padding:17px;border:none;border-radius:15px;
   background:var(--burg);color:var(--paper);font-family:var(--sans);font-size:16px;font-weight:600;
-  cursor:pointer;transition:.13s;box-shadow:0 12px 28px -18px var(--shadow);
-}
-.mixbtn:active{transform:scale(.985)}
-.mixbtn:hover{background:var(--burg-d)}
+  cursor:pointer;transition:.13s;box-shadow:0 12px 28px -18px var(--shadow)}
+.mixbtn:active{transform:scale(.985)}.mixbtn:hover{background:var(--burg-d)}
 .mixbtn small{display:block;font-weight:400;font-size:11.5px;opacity:.75;margin-top:3px}
 
-.tierhead{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
-  font-weight:600;margin:20px 0 10px;display:flex;align-items:center;gap:10px}
-.tierhead::after{content:'';flex:1;height:1px;background:var(--line)}
+.scenarios{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.scen{font-size:11.5px;padding:7px 13px;border-radius:30px;border:1px solid var(--line);
+  background:var(--paper2);color:#6a5c48;cursor:pointer;transition:.13s}
+.scen:hover{border-color:var(--gold)}
+.scen.on{background:var(--teal);color:#f4ece0;border-color:var(--teal)}
+.scennote{text-align:center;font-size:11px;color:#a8977d;font-style:italic;font-family:var(--serif);margin-top:8px;min-height:14px}
+
+.grouphead{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+  font-weight:600;margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+.grouphead::after{content:'';flex:1;height:1px;background:var(--line)}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:460px){.cats{grid-template-columns:1fr}}
-.cat{
-  background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 15px;
-  cursor:pointer;transition:.13s;text-align:left;position:relative;
-}
-.cat:active{transform:scale(.98)}
-.cat:hover{border-color:var(--gold)}
-.cat h4{font-family:var(--serif);font-size:17px;font-weight:600;margin-bottom:3px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 15px;
+  cursor:pointer;transition:.13s;text-align:left;position:relative}
+.cat:active{transform:scale(.98)}.cat:hover{border-color:var(--gold)}
+.cat h4{font-family:var(--serif);font-size:16.5px;font-weight:600;margin-bottom:3px}
 .cat p{font-size:11.5px;color:#8a7a63;line-height:1.35}
+.cat.exchange{border-left:3px solid var(--burg)}
+.cat.social{border-left:3px solid var(--teal)}
 .cat.vocab{border-style:dashed}
-.cat.disabled{opacity:.45;pointer-events:none}
+.cat.disabled{opacity:.4;pointer-events:none}
 
 .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:10px}
 .back{background:none;border:1px solid var(--line);border-radius:30px;padding:8px 15px;
@@ -71,65 +61,55 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1;margin:
 .back:hover{border-color:var(--gold)}
 .gtitle{font-family:var(--serif);font-size:14px;color:var(--burg);font-weight:600;text-align:center;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.score{font-size:13px;color:#7a6a55;flex:none}
-.score b{font-family:var(--serif);color:var(--ink);font-size:17px}
+.score{font-size:13px;color:#7a6a55;flex:none}.score b{font-family:var(--serif);color:var(--ink);font-size:17px}
 
-.play{
-  background:var(--card);border:1px solid var(--line);border-radius:18px;
-  padding:28px 22px;min-height:340px;box-shadow:0 16px 38px -24px var(--shadow);
-  display:flex;flex-direction:column;
-}
+.play{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 22px;
+  min-height:340px;box-shadow:0 16px 38px -24px var(--shadow);display:flex;flex-direction:column}
 .plabel{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;
   margin-bottom:12px;text-align:center}
+.scentag{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);
+  font-weight:600;margin-bottom:8px;text-align:center}
 .cue{font-family:var(--serif);font-size:21px;font-style:italic;color:#5a4d3c;text-align:center;line-height:1.4}
+.setup{background:rgba(47,93,87,.08);border-radius:12px;padding:13px 15px;margin-bottom:4px;
+  font-size:15px;color:#5a4d3c;line-height:1.5;text-align:center}
+.setup .who{font-family:var(--serif);font-weight:600;color:var(--burg);font-style:normal}
 .builtrow{text-align:center;margin:22px 0 6px}
-.built{
-  display:inline-block;font-family:var(--serif);font-size:34px;font-weight:600;letter-spacing:.01em;
-  border-bottom:3px solid var(--gold);padding:0 8px 4px;min-width:130px;color:var(--ink)
-}
-.built .stem{color:#8a7a63}
-.built .added{color:var(--teal)}
+.built{display:inline-block;font-family:var(--serif);font-size:32px;font-weight:600;letter-spacing:.01em;
+  border-bottom:3px solid var(--gold);padding:0 8px 4px;min-width:130px;color:var(--ink)}
+.built .stem{color:#8a7a63}.built .added{color:var(--teal)}
 .pieces{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:22px}
-.piece{
-  background:var(--paper);border:1px solid var(--line);border-radius:11px;
-  padding:12px 16px;font-family:var(--serif);font-size:21px;color:var(--ink);cursor:pointer;transition:.12s;
-}
-.piece:active{transform:scale(.95)}
-.piece:hover{border-color:var(--gold)}
+.piece{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:12px 16px;
+  font-family:var(--serif);font-size:20px;color:var(--ink);cursor:pointer;transition:.12s}
+.piece:active{transform:scale(.95)}.piece:hover{border-color:var(--gold)}
 .piece.used{opacity:.25;pointer-events:none}
 
-.sentence{font-family:var(--serif);font-size:25px;line-height:1.5;text-align:center;color:var(--ink);margin:10px 0}
+.sentence{font-family:var(--serif);font-size:24px;line-height:1.5;text-align:center;color:var(--ink);margin:10px 0}
 .sentence .hl{color:var(--burg);font-weight:600;border-bottom:3px solid var(--gold);padding-bottom:1px}
-.choices{display:grid;gap:10px;margin-top:22px}
-.choice{
-  background:var(--paper);border:1px solid var(--line);border-radius:12px;
-  padding:14px 16px;font-family:var(--sans);font-size:15.5px;color:var(--ink);
-  cursor:pointer;text-align:center;transition:.12s;
-}
-.choice:active{transform:scale(.98)}
-.choice:hover{border-color:var(--gold)}
+.choices{display:grid;gap:10px;margin-top:20px}
+.choice{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  font-family:var(--sans);font-size:15.5px;color:var(--ink);cursor:pointer;text-align:center;transition:.12s}
+.choice:active{transform:scale(.98)}.choice:hover{border-color:var(--gold)}
+.choice.tr{font-family:var(--serif);font-size:18px}
 .choice.correct{background:rgba(61,107,74,.14);border-color:var(--ok);color:var(--ok)}
 .choice.wrong{background:rgba(154,59,59,.12);border-color:var(--no);color:var(--no)}
 .choice.dim{opacity:.4}
-.choice.tr{font-family:var(--serif);font-size:19px}
 
 .fb{text-align:center;font-family:var(--serif);font-size:16px;margin-top:16px;min-height:22px;font-weight:600}
-.fb.ok{color:var(--ok)}
-.fb.no{color:var(--no)}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
 .revline{text-align:center;margin-top:10px;animation:fade .25s}
 .revline .full{font-family:var(--serif);font-size:18px;color:var(--teal);font-weight:500}
 .revline .ren{font-size:13px;color:#8a7a63;font-style:italic;margin-top:5px;font-family:var(--serif)}
+.tip{font-size:12.5px;color:#5a4d3c;margin-top:12px;line-height:1.5;background:rgba(181,131,46,.09);
+  border-left:3px solid var(--gold);padding:10px 13px;border-radius:6px;text-align:left}
 .spk{background:var(--paper2);border:1px solid var(--line);border-radius:50%;width:38px;height:38px;
   cursor:pointer;font-size:16px;display:inline-flex;align-items:center;justify-content:center;
   transition:.13s;vertical-align:middle;margin-left:8px}
 .spk:hover{border-color:var(--gold);background:#fff}
 
 .controls{display:flex;gap:10px;margin-top:auto;padding-top:22px}
-.btn{flex:1;border:none;border-radius:12px;padding:14px;font-family:var(--sans);
-  font-size:15px;font-weight:600;cursor:pointer;transition:.13s}
+.btn{flex:1;border:none;border-radius:12px;padding:14px;font-family:var(--sans);font-size:15px;font-weight:600;cursor:pointer;transition:.13s}
 .btn:active{transform:scale(.98)}
-.btn-primary{background:var(--burg);color:var(--paper)}
-.btn-primary:hover{background:var(--burg-d)}
+.btn-primary{background:var(--burg);color:var(--paper)}.btn-primary:hover{background:var(--burg-d)}
 .btn-ghost{background:var(--paper);color:#5a4d3c;border:1px solid var(--line);flex:0 0 auto;padding:14px 18px}
 
 .summary{text-align:center;animation:fade .3s;margin:auto 0}
@@ -137,13 +117,9 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1;margin:
 .summary .sc{font-family:var(--serif);font-size:48px;font-weight:600;color:var(--burg);margin:8px 0 2px}
 .summary .sc small{font-size:19px;color:#8a7a63}
 .summary p{color:#7a6a55;font-size:13px}
-.misslist{margin:18px auto 0;max-width:400px;text-align:left}
-.misslist h4{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
-  font-weight:600;margin-bottom:8px;text-align:center}
-.miss{display:flex;justify-content:space-between;gap:12px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:14px}
-.miss .mq{color:#5a4d3c;font-style:italic}
-.miss .ma{font-family:var(--serif);color:var(--teal);font-weight:600;text-align:right}
-
+.misslist{margin:18px auto 0;max-width:440px;text-align:left}
+.miss{display:flex;justify-content:space-between;gap:12px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:13.5px}
+.miss .mq{color:#5a4d3c;font-style:italic}.miss .ma{font-family:var(--serif);color:var(--teal);font-weight:600;text-align:right}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
 .hidden{display:none!important}
 footer{text-align:center;margin-top:24px;font-size:11px;color:#b3a489}
@@ -152,23 +128,22 @@ footer a{color:var(--burg);text-decoration:none;border-bottom:1px solid var(--li
 </head>
 <body>
 <div class="wrap">
-
-  <!-- HOME / CATEGORY PICKER -->
   <div id="home">
     <header>
       <div class="kicker">Kapıdan Önce · Before you go</div>
       <h1>Isınma</h1>
-      <div class="sub">two minutes to wake the suffixes up</div>
+      <div class="sub">warm up for tonight — talk, react, keep it going</div>
     </header>
 
     <button class="mixbtn" id="mixBtn">Karıştır · Mix it up<small>8 quick prompts across everything</small></button>
 
-    <div id="catArea"></div>
+    <div class="scenarios" id="scenChips"></div>
+    <div class="scennote" id="scenNote"></div>
 
+    <div id="catArea"></div>
     <footer><a href="index.html">Flashcards</a> · <a href="game.html">Practice games</a></footer>
   </div>
 
-  <!-- SESSION -->
   <div id="game" class="hidden">
     <div class="topbar">
       <button class="back" id="backBtn">‹ Back</button>
@@ -180,158 +155,136 @@ footer a{color:var(--burg);text-decoration:none;border-bottom:1px solid var(--li
 </div>
 
 <script>
-/* =================== GRAMMAR BANK =================== */
-/* tier A/B: build-the-chain. tier C + 'ki': recognition. */
+const SCENARIOS={caf:"Catching up",meet:"Meeting people",date:"On a date",bar:"Bar / club"};
+
+/* ===== GRAMMAR BY FUNCTION (build-the-chain) ===== */
 const BANK=[
-// ---- TIER A: dik (bare -dığı relative) ----
-{cat:"dik",tier:"A",en:"the match we watched",stem:"izle",chain:["diğ","imiz"],distractors:["dığ","ımız","iniz"],full:"İzlediğimiz maç harikaydı.",fen:"The match we watched was great."},
-{cat:"dik",tier:"A",en:"the song you played",stem:"çal",chain:["dığ","ın"],distractors:["diğ","in","ının"],full:"Çaldığın şarkı çok güzeldi.",fen:"The song you played was really lovely."},
-{cat:"dik",tier:"A",en:"like I said…",stem:"de",chain:["diğ","im"],distractors:["dığ","ım","in"],full:"Dediğim gibi, maç zor geçecek.",fen:"Like I said, the match will be tough."},
-{cat:"dik",tier:"A",en:"the place we met",stem:"buluş",chain:["tuğ","umuz"],distractors:["duğ","ümüz","unuz"],full:"Buluştuğumuz yer kapalıymış.",fen:"Apparently the place we met is closed."},
-{cat:"dik",tier:"A",en:"the tea we drank",stem:"iç",chain:["tiğ","imiz"],distractors:["diğ","ımız","iniz"],full:"İçtiğimiz çay güzeldi.",fen:"The tea we drank was nice."},
-{cat:"dik",tier:"A",en:"the goal we conceded",stem:"ye",chain:["diğ","imiz"],distractors:["dığ","ımız","dik"],full:"Yediğimiz gol çok saçmaydı.",fen:"The goal we conceded was ridiculous."},
+{grp:"react",scen:["caf","meet"],en:"…that you came (I'm so glad)",stem:"gel",chain:["diğ","ine"],distractors:["dığ","ına","ini"],full:"Geldiğine çok sevindim.",fen:"I'm so glad you came.",why:"<b>-diğ + ine</b>: the -dık participle plus dative -e (buffered by -n-) — 'to the fact that you came'. Front-vowel <i>gel</i> takes <i>diğ/ine</i>, not back-vowel <i>dığ/ına</i>."},
+{grp:"react",scen:["bar","meet"],en:"apparently it's really good (I heard)",stem:"ol",chain:["muş"],distractors:["mış","du","müş"],full:"Burası çok iyi olmuş, öyle duydum.",fen:"Apparently this place has turned out really good, that's what I heard.",why:"<b>-muş</b>: evidential/inferential past — you're reporting a conclusion, not a witnessed fact. After round <i>o</i>, harmony gives <i>-muş</i>, not <i>-mış/-müş</i>."},
+{grp:"react",scen:["date","caf"],en:"if I'd known… (I'd have come)",stem:"bil",chain:["se","m"],distractors:["sa","n","ydim"],full:"Bilsem gelirdim.",fen:"If I'd known, I'd have come.",why:"<b>-se + m</b>: conditional 'if' + 1st-person. Front-vowel <i>bil</i> → <i>-se</i>. The main clause <i>gelirdim</i> carries the 'would' meaning."},
+{grp:"react",scen:["bar","meet"],en:"let whoever wants come too",stem:"iste",chain:["yen"],distractors:["yan","diği","miş"],full:"İsteyen gelsin.",fen:"Whoever wants to can come.",why:"<b>-(y)en</b>: subject participle, 'the one who wants'. Vowel-final <i>iste</i> needs the buffer <i>-y-</i>: iste+y+en."},
+{grp:"react",scen:["caf","date"],en:"I couldn't make it (I'm sorry)",stem:"gel",chain:["eme","di","m"],distractors:["ama","dı","n"],full:"Gelemedim, kusura bakma.",fen:"I couldn't make it, sorry.",why:"<b>-eme + di + m</b>: negative ability ('couldn't') + past + 1st-person. The <i>-eme-</i> collapses the vowel — a classic slip is writing <i>-ama-</i> after a front-vowel stem."},
 
-// ---- TIER A: dik-case ----
-{cat:"dik-case",tier:"A",en:"…that the team won (I heard it)",stem:"kazan",chain:["dığ","ını"],distractors:["diğ","ini","ına"],full:"Takımın kazandığını duydum.",fen:"I heard that the team won."},
-{cat:"dik-case",tier:"A",en:"…that you came (I'm glad)",stem:"gel",chain:["diğ","ine"],distractors:["dığ","ına","ini"],full:"Geldiğine çok sevindim.",fen:"I'm really glad you came."},
-{cat:"dik-case",tier:"A",en:"…what he said (he regretted it)",stem:"söyle",chain:["diğ","inden"],distractors:["dığ","ından","ine"],full:"Söylediğinden pişman oldu.",fen:"He regretted what he said."},
-{cat:"dik-case",tier:"A",en:"…what we planned (she forgot)",stem:"planla",chain:["dığ","ımızı"],distractors:["diğ","imizi","ımıza"],full:"Planladığımızı unutmuş.",fen:"Apparently she forgot what we planned."},
-{cat:"dik-case",tier:"A",en:"…what happened (did you hear?)",stem:"ol",chain:["duğ","unu"],distractors:["dığ","ını","una"],full:"Ne olduğunu duydun mu?",fen:"Did you hear what happened?"},
-{cat:"dik-case",tier:"A",en:"…that we talked (I'm glad)",stem:"konuş",chain:["tuğ","umuza"],distractors:["duğ","umuzu","ümüze"],full:"Konuştuğumuza sevindim.",fen:"I'm glad we talked."},
+{grp:"story",scen:["caf","bar"],en:"I looked and saw everyone had left",stem:"bak",chain:["tım"],distractors:["tim","dım","muş"],full:"Baktım ki herkes gitmiş.",fen:"I looked and saw everyone had left.",why:"<b>-tım</b>: witnessed past, 1st-person. After voiceless <i>k</i> the <i>d</i> hardens to <i>t</i>: bak+tım, not bak+dım."},
+{grp:"story",scen:["caf"],en:"the place we met (it was closed!)",stem:"buluş",chain:["tuğ","umuz"],distractors:["duğ","umuzu","tığ"],full:"Buluştuğumuz yer kapalıymış!",fen:"The place we were meeting was closed!",why:"<b>-tuğ + umuz</b>: -dık participle + 1st-plural possessive. Voiceless <i>ş</i> hardens <i>d→t</i>; round <i>u</i> harmony gives <i>-tuğ/umuz</i>."},
+{grp:"story",scen:["bar","caf"],en:"I nearly missed the last ferry",stem:"kaçır",chain:["ıyor","dum"],distractors:["iyor","tum","dım"],full:"Az kalsın son vapuru kaçırıyordum.",fen:"I nearly missed the last ferry.",why:"<b>-ıyor + dum</b>: past continuous — the -yor present stacked with past -du. Back/round harmony: kaçır → <i>-ıyor</i>, then <i>-dum</i>."},
+{grp:"story",scen:["caf","date"],en:"I'll stop by home and then come",stem:"uğra",chain:["yıp"],distractors:["yip","dıktan","arak"],full:"Eve uğrayıp geliyorum.",fen:"I'll swing by home and then come.",why:"<b>-(y)ıp</b>: the converb that chains actions on one subject ('stop by AND come'). Vowel-final <i>uğra</i> takes buffer -y-: uğra+y+ıp."},
+{grp:"story",scen:["caf"],en:"once he started talking, I understood",stem:"başla",chain:["yınca"],distractors:["yinca","dığında","ıp"],full:"Konuşmaya başlayınca anladım.",fen:"Once he started talking, I understood.",why:"<b>-(y)ınca</b>: 'once/when'. Vowel-final <i>başla</i> needs -y-, and back harmony gives <i>-ınca</i>."},
 
-// ---- TIER A: dik-gen (ownership) ----
-{cat:"dik-gen",tier:"A",en:"the goal Icardi scored",stem:"at",chain:["tığ","ı"],distractors:["dığ","ın","ını"],full:"Icardi'nin attığı gol muhteşemdi.",fen:"The goal Icardi scored was superb."},
-{cat:"dik-gen",tier:"A",en:"the song Cem sang (I loved it)",stem:"söyle",chain:["diğ","i"],distractors:["dığ","ini","in"],full:"Cem'in söylediği şarkıyı çok sevdim.",fen:"I loved the song Cem sang."},
-{cat:"dik-gen",tier:"A",en:"what the coach said (I didn't get it)",stem:"de",chain:["diğ","ini"],distractors:["dığ","ım","ine"],full:"Hocanın dediğini anlamadım.",fen:"I didn't understand what the coach said."},
-{cat:"dik-gen",tier:"A",en:"the place your friend suggested",stem:"öner",chain:["diğ","i"],distractors:["dığ","in","isi"],full:"Arkadaşının önerdiği yer neresi?",fen:"Where's the place your friend suggested?"},
+{grp:"plan",scen:["date","caf"],en:"if you're free, let's grab a drink",stem:"ol",chain:["sa"],distractors:["se","n","ydı"],full:"Vaktin olsa bir şeyler içelim.",fen:"If you have time, let's grab a drink.",why:"<b>-sa</b>: hypothetical 'if'. Back-vowel <i>ol</i> → <i>-sa</i>, not <i>-se</i>."},
+{grp:"plan",scen:["caf","date"],en:"if I'm free tonight, I'll text you",stem:"kal",chain:["ır","sa","m"],distractors:["ir","se","n"],full:"Bu akşam boş kalırsam sana yazarım.",fen:"If I'm free tonight, I'll text you.",why:"<b>-ır + sa + m</b>: aorist + conditional + 1st-person — a real, likely 'if'. Back harmony throughout: kal → <i>-ır/-sa/-m</i>."},
+{grp:"plan",scen:["bar","meet"],en:"if we win, there's a celebration",stem:"kazan",chain:["ır","sa","k"],distractors:["ir","se","nız"],full:"Kazanırsak kutlama var.",fen:"If we win, there's a celebration.",why:"<b>-ır + sa + k</b>: aorist conditional, 1st-plural ('if we win'). kazan → <i>-ır/-sa/-k</i>."},
+{grp:"plan",scen:["date"],en:"we should meet again",stem:"buluş",chain:["malı","yız"],distractors:["meli","yiz","alım"],full:"Tekrar buluşmalıyız.",fen:"We should meet again.",why:"<b>-malı + yız</b>: necessitative 'should/must' + 1st-plural. Back-vowel <i>buluş</i> → <i>-malı</i>, then buffered <i>-yız</i>."},
+{grp:"plan",scen:["caf","meet"],en:"shall we get going now?",stem:"git",chain:["sek"],distractors:["sak","elim","ecek"],full:"Gitsek mi artık?",fen:"Shall we get going now?",why:"<b>-sek</b>: 1st-plural conditional used as a soft suggestion ('shall we?'). Front-vowel <i>git</i> → <i>-sek</i>, not <i>-sak</i>."},
 
-// ---- TIER A: se-sa (hypothetical) ----
-{cat:"se-sa",tier:"A",en:"if you came… (it'd be great)",stem:"gel",chain:["se","n"],distractors:["sa","m","k"],full:"Gelsen çok iyi olur.",fen:"It'd be really good if you came."},
-{cat:"se-sa",tier:"A",en:"if we left early…",stem:"çık",chain:["sa","k"],distractors:["se","m","nız"],full:"Erken çıksak iyi olur.",fen:"It'd be good if we left early."},
-{cat:"se-sa",tier:"A",en:"if I didn't go… (would it be rude?)",stem:"git",chain:["me","se","m"],distractors:["ma","sa","n"],full:"Gitmesem ayıp olur mu?",fen:"Would it be rude if I didn't go?"},
-{cat:"se-sa",tier:"A",en:"if he didn't come… (I'd be sad)",stem:"gel",chain:["me","se"],distractors:["ma","sa","sem"],full:"Gelmese üzülürüm.",fen:"If he didn't come, I'd be sad."},
-{cat:"se-sa",tier:"A",en:"if I were you…",stem:"ol",chain:["sa","m"],distractors:["se","n","k"],full:"Senin yerinde olsam giderim.",fen:"If I were you, I'd go."},
+{grp:"soft",scen:["meet","bar"],en:"could you say that again?",stem:"söyle",chain:["yebil","ir"],distractors:["yabil","ır","ebil"],full:"Bir daha söyleyebilir misin?",fen:"Could you say that again?",why:"<b>-(y)ebil + ir</b>: ability '-abil' + aorist, as a polite request. Vowel-final <i>söyle</i> takes -y-; front harmony → <i>-yebil/-ir</i>."},
+{grp:"soft",scen:["bar","meet"],en:"why don't you sit down?",stem:"otur",chain:["sana"],distractors:["sene","alım","ver"],full:"Otursana, çay içeriz.",fen:"Why don't you sit — we'll have tea.",why:"<b>-sana</b>: softened 2nd-person imperative — 'why don't you…'. Back-vowel <i>otur</i> → <i>-sana</i> (front stems take <i>-sene</i>)."},
+{grp:"soft",scen:["date","caf"],en:"could you pass that? (politely)",stem:"uzat",chain:["ır"],distractors:["ir","sana","yıp"],full:"Şunu uzatır mısın?",fen:"Could you pass that?",why:"<b>-ır mısın</b>: aorist + question = polite request. Back harmony: uzat → <i>-ır</i>, then <i>mısın</i>."},
+{grp:"soft",scen:["meet","date"],en:"don't take it the wrong way, but…",stem:"al",chain:["ma"],distractors:["me","sana","yıp"],full:"Yanlış alma ama geç kaldık.",fen:"Don't take it the wrong way, but we're late.",why:"<b>-ma</b>: negative imperative ('don't…'). Back-vowel <i>al</i> → <i>-ma</i>, not <i>-me</i>."},
 
-// ---- TIER A: irse-irsa (aorist conditional) ----
-{cat:"irse-irsa",tier:"A",en:"if I'm free tonight… (I'll text)",stem:"kal",chain:["ır","sa","m"],distractors:["ir","se","n"],full:"Bu akşam boş kalırsam sana yazarım.",fen:"If I'm free tonight, I'll text you."},
-{cat:"irse-irsa",tier:"A",en:"if you touch the ball first…",stem:"dokun",chain:["ur","sa","n"],distractors:["ır","se","m"],full:"Önce topa dokunursan sorun yok.",fen:"If you touch the ball first, no problem."},
-{cat:"irse-irsa",tier:"A",en:"if we win… (celebration!)",stem:"kazan",chain:["ır","sa","k"],distractors:["ir","se","nız"],full:"Kazanırsak kutlama var.",fen:"If we win, there's a celebration."},
-{cat:"irse-irsa",tier:"A",en:"if it rains…",stem:"yağ",chain:["ar","sa"],distractors:["er","se","n"],full:"Yağmur yağarsa içeride otururuz.",fen:"If it rains, we'll sit inside."},
-{cat:"irse-irsa",tier:"A",en:"if you tell me… (I won't forget)",stem:"söyle",chain:["r","se","n"],distractors:["ir","sa","m"],full:"Söylersen unutmam.",fen:"If you tell me, I won't forget."},
-
-// ---- TIER A: digi-icin (because) ----
-{cat:"digi-icin",tier:"A",en:"because I missed the match…",stem:"kaçır",chain:["dığ","ım"," için"],distractors:["diğ","im","dan"],full:"Maçı kaçırdığım için üzgünüm.",fen:"I'm sorry because I missed the match."},
-{cat:"digi-icin",tier:"A",en:"because we're late… (sorry!)",stem:"kal",chain:["dığ","ımız"," için"],distractors:["diğ","imiz","dan"],full:"Geç kaldığımız için pardon.",fen:"Sorry, because we're running late."},
-{cat:"digi-icin",tier:"A",en:"because he can't come…",stem:"gel",chain:["eme","diğ","i"," için"],distractors:["ama","dığ","ı"],full:"Gelemediği için üzüldü.",fen:"He was sad because he couldn't come."},
-{cat:"digi-icin",tier:"A",en:"because I didn't know… (I asked)",stem:"bil",chain:["me","diğ","im"," için"],distractors:["ma","dığ","ım"],full:"Bilmediğim için sordum.",fen:"I asked because I didn't know."},
-{cat:"digi-icin",tier:"A",en:"because you didn't text… (I worried)",stem:"yaz",chain:["ma","dığ","ın"," için"],distractors:["me","diğ","in"],full:"Yazmadığın için merak ettim.",fen:"I got worried because you didn't text."},
-
-// ---- TIER B: diginde-ince (when) ----
-{cat:"diginde-ince",tier:"B",en:"when you arrive… (text me)",stem:"var",chain:["dığ","ında"],distractors:["diğ","ine","ınca"],full:"Vardığında haber ver.",fen:"Let me know when you arrive."},
-{cat:"diginde-ince",tier:"B",en:"when the match ends… (let's meet)",stem:"bit",chain:["ince"],distractors:["ınca","tiğinde","ecek"],full:"Maç bitince buluşalım.",fen:"Let's meet when the match ends."},
-{cat:"diginde-ince",tier:"B",en:"when I saw you… (I was glad)",stem:"gör",chain:["ünce"],distractors:["unca","düğünde","ecek"],full:"Seni görünce çok sevindim.",fen:"When I saw you, I was really glad."},
-{cat:"diginde-ince",tier:"B",en:"when we sit down… (I'll tell you)",stem:"otur",chain:["duğ","umuzda"],distractors:["dığ","umuza","unca"],full:"Oturduğumuzda söylerim.",fen:"I'll tell you when we sit down."},
-
-// ---- TIER B: mis (evidential) ----
-{cat:"mis",tier:"B",en:"apparently they've moved",stem:"taşın",chain:["mış","lar"],distractors:["miş","ler","dı"],full:"Taşınmışlar, duydun mu?",fen:"Apparently they've moved — did you hear?"},
-{cat:"mis",tier:"B",en:"apparently the tickets sold out",stem:"tüken",chain:["miş"],distractors:["mış","di","ecek"],full:"Biletler tükenmiş!",fen:"Apparently the tickets have sold out!"},
-{cat:"mis",tier:"B",en:"he's forgotten again, apparently",stem:"unut",chain:["muş"],distractors:["mış","tu","müş"],full:"Yine unutmuş.",fen:"Apparently he's forgotten again."},
-{cat:"mis",tier:"B",en:"apparently that's what she said",stem:"söyle",chain:["miş"],distractors:["mış","di","yor"],full:"Öyle söylemiş.",fen:"Apparently that's what she said."},
-
-// ---- TIER B: en-vs-dik ----
-{cat:"en-vs-dik",tier:"B",en:"the friend who's coming tonight",stem:"gel",chain:["en"],distractors:["diğim","diği","miş"],full:"Bu akşam gelen arkadaş kim?",fen:"Who's the friend coming tonight?"},
-{cat:"en-vs-dik",tier:"B",en:"the player who scored",stem:"at",chain:["an"],distractors:["tığı","tığım","en"],full:"Golü atan oyuncu kimdi?",fen:"Who was the player who scored?"},
-{cat:"en-vs-dik",tier:"B",en:"the song I love most",stem:"sev",chain:["diğ","im"],distractors:["en","diği","miş"],full:"En sevdiğim şarkı bu!",fen:"This is my favourite song!"},
-{cat:"en-vs-dik",tier:"B",en:"that guy talking (who is he?)",stem:"konuş",chain:["an"],distractors:["tuğu","en","muş"],full:"Şu konuşan adam kim?",fen:"Who's that guy talking?"},
-
-// ---- TIER B: mayan ----
-{cat:"mayan",tier:"B",en:"anyone who doesn't believe it…",stem:"inan",chain:["ma","yan"],distractors:["me","yen","mış"],full:"İnanmayan maçı izlesin.",fen:"Anyone who doesn't believe it should watch the match."},
-{cat:"mayan",tier:"B",en:"someone who doesn't drink",stem:"iç",chain:["me","yen"],distractors:["ma","yan","en"],full:"İçmeyen biri var mı?",fen:"Is there anyone who doesn't drink?"},
-{cat:"mayan",tier:"B",en:"those who don't come… (miss out)",stem:"gel",chain:["me","yen","ler"],distractors:["ma","yan","lar"],full:"Gelmeyenler çok şey kaçırdı.",fen:"Those who didn't come missed a lot."},
-{cat:"mayan",tier:"B",en:"anyone who doesn't know",stem:"bil",chain:["me","yen"],distractors:["ma","yan","miş"],full:"Bilmeyen yok herhalde.",fen:"Surely there's no one who doesn't know."},
-
-// ---- TIER B: abil ----
-{cat:"abil",tier:"B",en:"I can come tonight",stem:"gel",chain:["ebil","ir","im"],distractors:["abil","ır","ım"],full:"Bu akşam gelebilirim.",fen:"I can come tonight."},
-{cat:"abil",tier:"B",en:"we can meet tomorrow",stem:"buluş",chain:["abil","ir","iz"],distractors:["ebil","ır","ız"],full:"Yarın buluşabiliriz.",fen:"We can meet tomorrow."},
-{cat:"abil",tier:"B",en:"could you say it again?",stem:"söyle",chain:["yebil","ir"],distractors:["yabil","ır","ebil"],full:"Bir daha söyleyebilir misin?",fen:"Could you say it one more time?"},
-{cat:"abil",tier:"B",en:"I couldn't come (sorry!)",stem:"gel",chain:["eme","di","m"],distractors:["ama","dı","n"],full:"Dün gelemedim, pardon.",fen:"I couldn't come yesterday, sorry."},
-
-// ---- TIER B: sin (optative/let) ----
-{cat:"sin",tier:"B",en:"let whoever's curious look",stem:"bak",chain:["sın"],distractors:["sin","sun","sa"],full:"Merak eden baksın.",fen:"Whoever's curious can look."},
-{cat:"sin",tier:"B",en:"let them come too",stem:"gel",chain:["sin","ler"],distractors:["sın","lar","se"],full:"Onlar da gelsinler.",fen:"Let them come too."},
-{cat:"sin",tier:"B",en:"never mind / let it be",stem:"ol",chain:["sun"],distractors:["sın","sin","sa"],full:"Olsun, dert değil.",fen:"Never mind, it's no trouble."},
-{cat:"sin",tier:"B",en:"let him say whatever he wants",stem:"de",chain:["sin"],distractors:["sın","se","di"],full:"Ne isterse desin.",fen:"Let him say whatever he wants."},
-
-// ---- TIER B: ki (sentence-final) — recognition style ----
-{cat:"ki",tier:"C",full:"Ben giderim *ki*!",fen:"I'd go, you know!",gloss:"defiant emphasis — 'so there / you know'"},
-{cat:"ki",tier:"C",full:"Öyle güzel *ki*!",fen:"It's SO good!",gloss:"intensifier — 'so much that…'"},
-{cat:"ki",tier:"C",full:"Baktım *ki* herkes gitmiş.",fen:"I looked and saw everyone had left.",gloss:"'and found that / saw that'"},
-{cat:"ki",tier:"C",full:"Erken gel *ki* yer bulalım.",fen:"Come early so we can find a spot.",gloss:"'so that' (purpose)"},
-
-// ---- TIER C: recognition only ----
-{cat:"ip",tier:"C",full:"Eve *uğrayıp* geliyorum.",fen:"I'll stop by home and then come.",gloss:"and then (chained action)"},
-{cat:"ip",tier:"C",full:"Biletleri *alıp* size yazarım.",fen:"I'll buy the tickets and then text you.",gloss:"and then (chained action)"},
-{cat:"ip",tier:"C",full:"Maçı *izleyip* konuşuruz.",fen:"We'll watch the match and then talk.",gloss:"and then (chained action)"},
-{cat:"ecek",tier:"C",full:"Yarın *geleceğim*.",fen:"I'll come tomorrow.",gloss:"will / going to (future)"},
-{cat:"ecek",tier:"C",full:"Konser harika *olacak*.",fen:"The concert is going to be great.",gloss:"will / going to (future)"},
-{cat:"ecek",tier:"C",full:"Çıkınca seni *arayacağım*.",fen:"I'll call you when I leave.",gloss:"will / going to (future)"},
-{cat:"dir-t",tier:"C",full:"Saçımı *kestirdim*.",fen:"I got my hair cut.",gloss:"had it done (causative)"},
-{cat:"dir-t",tier:"C",full:"Ceketi *temizlettim*.",fen:"I had the jacket cleaned.",gloss:"had it done (causative)"},
-{cat:"dir-t",tier:"C",full:"Beni çok *güldürdün*.",fen:"You really made me laugh.",gloss:"made someone do it (causative)"},
-{cat:"il-in",tier:"C",full:"Maç *ertelendi*.",fen:"The match was postponed.",gloss:"was done (passive)"},
-{cat:"il-in",tier:"C",full:"Biletler *satıldı*.",fen:"The tickets were sold.",gloss:"was done (passive)"},
-{cat:"il-in",tier:"C",full:"Burada sigara *içilmez*.",fen:"Smoking isn't allowed here.",gloss:"isn't done (passive, general rule)"},
-{cat:"meli",tier:"C",full:"Artık *gitmeliyim*.",fen:"I should go now.",gloss:"must / should (necessity)"},
-{cat:"meli",tier:"C",full:"Bunu *denemelisin*.",fen:"You should try this.",gloss:"must / should (necessity)"},
-{cat:"meli",tier:"C",full:"Erken *çıkmalıyız*.",fen:"We should leave early.",gloss:"must / should (necessity)"},
+{grp:"connect",scen:["date","meet"],en:"the friend who's coming tonight",stem:"gel",chain:["en"],distractors:["diğim","diği","miş"],full:"Bu akşam gelen arkadaşım çok iyidir.",fen:"The friend coming tonight is great.",why:"<b>-(y)en</b>: subject participle describing a noun — 'the friend who is coming'. Front <i>gel</i> → <i>-en</i>."},
+{grp:"connect",scen:["date","caf"],en:"the song I love most",stem:"sev",chain:["diğ","im"],distractors:["en","diği","miş"],full:"En sevdiğim şarkı bu.",fen:"This is my favourite song.",why:"<b>-diğ + im</b>: object participle + 1st-person possessive — 'the (thing) I love'. Front harmony: sev → <i>-diğ/im</i>."},
+{grp:"connect",scen:["caf","bar"],en:"because I missed the match (I'm gutted)",stem:"kaçır",chain:["dığ","ım"," için"],distractors:["diğ","im","dan"],full:"Maçı kaçırdığım için üzgünüm.",fen:"I'm gutted because I missed the match.",why:"<b>-dığ + ım + için</b>: -dık participle + possessive + the postposition <i>için</i> = 'because I…'. <i>için</i> is a separate word — mind the space. Back harmony: kaçır → <i>-dığ/ım</i>."},
+{grp:"connect",scen:["date","meet"],en:"what you said (I really liked it)",stem:"söyle",chain:["diğ","in"],distractors:["dığ","ın","ini"],full:"Söylediğin çok hoşuma gitti.",fen:"I really liked what you said.",why:"<b>-diğ + in</b>: object participle + 2nd-person ('what you said'). Front <i>söyle</i> → <i>-diğ/in</i>."},
+{grp:"connect",scen:["meet","caf"],en:"someone who doesn't drink",stem:"iç",chain:["me","yen"],distractors:["ma","yan","en"],full:"İçmeyen biri var mı?",fen:"Is there anyone who doesn't drink?",why:"<b>-me + yen</b>: negative subject participle — 'one who doesn't drink'. Negative <i>-me</i> then buffered <i>-yen</i>; front harmony throughout."},
 ];
 
-/* category metadata for the picker */
-const CATS=[
- {id:"dik",tier:"A",name:"-dığı",desc:"the thing that… (relative clause)"},
- {id:"dik-case",tier:"A",name:"-dığını / -dığından",desc:"-dık + case endings"},
- {id:"dik-gen",tier:"A",name:"…'in -dığı",desc:"ownership: what Ahmet did"},
- {id:"se-sa",tier:"A",name:"-se / -sa",desc:"if (hypothetical)"},
- {id:"irse-irsa",tier:"A",name:"-irse / -ırsa",desc:"if (real possibility)"},
- {id:"digi-icin",tier:"A",name:"-dığı için",desc:"because… / because can't…"},
- {id:"diginde-ince",tier:"B",name:"-diğinde / -ince",desc:"when"},
- {id:"mis",tier:"B",name:"-mış",desc:"apparently… (evidential)"},
- {id:"en-vs-dik",tier:"B",name:"-(y)en vs -dığı",desc:"who does vs what's done"},
- {id:"mayan",tier:"B",name:"-mayan",desc:"one who doesn't…"},
- {id:"abil",tier:"B",name:"-abil / -eme",desc:"can / can't"},
- {id:"sin",tier:"B",name:"-sin",desc:"let him/her…"},
- {id:"ki",tier:"B",name:"ki",desc:"…, you know (uses of ki)"},
- {id:"ip",tier:"C",name:"-ip",desc:"and then (chaining)"},
- {id:"ecek",tier:"C",name:"-ecek",desc:"will / going to"},
- {id:"dir-t",tier:"C",name:"-dir / -t",desc:"have it done (causative)"},
- {id:"il-in",tier:"C",name:"-il / -in",desc:"be done (passive)"},
- {id:"meli",tier:"C",name:"-meli",desc:"must / should"},
+/* ===== JOINING WORDS (recognition) ===== */
+const CONNECT=[
+{scen:["date","caf"],full:"Senin *için* bir şey aldım.",fen:"I got something for you.",gloss:"for (someone)"},
+{scen:["caf","meet"],full:"Seninle *beraber* gidelim.",fen:"Let's go together.",gloss:"together with"},
+{scen:["bar","caf"],full:"Maçtan *sonra* bir yere gidelim.",fen:"Let's go somewhere after the match.",gloss:"after"},
+{scen:["date","caf"],full:"Yemekten *önce* bir şeyler içelim.",fen:"Let's have a drink before dinner.",gloss:"before"},
+{scen:["meet","date"],full:"Sana *göre* en iyi yer neresi?",fen:"In your view, where's the best place?",gloss:"according to / for you"},
+{scen:["caf","bar"],full:"Yağmura *rağmen* dışarı çıktık.",fen:"We went out despite the rain.",gloss:"despite"},
+{scen:["meet","caf"],full:"İş *hakkında* konuşmayalım bu akşam.",fen:"Let's not talk about work tonight.",gloss:"about / concerning"},
+{scen:["date","meet"],full:"Sen*siz* olmaz.",fen:"It's no good without you.",gloss:"without"},
+{scen:["bar","caf"],full:"Saat ona *kadar* buradayız.",fen:"We're here until ten.",gloss:"until / up to"},
+{scen:["caf","date"],full:"Kahve *yerine* çay içelim.",fen:"Let's have tea instead of coffee.",gloss:"instead of"},
+{scen:["meet","caf"],full:"Müziğin *dışında* neler seviyorsun?",fen:"Besides music, what do you like?",gloss:"besides / apart from"},
+{scen:["date","caf"],full:"Senin *sayende* çok eğlendim.",fen:"I had a great time thanks to you.",gloss:"thanks to"},
 ];
-const TIER_LABEL={A:"Practiced — main rotation",B:"Reinforcing",C:"New — recognition only"};
 
-/* gloss distractor pool for recognition rounds */
-const GLOSS_POOL=["and then (chained action)","will / going to (future)","had it done (causative)",
- "was done (passive)","must / should (necessity)","if (hypothetical)","because…","apparently… (hearsay)",
- "when","can / ability","defiant emphasis — 'so there / you know'","'so that' (purpose)",
- "intensifier — 'so much that…'","'and found that / saw that'","made someone do it (causative)",
- "isn't done (passive, general rule)"];
+/* ===== QUESTIONS & FOLLOW-UPS ===== */
+const SOCIAL=[
+{grp:"open",scen:["meet","bar"],tr:"Buralara sık gelir misin?",en:"Do you come here often?",tip:"Classic low-stakes opener. Works anywhere with a smile."},
+{grp:"open",scen:["meet","date"],tr:"Nasıl tanışıyorsunuz?",en:"How do you two know each other?",tip:"Great in a group — gets someone talking about a shared connection."},
+{grp:"open",scen:["meet","bar"],tr:"Buranın en iyi neyi var?",en:"What's this place best for?",tip:"Warms things up and gets a recommendation at the same time."},
+{grp:"open",scen:["date","meet"],tr:"Boş zamanında ne yaparsın?",en:"What do you do in your free time?",tip:"Softer than 'what's your job' — invites the person, not the CV."},
+{grp:"open",scen:["caf","meet"],tr:"Ne var ne yok?",en:"What's new, how are things?",tip:"The warm all-purpose catch-up opener. Sounds instantly local."},
 
-/* =================== VOCAB (fetched from flashcards) =================== */
+{grp:"follow",scen:["date","meet"],tr:"Nasıl yani, biraz anlatsana?",en:"How do you mean — tell me more?",tip:"The most useful follow-up. Shows interest, hands them the floor."},
+{grp:"follow",scen:["caf","date"],tr:"Sonra ne oldu?",en:"And then what happened?",tip:"Keeps a story rolling. People love being asked to go on."},
+{grp:"follow",scen:["meet","date"],tr:"Sen ne düşünüyorsun peki?",en:"And what do you think?",tip:"Turns a topic into a two-way exchange, not a monologue."},
+{grp:"follow",scen:["date","caf"],tr:"En sevdiğin hangisi?",en:"Which is your favourite?",tip:"Narrows a broad topic to something personal and easy."},
+{grp:"follow",scen:["meet","caf"],tr:"Nasıl başladın buna?",en:"How did you get into that?",tip:"Invites an origin story — almost everyone enjoys this one."},
+
+{grp:"warmreact",scen:["bar","caf"],tr:"Yok artık, cidden mi?",en:"No way, seriously?",tip:"Shows you're engaged. Turkish talk loves an expressive reaction."},
+{grp:"warmreact",scen:["date","caf"],tr:"Aa, ne güzel!",en:"Oh, how lovely!",tip:"Warm genuine delight. The 'aa' up front makes it sound native."},
+{grp:"warmreact",scen:["caf","meet"],tr:"Vay be, helal!",en:"Wow, good on you!",tip:"Admiration for something someone pulled off. Lands warmly."},
+{grp:"warmreact",scen:["date","meet"],tr:"Sana çok yakışmış.",en:"That really suits you.",tip:"A warm, specific compliment — better than a generic 'nice'."},
+{grp:"warmreact",scen:["caf","date"],tr:"Çok haklısın.",en:"You're so right.",tip:"Validates warmly without agreeing blankly."},
+
+{grp:"deflect",scen:["date","meet"],tr:"Ya sen, senden ne haber?",en:"And you — how about you?",tip:"The graceful turn-back. Stops you monologuing, shows curiosity."},
+{grp:"deflect",scen:["meet","date"],tr:"Sen olsan ne yapardın?",en:"What would you do in my place?",tip:"Pulls them into the topic. Collaborative, not interrogating."},
+{grp:"deflect",scen:["bar","meet"],tr:"Sen nereden biliyorsun bak!",en:"Look at you knowing that!",tip:"Playful deflection that compliments and keeps it light."},
+{grp:"deflect",scen:["date","caf"],tr:"Sen anlat, ben hep konuşuyorum.",en:"You tell me — I've talked the whole time.",tip:"Warm, self-aware way to rebalance a lopsided chat."},
+{grp:"deflect",scen:["meet","caf"],tr:"Sana kalırsa nasıl?",en:"How about from your side?",tip:"Light, natural way to bounce the question back."},
+];
+
+/* ===== LINKED EXCHANGES ===== */
+const EXCHANGE=[
+{scen:["date"],setup:"On a date, she says:",says:"Bu akşam çok güzel geçti.",
+  en:"Reply: “I agree — if you're free, let's meet again.”",
+  clauses:["Bence de","vaktin olursa","tekrar buluşalım"],distract:["gelemedim","olmasa"],
+  full:"Bence de, vaktin olursa tekrar buluşalım.",fen:"I agree — if you're free, let's meet again."},
+{scen:["caf"],setup:"A friend says:",says:"Maçı izledin mi dün?",
+  en:"Reply: “I missed it, that's why I'm gutted — apparently we lost.”",
+  clauses:["Kaçırdım","o yüzden üzgünüm","kaybetmişiz galiba"],distract:["kazandık","gelirsem"],
+  full:"Kaçırdım, o yüzden üzgünüm, kaybetmişiz galiba.",fen:"I missed it, that's why I'm gutted — apparently we lost."},
+{scen:["bar"],setup:"Someone at the bar says:",says:"Burada mı takılıyorsun hep?",
+  en:"Reply: “Sometimes — a friend who's coming tonight suggested it.”",
+  clauses:["Bazen","bu akşam gelen bir arkadaş","önerdi"],distract:["gitmesem","olurdu"],
+  full:"Bazen, bu akşam gelen bir arkadaş önerdi.",fen:"Sometimes — a friend coming tonight suggested it."},
+{scen:["meet"],setup:"Someone new asks:",says:"Ne iş yapıyorsun?",
+  en:"Reply: “I teach English — and you, how about you?”",
+  clauses:["İngilizce öğretiyorum","ya sen","senden ne haber"],distract:["öğretmeliyim","bilsem"],
+  full:"İngilizce öğretiyorum, ya sen, senden ne haber?",fen:"I teach English — and you, how about you?"},
+{scen:["date"],setup:"On a date, he asks:",says:"Boş zamanında ne yaparsın?",
+  en:"Reply: “When I'm free I play guitar — what about you?”",
+  clauses:["Boş kalınca","gitar çalarım","sen ne yaparsın"],distract:["çalmalıyım","gelmese"],
+  full:"Boş kalınca gitar çalarım, sen ne yaparsın?",fen:"When I'm free I play guitar — what about you?"},
+];
+
+const GROUPS=[
+ {id:"react",kind:"grammar",name:"React & respond",desc:"agree, be glad, wish, react"},
+ {id:"story",kind:"grammar",name:"Tell a story",desc:"and then… / when… / I nearly…"},
+ {id:"plan",kind:"grammar",name:"Hypothesise & plan",desc:"if… / let's… / we should…"},
+ {id:"soft",kind:"grammar",name:"Soften & be polite",desc:"could you… / why don't you…"},
+ {id:"connect",kind:"grammar",name:"Describe & connect",desc:"the one who… / because…"},
+ {id:"conn",kind:"connect",name:"Little joining words",desc:"for, after, without, instead of…"},
+ {id:"exchange",kind:"exchange",name:"Whole exchanges",desc:"build a natural reply, clause by clause"},
+ {id:"open",kind:"social",name:"Openers",desc:"start a conversation"},
+ {id:"follow",kind:"social",name:"Follow-ups",desc:"keep it going, dig deeper"},
+ {id:"warmreact",kind:"social",name:"Warm reactions",desc:"show interest & delight"},
+ {id:"deflect",kind:"social",name:"Turn it back",desc:"bounce the question over"},
+];
+
+const GLOSS_POOL=["for (someone)","together with","after","before","according to / for you","despite",
+ "about / concerning","without","until / up to","instead of","besides / apart from","thanks to"];
+
 const VOCAB_DECKS=["Tepki","Hâl Hatır","Günlük Konuşma","Futbol","Müzik","Sohbet Siyaset","Anlatırken","Adab"];
 let vocabPool=[];
 async function loadVocab(){
   try{
-    const res=await fetch("index.html",{cache:"no-store"});
-    if(!res.ok)return;
+    const res=await fetch("index.html",{cache:"no-store"});if(!res.ok)return;
     const txt=await res.text();
-    const m=txt.match(/const DECK\s*=\s*(\[[\s\S]*?\n\]);/);
-    if(!m)return;
+    const m=txt.match(/const DECK\s*=\s*(\[[\s\S]*?\n\]);/);if(!m)return;
     const deck=Function('"use strict";return ('+m[1]+')')();
     vocabPool=deck.filter(c=>VOCAB_DECKS.includes(c.d)&&!c.note&&c.tr&&c.en);
-  }catch(e){/* offline/standalone: vocab silently unavailable */}
+  }catch(e){}
 }
 
-/* =================== AUDIO =================== */
 let trVoice=null;
 function pickVoice(){try{trVoice=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith("tr"))||null;}catch(e){}}
 if("speechSynthesis"in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
@@ -342,64 +295,77 @@ document.addEventListener("click",prime,{once:true});
 function speak(t){if(!("speechSynthesis"in window))return;speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(t.replace(/\*/g,""));u.lang="tr-TR";if(trVoice)u.voice=trVoice;u.rate=.9;speechSynthesis.speak(u);}
 
-/* =================== SESSION ENGINE =================== */
 const SESSION_LEN=8;
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 
-let session=[],qIdx=0,score=0,misses=[],mode="";
+let activeScen=null,session=[],qIdx=0,score=0,misses=[],mode="",modeKind="";
 
-function entriesFor(cat){return BANK.filter(e=>e.cat===cat);}
-function buildSession(catId){
-  if(catId==="mix"){
-    const A=BANK.filter(e=>e.tier==="A"),B=BANK.filter(e=>e.tier==="B"),C=BANK.filter(e=>e.tier==="C");
-    const s=[];
-    for(let i=0;i<SESSION_LEN;i++){
-      const r=Math.random();
-      if(r<0.55)s.push({kind:"grammar",e:rnd(A)});
-      else if(r<0.80)s.push({kind:"grammar",e:rnd(B)});
-      else if(r<0.90&&C.length)s.push({kind:"grammar",e:rnd(C)});
-      else if(vocabPool.length>=4)s.push({kind:"vocab",e:rnd(vocabPool)});
-      else s.push({kind:"grammar",e:rnd(A)});
-    }
-    return s;
+function scenOK(e){return !activeScen||(e.scen&&e.scen.includes(activeScen));}
+function grammarFor(grp){return BANK.filter(e=>e.grp===grp&&scenOK(e));}
+function connectFor(){return CONNECT.filter(scenOK);}
+function socialFor(grp){return SOCIAL.filter(e=>e.grp===grp&&scenOK(e));}
+function exchangeFor(){return EXCHANGE.filter(scenOK);}
+
+function buildSession(id,kind){
+  const wrap=(arr,k)=>arr.map(e=>({kind:k,e}));
+  if(id==="mix"){
+    const g=shuffle(BANK.filter(scenOK)).map(e=>({kind:"grammar",e}));
+    const c=shuffle(connectFor()).map(e=>({kind:"connect",e}));
+    const s=shuffle(SOCIAL.filter(scenOK)).map(e=>({kind:"social",e}));
+    const x=shuffle(exchangeFor()).map(e=>({kind:"exchange",e}));
+    const v=vocabPool.length>=4?shuffle(vocabPool).slice(0,3).map(e=>({kind:"vocab",e})):[];
+    let picks=[...g.slice(0,4),...s.slice(0,2),...x.slice(0,1),...c.slice(0,1),...v.slice(0,1)];
+    picks=shuffle(picks);
+    while(picks.length<SESSION_LEN&&g.length)picks.push(rnd(g));
+    return picks.slice(0,SESSION_LEN);
   }
-  if(catId==="sohbet-kelime"){
-    return shuffle(vocabPool).slice(0,SESSION_LEN).map(e=>({kind:"vocab",e}));
-  }
-  let bank=shuffle(entriesFor(catId));
-  while(bank.length<SESSION_LEN)bank=bank.concat(shuffle(entriesFor(catId)));
-  return bank.slice(0,SESSION_LEN).map(e=>({kind:"grammar",e}));
+  let arr=[];
+  if(kind==="grammar")arr=wrap(grammarFor(id),"grammar");
+  else if(kind==="connect")arr=wrap(connectFor(),"connect");
+  else if(kind==="exchange")arr=wrap(exchangeFor(),"exchange");
+  else if(kind==="social")arr=wrap(socialFor(id),"social");
+  else if(kind==="vocab")arr=shuffle(vocabPool).slice(0,SESSION_LEN).map(e=>({kind:"vocab",e}));
+  if(!arr.length)return[];
+  let out=shuffle(arr);
+  while(out.length<SESSION_LEN)out=out.concat(shuffle(arr));
+  return out.slice(0,SESSION_LEN);
 }
 
-function startSession(catId,title){
-  session=buildSession(catId);qIdx=0;score=0;misses=[];mode=catId;
+function startSession(id,title,kind){
+  session=buildSession(id,kind);
+  if(!session.length)return;
+  qIdx=0;score=0;misses=[];mode=id;modeKind=kind;
   document.getElementById("home").classList.add("hidden");
   document.getElementById("game").classList.remove("hidden");
   document.getElementById("gTitle").textContent=title;
   updateScore();nextQ();
 }
 function updateScore(){document.getElementById("gScore").textContent=`${score} · ${Math.min(qIdx,SESSION_LEN)}/${SESSION_LEN}`;}
-function goHome(){
-  document.getElementById("game").classList.add("hidden");
-  document.getElementById("home").classList.remove("hidden");
-}
+function goHome(){document.getElementById("game").classList.add("hidden");document.getElementById("home").classList.remove("hidden");}
 function nextQ(){
   if(qIdx>=SESSION_LEN){showSummary();return;}
   const item=session[qIdx];qIdx++;updateScore();
-  if(item.kind==="vocab")roundVocab(item.e);
-  else if(item.e.tier==="C")roundRecognize(item.e);
-  else roundChain(item.e);
+  ({grammar:roundChain,connect:roundRecognize,social:roundSocial,exchange:roundExchange,vocab:roundVocab}[item.kind])(item.e);
 }
+function scenLabel(e){return(!e.scen||!e.scen.length)?"":e.scen.map(s=>SCENARIOS[s]).filter(Boolean).join(" · ");}
 
-/* ---------- ROUND: BUILD THE CHAIN ---------- */
 function roundChain(e){
   const stage=document.getElementById("stage");
   const pieces=shuffle([...e.chain,...e.distractors]);
-  let placed=[];let missFlagged=false;
+  let placed=[],missFlagged=false;
+  // build the Turkish sentence with the target word (stem+chain) blanked for context
+  const targetWord=e.stem+e.chain.join("");
+  const lc=s=>s.toLocaleLowerCase("tr-TR");
+  const idxHit=lc(e.full).indexOf(lc(targetWord));
+  const trContext=idxHit>=0
+    ? e.full.slice(0,idxHit)+'<span class="hl">____</span>'+e.full.slice(idxHit+targetWord.length)
+    : "";
   stage.innerHTML=`
-    <div class="plabel">Build it</div>
+    <div class="scentag">${scenLabel(e)}</div>
+    <div class="plabel">Build the missing word</div>
     <div class="cue">${e.en}</div>
+    ${trContext?`<div class="sentence" style="font-size:19px;margin:12px 0 2px">${trContext}</div>`:""}
     <div class="builtrow"><span class="built"><span class="stem">${e.stem}</span><span class="added" id="added"></span></span></div>
     <div class="pieces" id="pieces"></div>
     <div class="fb" id="fb"></div>
@@ -410,168 +376,221 @@ function roundChain(e){
     </div>`;
   const bank=document.getElementById("pieces"),added=document.getElementById("added");
   const redraw=()=>{added.textContent=placed.map(p=>p.txt).join("");};
-  pieces.forEach((p,i)=>{
+  pieces.forEach(p=>{
     const b=document.createElement("button");b.className="piece";
-    b.textContent=p.startsWith(" ")?p.trim():"-"+p;
-    b.dataset.p=p;
-    b.onclick=()=>{
-      if(b.classList.contains("used"))return;
-      b.classList.add("used");placed.push({txt:p,el:b});redraw();
-    };
+    b.textContent=p.startsWith(" ")?p.trim():"-"+p;b.dataset.p=p;
+    b.onclick=()=>{if(b.classList.contains("used"))return;b.classList.add("used");placed.push({txt:p,el:b});redraw();};
     bank.appendChild(b);
   });
-  document.getElementById("undo").onclick=()=>{
-    const last=placed.pop();if(!last)return;last.el.classList.remove("used");redraw();
+  document.getElementById("undo").onclick=()=>{const last=placed.pop();if(!last)return;last.el.classList.remove("used");redraw();};
+  let tries=0;
+  const showAnswer=(gotIt)=>{
+    const rev=document.getElementById("rev");rev.classList.remove("hidden");
+    rev.innerHTML=`<span class="full">${e.full}</span><button class="spk" id="hear">🔊</button><div class="ren">${e.fen}</div>`
+      +(e.why?`<div class="tip">${e.why}</div>`:"");
+    document.getElementById("hear").onclick=()=>speak(e.full);speak(e.full);
+    document.getElementById("ctrl").innerHTML='<button class="btn btn-primary" id="nextBtn">Next ›</button>';
+    document.getElementById("nextBtn").onclick=nextQ;
   };
   document.getElementById("check").onclick=()=>{
-    const builtStr=placed.map(p=>p.txt).join("");
     const fb=document.getElementById("fb");
-    if(builtStr===e.chain.join("")){
-      score++;updateScore();
-      fb.className="fb ok";fb.textContent="Doğru! ✓";
-      const rev=document.getElementById("rev");rev.classList.remove("hidden");
-      rev.innerHTML=`<span class="full">${e.full}</span><button class="spk" id="hear">🔊</button><div class="ren">${e.fen}</div>`;
-      document.getElementById("hear").onclick=()=>speak(e.full);
-      speak(e.full);
-      document.getElementById("ctrl").innerHTML='<button class="btn btn-primary" id="nextBtn">Next ›</button>';
-      document.getElementById("nextBtn").onclick=nextQ;
+    if(placed.map(p=>p.txt).join("")===e.chain.join("")){
+      score++;updateScore();fb.className="fb ok";fb.textContent="Doğru! ✓";
+      showAnswer(true);
     }else{
-      fb.className="fb no";fb.textContent="Not quite — rearrange and try again.";
-      if(!missFlagged){missFlagged=true;misses.push({q:e.en,a:e.stem+e.chain.join("")});}
+      tries++;
+      fb.className="fb no";
+      if(tries>=2){
+        fb.textContent="Here's how it goes:";
+        if(!missFlagged){missFlagged=true;misses.push({q:e.en,a:e.full});}
+        showAnswer(false);
+      }else{
+        fb.textContent="Not quite — rearrange, or Check again to see why.";
+        if(!missFlagged){missFlagged=true;misses.push({q:e.en,a:e.full});}
+      }
     }
   };
 }
 
-/* ---------- ROUND: RECOGNITION TAP (Tier C + ki) ---------- */
 function roundRecognize(e){
   const stage=document.getElementById("stage");
-  const ans=e.gloss;
-  const seen=new Set([ans]);const others=[];
-  for(const g of shuffle(GLOSS_POOL)){
-    if(!seen.has(g)){seen.add(g);others.push(g);}
-    if(others.length===3)break;
-  }
+  const ans=e.gloss,seen=new Set([ans]),others=[];
+  for(const g of shuffle(GLOSS_POOL)){if(!seen.has(g)){seen.add(g);others.push(g);}if(others.length===3)break;}
   const opts=shuffle([ans,...others]);
-  const marked=e.full.replace(/\*([^*]+)\*/,'<span class="hl">$1</span>');
   stage.innerHTML=`
-    <div class="plabel">What does the marked part mean?</div>
-    <div class="sentence">${marked}</div>
+    <div class="scentag">${scenLabel(e)}</div>
+    <div class="plabel">What does the marked word do?</div>
+    <div class="sentence">${e.full.replace(/\*([^*]+)\*/,'<span class="hl">$1</span>')}</div>
     <div class="ren" style="text-align:center;font-size:13px;color:#8a7a63;font-style:italic;font-family:var(--serif)">${e.fen}</div>
     <div class="choices" id="choices"></div>
     <div class="fb" id="fb"></div>
     <div class="controls hidden" id="ctrl"><button class="btn btn-primary" id="nextBtn">Next ›</button></div>`;
+  wireChoices(opts,ans,{q:e.full.replace(/\*/g,""),a:ans},()=>speak(e.full));
+}
+
+function roundSocial(e){
+  const stage=document.getElementById("stage");
+  const pool=SOCIAL.filter(s=>s!==e);
+  const ans=e.en,seen=new Set([ans]),others=[];
+  for(const s of shuffle(pool)){if(!seen.has(s.en)){seen.add(s.en);others.push(s.en);}if(others.length===3)break;}
+  const opts=shuffle([ans,...others]);
+  const label={open:"Opener",follow:"Follow-up",warmreact:"Warm reaction",deflect:"Turn it back"}[e.grp]||"Say it";
+  stage.innerHTML=`
+    <div class="scentag">${scenLabel(e)}</div>
+    <div class="plabel">${label} — what does it mean?</div>
+    <div class="sentence" style="font-size:23px">${e.tr}<button class="spk" id="hear">🔊</button></div>
+    <div class="choices" id="choices"></div>
+    <div class="fb" id="fb"></div>
+    <div class="revline hidden" id="rev"></div>
+    <div class="controls hidden" id="ctrl"><button class="btn btn-primary" id="nextBtn">Next ›</button></div>`;
+  document.getElementById("hear").onclick=()=>speak(e.tr);
+  wireChoices(opts,ans,{q:e.tr,a:e.en},()=>{
+    speak(e.tr);
+    const rev=document.getElementById("rev");rev.classList.remove("hidden");
+    rev.innerHTML=`<div class="full" style="font-size:16px">${e.tr}</div><div class="ren">${e.en}</div><div class="tip">${e.tip}</div>`;
+  });
+}
+
+function wireChoices(opts,ans,missObj,onDone){
   const box=document.getElementById("choices");
   opts.forEach(o=>{
     const b=document.createElement("button");b.className="choice";b.textContent=o;
     b.onclick=()=>{
       if(box.dataset.done)return;box.dataset.done="1";
-      if(o===ans){b.classList.add("correct");score++;updateScore();
-        document.getElementById("fb").className="fb ok";document.getElementById("fb").textContent="Doğru! ✓";}
-      else{b.classList.add("wrong");
-        [...box.children].forEach(c=>{if(c.textContent===ans)c.classList.add("correct");});
-        document.getElementById("fb").className="fb no";document.getElementById("fb").textContent="Not this one";
-        misses.push({q:e.full.replace(/\*/g,""),a:ans});}
+      const fb=document.getElementById("fb");
+      if(o===ans){b.classList.add("correct");score++;updateScore();fb.className="fb ok";fb.textContent="Doğru! ✓";}
+      else{b.classList.add("wrong");[...box.children].forEach(c=>{if(c.textContent===ans)c.classList.add("correct");});
+        fb.className="fb no";fb.textContent="Not this one";misses.push(missObj);}
       [...box.children].forEach(c=>{if(!c.classList.contains("correct")&&!c.classList.contains("wrong"))c.classList.add("dim");});
-      speak(e.full);
-      const ctrl=document.getElementById("ctrl");ctrl.classList.remove("hidden");
+      if(onDone)onDone();
+      document.getElementById("ctrl").classList.remove("hidden");
       document.getElementById("nextBtn").onclick=nextQ;
     };
     box.appendChild(b);
   });
 }
 
-/* ---------- ROUND: VOCAB FLASH ---------- */
 function roundVocab(card){
   const stage=document.getElementById("stage");
-  const ans=card.en;
-  const seen=new Set([ans]);const others=[];
-  for(const c of shuffle(vocabPool)){
-    if(!seen.has(c.en)){seen.add(c.en);others.push(c.en);}
-    if(others.length===3)break;
-  }
+  const ans=card.en,seen=new Set([ans]),others=[];
+  for(const c of shuffle(vocabPool)){if(!seen.has(c.en)){seen.add(c.en);others.push(c.en);}if(others.length===3)break;}
   const opts=shuffle([ans,...others]);
   stage.innerHTML=`
     <div class="plabel">Chat vocab — what does it mean?</div>
-    <div class="sentence" style="font-size:32px;font-weight:600">${card.tr}<button class="spk" id="hear">🔊</button></div>
+    <div class="sentence" style="font-size:31px;font-weight:600">${card.tr}<button class="spk" id="hear">🔊</button></div>
     <div class="choices" id="choices"></div>
     <div class="fb" id="fb"></div>
     <div class="controls hidden" id="ctrl"><button class="btn btn-primary" id="nextBtn">Next ›</button></div>`;
   document.getElementById("hear").onclick=()=>speak(card.tr);
-  const box=document.getElementById("choices");
-  opts.forEach(o=>{
-    const b=document.createElement("button");b.className="choice";b.textContent=o;
-    b.onclick=()=>{
-      if(box.dataset.done)return;box.dataset.done="1";
-      if(o===ans){b.classList.add("correct");score++;updateScore();
-        document.getElementById("fb").className="fb ok";document.getElementById("fb").textContent="Aynen! ✓";}
-      else{b.classList.add("wrong");
-        [...box.children].forEach(c=>{if(c.textContent===ans)c.classList.add("correct");});
-        document.getElementById("fb").className="fb no";document.getElementById("fb").textContent="Not this one";
-        misses.push({q:card.tr,a:ans});}
-      [...box.children].forEach(c=>{if(!c.classList.contains("correct")&&!c.classList.contains("wrong"))c.classList.add("dim");});
-      speak(card.tr);
-      const ctrl=document.getElementById("ctrl");ctrl.classList.remove("hidden");
-      document.getElementById("nextBtn").onclick=nextQ;
-    };
-    box.appendChild(b);
-  });
+  wireChoices(opts,ans,{q:card.tr,a:card.en},()=>speak(card.tr));
 }
 
-/* ---------- SUMMARY ---------- */
+function roundExchange(e){
+  const stage=document.getElementById("stage");
+  const chunks=shuffle([...e.clauses,...(e.distract||[])]);
+  let placed=[],missFlagged=false;
+  stage.innerHTML=`
+    <div class="scentag">${scenLabel(e)}</div>
+    <div class="plabel">Build your reply</div>
+    <div class="setup"><span class="who">${e.setup}</span><br>“${e.says}” <button class="spk" id="hearSays">🔊</button></div>
+    <div class="cue" style="font-size:15px;margin-top:12px">${e.en}</div>
+    <div class="builtrow"><span class="built" style="font-size:20px;min-width:180px"><span class="added" id="added"></span></span></div>
+    <div class="pieces" id="pieces"></div>
+    <div class="fb" id="fb"></div>
+    <div class="revline hidden" id="rev"></div>
+    <div class="controls" id="ctrl">
+      <button class="btn btn-ghost" id="undo">Undo</button>
+      <button class="btn btn-primary" id="check">Check</button>
+    </div>`;
+  document.getElementById("hearSays").onclick=()=>speak(e.says);
+  const bank=document.getElementById("pieces"),added=document.getElementById("added");
+  const redraw=()=>{added.textContent=placed.map(p=>p.txt).join(", ");};
+  chunks.forEach(c=>{
+    const b=document.createElement("button");b.className="piece";b.style.fontSize="15px";b.textContent=c;b.dataset.c=c;
+    b.onclick=()=>{if(b.classList.contains("used"))return;b.classList.add("used");placed.push({txt:c,el:b});redraw();};
+    bank.appendChild(b);
+  });
+  document.getElementById("undo").onclick=()=>{const last=placed.pop();if(!last)return;last.el.classList.remove("used");redraw();};
+  document.getElementById("check").onclick=()=>{
+    const fb=document.getElementById("fb");
+    if(placed.map(p=>p.txt).join("|")===e.clauses.join("|")){
+      score++;updateScore();fb.className="fb ok";fb.textContent="Tam isabet! ✓";
+      const rev=document.getElementById("rev");rev.classList.remove("hidden");
+      rev.innerHTML=`<span class="full">${e.full}</span><button class="spk" id="hear">🔊</button><div class="ren">${e.fen}</div>`;
+      document.getElementById("hear").onclick=()=>speak(e.full);speak(e.full);
+      document.getElementById("ctrl").innerHTML='<button class="btn btn-primary" id="nextBtn">Next ›</button>';
+      document.getElementById("nextBtn").onclick=nextQ;
+    }else{
+      fb.className="fb no";fb.textContent="Close — check the order.";
+      if(!missFlagged){missFlagged=true;misses.push({q:"“"+e.says+"”",a:e.full});}
+    }
+  };
+}
+
 function showSummary(){
   const stage=document.getElementById("stage");
-  const perfect=score===SESSION_LEN;
-  const shown=misses.slice(0,3);
+  const perfect=score===SESSION_LEN,shown=misses.slice(0,3);
   stage.innerHTML=`
     <div class="summary">
       <h2>${perfect?"Hazırsın!":"Bitti."}</h2>
       <div class="sc">${score}<small> / ${SESSION_LEN}</small></div>
-      <p>${perfect?"Clean round — go enjoy the evening.":"Quick look at what slipped, then out the door:"}</p>
-      ${shown.length?`
-        <div class="misslist">
-          ${shown.map(m=>`<div class="miss"><span class="mq">${m.q}</span><span class="ma">${m.a}</span></div>`).join("")}
-        </div>`:""}
+      <p>${perfect?"Clean round — go enjoy yourself.":"Quick look at what slipped, then out the door:"}</p>
+      ${shown.length?`<div class="misslist">${shown.map(m=>`<div class="miss"><span class="mq">${m.q}</span><span class="ma">${m.a}</span></div>`).join("")}</div>`:""}
       <div class="controls" style="margin-top:24px">
-        <button class="btn btn-ghost" id="toCats">Categories</button>
+        <button class="btn btn-ghost" id="toCats">Back</button>
         <button class="btn btn-primary" id="again">One more ›</button>
       </div>
     </div>`;
-  document.getElementById("again").onclick=()=>{
-    session=buildSession(mode);qIdx=0;score=0;misses=[];updateScore();nextQ();
-  };
+  document.getElementById("again").onclick=()=>{session=buildSession(mode,modeKind);qIdx=0;score=0;misses=[];updateScore();nextQ();};
   document.getElementById("toCats").onclick=goHome;
 }
 
-/* =================== HOME RENDER =================== */
+function countFor(g){
+  if(g.kind==="grammar")return grammarFor(g.id).length;
+  if(g.kind==="connect")return connectFor().length;
+  if(g.kind==="exchange")return exchangeFor().length;
+  if(g.kind==="social")return socialFor(g.id).length;
+  return 0;
+}
+function renderScenChips(){
+  const box=document.getElementById("scenChips");
+  box.innerHTML=`<div class="scen ${activeScen===null?"on":""}" data-s="">Hepsi · All</div>`+
+    Object.entries(SCENARIOS).map(([k,v])=>`<div class="scen ${activeScen===k?"on":""}" data-s="${k}">${v}</div>`).join("");
+  box.querySelectorAll(".scen").forEach(el=>{el.onclick=()=>{activeScen=el.dataset.s||null;renderHome();};});
+}
 function renderHome(){
+  renderScenChips();
+  document.getElementById("scenNote").textContent=activeScen?`Showing what fits: ${SCENARIOS[activeScen]}`:"";
   const area=document.getElementById("catArea");
+  const sections=[
+    {label:"Grammar by what it does",kinds:["grammar"]},
+    {label:"Joining words & whole replies",kinds:["connect","exchange"]},
+    {label:"Questions & keeping it going",kinds:["social"]},
+  ];
   let html="";
-  ["A","B","C"].forEach(t=>{
-    html+=`<div class="tierhead">${TIER_LABEL[t]}</div><div class="cats">`;
-    CATS.filter(c=>c.tier===t).forEach(c=>{
-      html+=`<div class="cat" data-c="${c.id}" data-n="${c.name}"><h4>${c.name}</h4><p>${c.desc}</p></div>`;
+  sections.forEach(sec=>{
+    const gs=GROUPS.filter(g=>sec.kinds.includes(g.kind));
+    html+=`<div class="grouphead">${sec.label}</div><div class="cats">`;
+    gs.forEach(g=>{
+      const n=countFor(g);
+      const cls=g.kind==="exchange"?"exchange":g.kind==="social"?"social":"";
+      const dis=n===0?"disabled":"";
+      html+=`<div class="cat ${cls} ${dis}" data-c="${g.id}" data-k="${g.kind}" data-n="${g.name}"><h4>${g.name}</h4><p>${g.desc}</p></div>`;
     });
     html+=`</div>`;
   });
-  html+=`<div class="tierhead">Tonight's words</div><div class="cats">
-    <div class="cat vocab ${vocabPool.length>=4?"":"disabled"}" data-c="sohbet-kelime" data-n="Chat vocab">
+  html+=`<div class="grouphead">Tonight's words</div><div class="cats">
+    <div class="cat vocab ${vocabPool.length>=4?"":"disabled"}" data-c="sohbet-kelime" data-k="vocab" data-n="Chat vocab">
       <h4>Sohbet kelimeleri</h4>
-      <p>${vocabPool.length>=4?"Quick refresher from your social decks":"(needs the flashcards hosted alongside)"}</p>
+      <p>${vocabPool.length>=4?"Quick refresher from your social decks":"(needs flashcards hosted alongside)"}</p>
     </div></div>`;
   area.innerHTML=html;
-  area.querySelectorAll(".cat").forEach(el=>{
-    el.onclick=()=>startSession(el.dataset.c,el.dataset.n);
-  });
+  area.querySelectorAll(".cat").forEach(el=>{el.onclick=()=>startSession(el.dataset.c,el.dataset.n,el.dataset.k);});
 }
-
-document.getElementById("mixBtn").onclick=()=>startSession("mix","Karıştır");
+document.getElementById("mixBtn").onclick=()=>startSession("mix","Karıştır","mix");
 document.getElementById("backBtn").onclick=goHome;
 
-(async function init(){
-  renderHome();          // grammar works immediately, even standalone
-  await loadVocab();     // vocab arrives when fetch succeeds
-  renderHome();          // re-render to enable the vocab card
-})();
+(async function init(){renderHome();await loadVocab();renderHome();})();
 </script>
 </body>
 </html>
