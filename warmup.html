@@ -159,34 +159,34 @@ const SCENARIOS={caf:"Catching up",meet:"Meeting people",date:"On a date",bar:"B
 
 /* ===== GRAMMAR BY FUNCTION (build-the-chain) ===== */
 const BANK=[
-{grp:"react",scen:["caf","meet"],en:"…that you came (I'm so glad)",stem:"gel",chain:["diğ","ine"],distractors:["dığ","ına","ini"],full:"Geldiğine çok sevindim.",fen:"I'm so glad you came.",why:"<b>-diğ + ine</b>: the -dık participle plus dative -e (buffered by -n-) — 'to the fact that you came'. Front-vowel <i>gel</i> takes <i>diğ/ine</i>, not back-vowel <i>dığ/ına</i>."},
-{grp:"react",scen:["bar","meet"],en:"apparently it's really good (I heard)",stem:"ol",chain:["muş"],distractors:["mış","du","müş"],full:"Burası çok iyi olmuş, öyle duydum.",fen:"Apparently this place has turned out really good, that's what I heard.",why:"<b>-muş</b>: evidential/inferential past — you're reporting a conclusion, not a witnessed fact. After round <i>o</i>, harmony gives <i>-muş</i>, not <i>-mış/-müş</i>."},
-{grp:"react",scen:["date","caf"],en:"if I'd known… (I'd have come)",stem:"bil",chain:["se","m"],distractors:["sa","n","ydim"],full:"Bilsem gelirdim.",fen:"If I'd known, I'd have come.",why:"<b>-se + m</b>: conditional 'if' + 1st-person. Front-vowel <i>bil</i> → <i>-se</i>. The main clause <i>gelirdim</i> carries the 'would' meaning."},
-{grp:"react",scen:["bar","meet"],en:"let whoever wants come too",stem:"iste",chain:["yen"],distractors:["yan","diği","miş"],full:"İsteyen gelsin.",fen:"Whoever wants to can come.",why:"<b>-(y)en</b>: subject participle, 'the one who wants'. Vowel-final <i>iste</i> needs the buffer <i>-y-</i>: iste+y+en."},
-{grp:"react",scen:["caf","date"],en:"I couldn't make it (I'm sorry)",stem:"gel",chain:["eme","di","m"],distractors:["ama","dı","n"],full:"Gelemedim, kusura bakma.",fen:"I couldn't make it, sorry.",why:"<b>-eme + di + m</b>: negative ability ('couldn't') + past + 1st-person. The <i>-eme-</i> collapses the vowel — a classic slip is writing <i>-ama-</i> after a front-vowel stem."},
+{grp:"react",scen:["caf","meet"],en:"…that you came (I'm so glad)",stem:"gel",chain:["diğ","ine"],distractors:["dığ","ına","ini"],full:"Geldiğine çok sevindim.",fen:"I'm so glad you came.",why:"<b>-diğ + ine</b>: the -dık participle plus dative -e (buffered by -n-) — 'to the fact that you came'. Front-vowel <i>gel</i> takes <i>diğ/ine</i>, not back-vowel <i>dığ/ına</i>.",enBlank:"I'm so glad you ____.",fenGap:"I'm so glad ____."},
+{grp:"react",scen:["bar","meet"],en:"apparently it's really good (I heard)",stem:"ol",chain:["muş"],distractors:["mış","du","müş"],full:"Burası çok iyi olmuş, öyle duydum.",fen:"Apparently this place has turned out really good, that's what I heard.",why:"<b>-muş</b>: evidential/inferential past — you're reporting a conclusion, not a witnessed fact. After round <i>o</i>, harmony gives <i>-muş</i>, not <i>-mış/-müş</i>.",enBlank:"This place has ____ really good, that's what I heard.",fenGap:"This place has ____ really good, so I heard."},
+{grp:"react",scen:["date","caf"],en:"if I'd known… (I'd have come)",stem:"bil",chain:["se","m"],distractors:["sa","n","ydım"],full:"Bilsem gelirdim.",fen:"If I'd known, I'd have come.",why:"<b>-se + m</b>: conditional 'if' + 1st-person. Front-vowel <i>bil</i> → <i>-se</i>. The main clause <i>gelirdim</i> carries the 'would' meaning.",enBlank:"If I ____, I'd have come.",fenGap:"If I ____, I'd have come."},
+{grp:"react",scen:["bar","meet"],en:"let whoever wants come too",stem:"iste",chain:["yen"],distractors:["yan","diği","miş"],full:"İsteyen gelsin.",fen:"Whoever wants to can come.",why:"<b>-(y)en</b>: subject participle, 'the one who wants'. Vowel-final <i>iste</i> needs the buffer <i>-y-</i>: iste+y+en.",enBlank:"Those who ____ can come too.",fenGap:"Whoever ____ can come."},
+{grp:"react",scen:["caf","date"],en:"I couldn't make it (I'm sorry)",stem:"gel",chain:["eme","di","m"],distractors:["ama","dı","n"],full:"Gelemedim, kusura bakma.",fen:"I couldn't make it, sorry.",why:"<b>-eme + di + m</b>: negative ability ('couldn't') + past + 1st-person. The <i>-eme-</i> collapses the vowel — a classic slip is writing <i>-ama-</i> after a front-vowel stem.",enBlank:"I ____ make it, sorry.",fenGap:"I ____ make it, sorry."},
 
-{grp:"story",scen:["caf","bar"],en:"I looked and saw everyone had left",stem:"bak",chain:["tım"],distractors:["tim","dım","muş"],full:"Baktım ki herkes gitmiş.",fen:"I looked and saw everyone had left.",why:"<b>-tım</b>: witnessed past, 1st-person. After voiceless <i>k</i> the <i>d</i> hardens to <i>t</i>: bak+tım, not bak+dım."},
-{grp:"story",scen:["caf"],en:"the place we met (it was closed!)",stem:"buluş",chain:["tuğ","umuz"],distractors:["duğ","umuzu","tığ"],full:"Buluştuğumuz yer kapalıymış!",fen:"The place we were meeting was closed!",why:"<b>-tuğ + umuz</b>: -dık participle + 1st-plural possessive. Voiceless <i>ş</i> hardens <i>d→t</i>; round <i>u</i> harmony gives <i>-tuğ/umuz</i>."},
-{grp:"story",scen:["bar","caf"],en:"I nearly missed the last ferry",stem:"kaçır",chain:["ıyor","dum"],distractors:["iyor","tum","dım"],full:"Az kalsın son vapuru kaçırıyordum.",fen:"I nearly missed the last ferry.",why:"<b>-ıyor + dum</b>: past continuous — the -yor present stacked with past -du. Back/round harmony: kaçır → <i>-ıyor</i>, then <i>-dum</i>."},
-{grp:"story",scen:["caf","date"],en:"I'll stop by home and then come",stem:"uğra",chain:["yıp"],distractors:["yip","dıktan","arak"],full:"Eve uğrayıp geliyorum.",fen:"I'll swing by home and then come.",why:"<b>-(y)ıp</b>: the converb that chains actions on one subject ('stop by AND come'). Vowel-final <i>uğra</i> takes buffer -y-: uğra+y+ıp."},
-{grp:"story",scen:["caf"],en:"once he started talking, I understood",stem:"başla",chain:["yınca"],distractors:["yinca","dığında","ıp"],full:"Konuşmaya başlayınca anladım.",fen:"Once he started talking, I understood.",why:"<b>-(y)ınca</b>: 'once/when'. Vowel-final <i>başla</i> needs -y-, and back harmony gives <i>-ınca</i>."},
+{grp:"story",scen:["caf","bar"],en:"I looked and saw everyone had left",stem:"bak",chain:["tım"],distractors:["tim","dım","muş"],full:"Baktım ki herkes gitmiş.",fen:"I looked and saw everyone had left.",why:"<b>-tım</b>: witnessed past, 1st-person. After voiceless <i>k</i> the <i>d</i> hardens to <i>t</i>: bak+tım, not bak+dım.",enBlank:"I ____ and saw everyone had left.",fenGap:"I ____ and saw everyone had left."},
+{grp:"story",scen:["caf"],en:"the place we met (it was closed!)",stem:"buluş",chain:["tuğ","umuz"],distractors:["duğ","umuzu","tığ"],full:"Buluştuğumuz yer kapalıymış!",fen:"The place we were meeting was closed!",why:"<b>-tuğ + umuz</b>: -dık participle + 1st-plural possessive. Voiceless <i>ş</i> hardens <i>d→t</i>; round <i>u</i> harmony gives <i>-tuğ/umuz</i>.",enBlank:"The place we ____ was closed!",fenGap:"The place we ____ was closed!"},
+{grp:"story",scen:["bar","caf"],en:"I nearly missed the last ferry",stem:"kaçır",chain:["ıyor","dum"],distractors:["iyor","tum","dim"],full:"Az kalsın son vapuru kaçırıyordum.",fen:"I nearly missed the last ferry.",why:"<b>-ıyor + dum</b>: past continuous — the -yor present stacked with past -du. Back/round harmony: kaçır → <i>-ıyor</i>, then <i>-dum</i>.",enBlank:"I nearly ____ the last ferry.",fenGap:"I nearly ____ the last ferry."},
+{grp:"story",scen:["caf","date"],en:"I'll stop by home and then come",stem:"uğra",chain:["yıp"],distractors:["yip","dıktan","arak"],full:"Eve uğrayıp geliyorum.",fen:"I'll swing by home and then come.",why:"<b>-(y)ıp</b>: the converb that chains actions on one subject ('stop by AND come'). Vowel-final <i>uğra</i> takes buffer -y-: uğra+y+ıp.",enBlank:"I'll swing by home ____ come.",fenGap:"I'll ____ home and then come."},
+{grp:"story",scen:["caf"],en:"once he started talking, I understood",stem:"başla",chain:["yınca"],distractors:["yinca","yince","ıp"],full:"Konuşmaya başlayınca anladım.",fen:"Once he started talking, I understood.",why:"<b>-(y)ınca</b>: 'once/when'. Vowel-final <i>başla</i> needs -y-, and back harmony gives <i>-ınca</i>.",enBlank:"____ he started talking, I understood.",fenGap:"____ he started talking, I understood."},
 
-{grp:"plan",scen:["date","caf"],en:"if you're free, let's grab a drink",stem:"ol",chain:["sa"],distractors:["se","n","ydı"],full:"Vaktin olsa bir şeyler içelim.",fen:"If you have time, let's grab a drink.",why:"<b>-sa</b>: hypothetical 'if'. Back-vowel <i>ol</i> → <i>-sa</i>, not <i>-se</i>."},
-{grp:"plan",scen:["caf","date"],en:"if I'm free tonight, I'll text you",stem:"kal",chain:["ır","sa","m"],distractors:["ir","se","n"],full:"Bu akşam boş kalırsam sana yazarım.",fen:"If I'm free tonight, I'll text you.",why:"<b>-ır + sa + m</b>: aorist + conditional + 1st-person — a real, likely 'if'. Back harmony throughout: kal → <i>-ır/-sa/-m</i>."},
-{grp:"plan",scen:["bar","meet"],en:"if we win, there's a celebration",stem:"kazan",chain:["ır","sa","k"],distractors:["ir","se","nız"],full:"Kazanırsak kutlama var.",fen:"If we win, there's a celebration.",why:"<b>-ır + sa + k</b>: aorist conditional, 1st-plural ('if we win'). kazan → <i>-ır/-sa/-k</i>."},
-{grp:"plan",scen:["date"],en:"we should meet again",stem:"buluş",chain:["malı","yız"],distractors:["meli","yiz","alım"],full:"Tekrar buluşmalıyız.",fen:"We should meet again.",why:"<b>-malı + yız</b>: necessitative 'should/must' + 1st-plural. Back-vowel <i>buluş</i> → <i>-malı</i>, then buffered <i>-yız</i>."},
-{grp:"plan",scen:["caf","meet"],en:"shall we get going now?",stem:"git",chain:["sek"],distractors:["sak","elim","ecek"],full:"Gitsek mi artık?",fen:"Shall we get going now?",why:"<b>-sek</b>: 1st-plural conditional used as a soft suggestion ('shall we?'). Front-vowel <i>git</i> → <i>-sek</i>, not <i>-sak</i>."},
+{grp:"plan",scen:["date","caf"],en:"if you're free, let's grab a drink",stem:"ol",chain:["sa"],distractors:["se","n","ydı"],full:"Vaktin olsa bir şeyler içelim.",fen:"If you have time, let's grab a drink.",why:"<b>-sa</b>: hypothetical 'if'. Back-vowel <i>ol</i> → <i>-sa</i>, not <i>-se</i>.",enBlank:"If you ____ time, let's grab a drink.",fenGap:"If you ____ time, let's grab a drink."},
+{grp:"plan",scen:["caf","date"],en:"if I'm free tonight, I'll text you",stem:"kal",chain:["ır","sa","m"],distractors:["ir","se","n"],full:"Bu akşam boş kalırsam sana yazarım.",fen:"If I'm free tonight, I'll text you.",why:"<b>-ır + sa + m</b>: aorist + conditional + 1st-person — a real, likely 'if'. Back harmony throughout: kal → <i>-ır/-sa/-m</i>.",enBlank:"If I ____ free tonight, I'll text you.",fenGap:"If I ____ tonight, I'll text you."},
+{grp:"plan",scen:["bar","meet"],en:"if we win, there's a celebration",stem:"kazan",chain:["ır","sa","k"],distractors:["ir","se","nız"],full:"Kazanırsak kutlama var.",fen:"If we win, there's a celebration.",why:"<b>-ır + sa + k</b>: aorist conditional, 1st-plural ('if we win'). kazan → <i>-ır/-sa/-k</i>.",enBlank:"If we ____, there's a celebration.",fenGap:"If we ____, there's a celebration."},
+{grp:"plan",scen:["date"],en:"we should meet again",stem:"buluş",chain:["malı","yız"],distractors:["meli","yiz","alım"],full:"Tekrar buluşmalıyız.",fen:"We should meet again.",why:"<b>-malı + yız</b>: necessitative 'should/must' + 1st-plural. Back-vowel <i>buluş</i> → <i>-malı</i>, then buffered <i>-yız</i>.",enBlank:"We ____ again.",fenGap:"We should ____ again."},
+{grp:"plan",scen:["caf","meet"],en:"shall we get going now?",stem:"git",chain:["sek"],distractors:["sak","elim","ecek"],full:"Gitsek mi artık?",fen:"Shall we get going now?",why:"<b>-sek</b>: 1st-plural conditional used as a soft suggestion ('shall we?'). Front-vowel <i>git</i> → <i>-sek</i>, not <i>-sak</i>.",enBlank:"____ we get going now?",fenGap:"____ we get going now?"},
 
-{grp:"soft",scen:["meet","bar"],en:"could you say that again?",stem:"söyle",chain:["yebil","ir"],distractors:["yabil","ır","ebil"],full:"Bir daha söyleyebilir misin?",fen:"Could you say that again?",why:"<b>-(y)ebil + ir</b>: ability '-abil' + aorist, as a polite request. Vowel-final <i>söyle</i> takes -y-; front harmony → <i>-yebil/-ir</i>."},
-{grp:"soft",scen:["bar","meet"],en:"why don't you sit down?",stem:"otur",chain:["sana"],distractors:["sene","alım","ver"],full:"Otursana, çay içeriz.",fen:"Why don't you sit — we'll have tea.",why:"<b>-sana</b>: softened 2nd-person imperative — 'why don't you…'. Back-vowel <i>otur</i> → <i>-sana</i> (front stems take <i>-sene</i>)."},
-{grp:"soft",scen:["date","caf"],en:"could you pass that? (politely)",stem:"uzat",chain:["ır"],distractors:["ir","sana","yıp"],full:"Şunu uzatır mısın?",fen:"Could you pass that?",why:"<b>-ır mısın</b>: aorist + question = polite request. Back harmony: uzat → <i>-ır</i>, then <i>mısın</i>."},
-{grp:"soft",scen:["meet","date"],en:"don't take it the wrong way, but…",stem:"al",chain:["ma"],distractors:["me","sana","yıp"],full:"Yanlış alma ama geç kaldık.",fen:"Don't take it the wrong way, but we're late.",why:"<b>-ma</b>: negative imperative ('don't…'). Back-vowel <i>al</i> → <i>-ma</i>, not <i>-me</i>."},
+{grp:"soft",scen:["meet","bar"],en:"could you say that again?",stem:"söyle",chain:["yebil","ir"],distractors:["yabil","ır","ebil"],full:"Bir daha söyleyebilir misin?",fen:"Could you say that again?",why:"<b>-(y)ebil + ir</b>: ability '-abil' + aorist, as a polite request. Vowel-final <i>söyle</i> takes -y-; front harmony → <i>-yebil/-ir</i>.",enBlank:"____ you say that again?",fenGap:"____ you say that again?"},
+{grp:"soft",scen:["bar","meet"],en:"why don't you sit down?",stem:"otur",chain:["sana"],distractors:["sene","alım","ver"],full:"Otursana, çay içeriz.",fen:"Why don't you sit — we'll have tea.",why:"<b>-sana</b>: softened 2nd-person imperative — 'why don't you…'. Back-vowel <i>otur</i> → <i>-sana</i> (front stems take <i>-sene</i>).",enBlank:"____ sit down — we'll have tea.",fenGap:"Why don't you ____? We'll have tea."},
+{grp:"soft",scen:["date","caf"],en:"could you pass that? (politely)",stem:"uzat",chain:["ır"],distractors:["ir","sana","yıp"],full:"Şunu uzatır mısın?",fen:"Could you pass that?",why:"<b>-ır mısın</b>: aorist + question = polite request. Back harmony: uzat → <i>-ır</i>, then <i>mısın</i>.",enBlank:"____ you pass that?",fenGap:"Could you ____ that?"},
+{grp:"soft",scen:["meet","date"],en:"don't take it the wrong way, but…",stem:"al",chain:["ma"],distractors:["me","sana","yıp"],full:"Yanlış alma ama geç kaldık.",fen:"Don't take it the wrong way, but we're late.",why:"<b>-ma</b>: negative imperative ('don't…'). Back-vowel <i>al</i> → <i>-ma</i>, not <i>-me</i>.",enBlank:"____ take it the wrong way, but we're late.",fenGap:"Don't ____ it the wrong way, but we're late."},
 
-{grp:"connect",scen:["date","meet"],en:"the friend who's coming tonight",stem:"gel",chain:["en"],distractors:["diğim","diği","miş"],full:"Bu akşam gelen arkadaşım çok iyidir.",fen:"The friend coming tonight is great.",why:"<b>-(y)en</b>: subject participle describing a noun — 'the friend who is coming'. Front <i>gel</i> → <i>-en</i>."},
-{grp:"connect",scen:["date","caf"],en:"the song I love most",stem:"sev",chain:["diğ","im"],distractors:["en","diği","miş"],full:"En sevdiğim şarkı bu.",fen:"This is my favourite song.",why:"<b>-diğ + im</b>: object participle + 1st-person possessive — 'the (thing) I love'. Front harmony: sev → <i>-diğ/im</i>."},
-{grp:"connect",scen:["caf","bar"],en:"because I missed the match (I'm gutted)",stem:"kaçır",chain:["dığ","ım"," için"],distractors:["diğ","im","dan"],full:"Maçı kaçırdığım için üzgünüm.",fen:"I'm gutted because I missed the match.",why:"<b>-dığ + ım + için</b>: -dık participle + possessive + the postposition <i>için</i> = 'because I…'. <i>için</i> is a separate word — mind the space. Back harmony: kaçır → <i>-dığ/ım</i>."},
-{grp:"connect",scen:["date","meet"],en:"what you said (I really liked it)",stem:"söyle",chain:["diğ","in"],distractors:["dığ","ın","ini"],full:"Söylediğin çok hoşuma gitti.",fen:"I really liked what you said.",why:"<b>-diğ + in</b>: object participle + 2nd-person ('what you said'). Front <i>söyle</i> → <i>-diğ/in</i>."},
-{grp:"connect",scen:["meet","caf"],en:"someone who doesn't drink",stem:"iç",chain:["me","yen"],distractors:["ma","yan","en"],full:"İçmeyen biri var mı?",fen:"Is there anyone who doesn't drink?",why:"<b>-me + yen</b>: negative subject participle — 'one who doesn't drink'. Negative <i>-me</i> then buffered <i>-yen</i>; front harmony throughout."},
+{grp:"connect",scen:["date","meet"],en:"the friend who's coming tonight",stem:"gel",chain:["en"],distractors:["diğim","diği","miş"],full:"Bu akşam gelen arkadaşım çok iyidir.",fen:"The friend coming tonight is great.",why:"<b>-(y)en</b>: subject participle describing a noun — 'the friend who is coming'. Front <i>gel</i> → <i>-en</i>.",enBlank:"The friend ____ tonight is great.",fenGap:"The friend ____ tonight is great."},
+{grp:"connect",scen:["date","caf"],en:"the song I love most",stem:"sev",chain:["diğ","im"],distractors:["en","diği","miş"],full:"En sevdiğim şarkı bu.",fen:"This is my favourite song.",why:"<b>-diğ + im</b>: object participle + 1st-person possessive — 'the (thing) I love'. Front harmony: sev → <i>-diğ/im</i>.",enBlank:"This is the song I ____ most.",fenGap:"This is the song I ____ most."},
+{grp:"connect",scen:["caf","bar"],en:"because I missed the match (I'm gutted)",stem:"kaçır",chain:["dığ","ım"," için"],distractors:["diğ","im","den"],full:"Maçı kaçırdığım için üzgünüm.",fen:"I'm gutted because I missed the match.",why:"<b>-dığ + ım + için</b>: -dık participle + possessive + the postposition <i>için</i> = 'because I…'. <i>için</i> is a separate word — mind the space. Back harmony: kaçır → <i>-dığ/ım</i>.",enBlank:"I'm gutted ____ I missed the match.",fenGap:"I'm gutted ____ the match."},
+{grp:"connect",scen:["date","meet"],en:"what you said (I really liked it)",stem:"söyle",chain:["diğ","in"],distractors:["dığ","ın","ini"],full:"Söylediğin çok hoşuma gitti.",fen:"I really liked what you said.",why:"<b>-diğ + in</b>: object participle + 2nd-person ('what you said'). Front <i>söyle</i> → <i>-diğ/in</i>.",enBlank:"I really liked what you ____.",fenGap:"I really liked ____."},
+{grp:"connect",scen:["meet","caf"],en:"someone who doesn't drink",stem:"iç",chain:["me","yen"],distractors:["ma","yan","en"],full:"İçmeyen biri var mı?",fen:"Is there anyone who doesn't drink?",why:"<b>-me + yen</b>: negative subject participle — 'one who doesn't drink'. Negative <i>-me</i> then buffered <i>-yen</i>; front harmony throughout.",enBlank:"Is there anyone who ____?",fenGap:"Is there anyone ____?"},
 ];
 
 /* ===== JOINING WORDS (recognition) ===== */
@@ -301,6 +301,20 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 
 let activeScen=null,session=[],qIdx=0,score=0,misses=[],mode="",modeKind="";
 
+/* ---- weakness memory: cards you miss come back first next session ---- */
+const WEAK_KEY="warmup_weak_v1";
+function weakMap(){try{return JSON.parse(localStorage.getItem(WEAK_KEY))||{};}catch(e){return{};}}
+function markWeak(id){try{const m=weakMap();m[id]=(m[id]||0)+1;localStorage.setItem(WEAK_KEY,JSON.stringify(m));}catch(e){}}
+function clearWeak(id){try{const m=weakMap();if(m[id]){m[id]--;if(m[id]<=0)delete m[id];localStorage.setItem(WEAK_KEY,JSON.stringify(m));}}catch(e){}}
+function weakFirst(items){ // items: [{kind,e}] — stable-ish sort: weak (by count desc) first, rest shuffled after
+  const m=weakMap();
+  const keyOf=it=>((it.e.full||it.e.tr||"")+"").replace(/\*/g,"");
+  const weak=items.filter(it=>m[keyOf(it)]);
+  const rest=shuffle(items.filter(it=>!m[keyOf(it)]));
+  weak.sort((a,b)=>(m[keyOf(b)]||0)-(m[keyOf(a)]||0));
+  return[...weak,...rest];
+}
+
 function scenOK(e){return !activeScen||(e.scen&&e.scen.includes(activeScen));}
 function grammarFor(grp){return BANK.filter(e=>e.grp===grp&&scenOK(e));}
 function connectFor(){return CONNECT.filter(scenOK);}
@@ -310,7 +324,7 @@ function exchangeFor(){return EXCHANGE.filter(scenOK);}
 function buildSession(id,kind){
   const wrap=(arr,k)=>arr.map(e=>({kind:k,e}));
   if(id==="mix"){
-    const g=shuffle(BANK.filter(scenOK)).map(e=>({kind:"grammar",e}));
+    const g=weakFirst(BANK.filter(scenOK).map(e=>({kind:"grammar",e})));
     const c=shuffle(connectFor()).map(e=>({kind:"connect",e}));
     const s=shuffle(SOCIAL.filter(scenOK)).map(e=>({kind:"social",e}));
     const x=shuffle(exchangeFor()).map(e=>({kind:"exchange",e}));
@@ -327,7 +341,7 @@ function buildSession(id,kind){
   else if(kind==="social")arr=wrap(socialFor(id),"social");
   else if(kind==="vocab")arr=shuffle(vocabPool).slice(0,SESSION_LEN).map(e=>({kind:"vocab",e}));
   if(!arr.length)return[];
-  let out=shuffle(arr);
+  let out=weakFirst(arr);
   while(out.length<SESSION_LEN)out=out.concat(shuffle(arr));
   return out.slice(0,SESSION_LEN);
 }
@@ -354,18 +368,20 @@ function roundChain(e){
   const stage=document.getElementById("stage");
   const pieces=shuffle([...e.chain,...e.distractors]);
   let placed=[],missFlagged=false;
-  // build the Turkish sentence with the target word (stem+chain) blanked for context
+  // Turkish sentence with the target word blanked (Turkish-aware casing)
   const targetWord=e.stem+e.chain.join("");
   const lc=s=>s.toLocaleLowerCase("tr-TR");
   const idxHit=lc(e.full).indexOf(lc(targetWord));
   const trContext=idxHit>=0
     ? e.full.slice(0,idxHit)+'<span class="hl">____</span>'+e.full.slice(idxHit+targetWord.length)
     : "";
+  const enGap=e.fenGap||e.fen;
   stage.innerHTML=`
     <div class="scentag">${scenLabel(e)}</div>
     <div class="plabel">Build the missing word</div>
-    <div class="cue">${e.en}</div>
-    ${trContext?`<div class="sentence" style="font-size:19px;margin:12px 0 2px">${trContext}</div>`:""}
+    ${trContext?`<div class="sentence" style="font-size:20px;margin:6px 0 2px">${trContext}</div>`:""}
+    <div class="cue" style="font-size:16px" id="encue">${enGap}</div>
+    <div style="text-align:center;margin-top:8px"><button class="back" id="hintBtn" style="font-size:11.5px;padding:6px 13px">Hint · what goes in the gap?</button></div>
     <div class="builtrow"><span class="built"><span class="stem">${e.stem}</span><span class="added" id="added"></span></span></div>
     <div class="pieces" id="pieces"></div>
     <div class="fb" id="fb"></div>
@@ -374,6 +390,10 @@ function roundChain(e){
       <button class="btn btn-ghost" id="undo">Undo</button>
       <button class="btn btn-primary" id="check">Check</button>
     </div>`;
+  document.getElementById("hintBtn").onclick=()=>{
+    document.getElementById("encue").textContent=e.en;
+    document.getElementById("hintBtn").remove();
+  };
   const bank=document.getElementById("pieces"),added=document.getElementById("added");
   const redraw=()=>{added.textContent=placed.map(p=>p.txt).join("");};
   pieces.forEach(p=>{
@@ -384,7 +404,7 @@ function roundChain(e){
   });
   document.getElementById("undo").onclick=()=>{const last=placed.pop();if(!last)return;last.el.classList.remove("used");redraw();};
   let tries=0;
-  const showAnswer=(gotIt)=>{
+  const showAnswer=()=>{
     const rev=document.getElementById("rev");rev.classList.remove("hidden");
     rev.innerHTML=`<span class="full">${e.full}</span><button class="spk" id="hear">🔊</button><div class="ren">${e.fen}</div>`
       +(e.why?`<div class="tip">${e.why}</div>`:"");
@@ -396,17 +416,17 @@ function roundChain(e){
     const fb=document.getElementById("fb");
     if(placed.map(p=>p.txt).join("")===e.chain.join("")){
       score++;updateScore();fb.className="fb ok";fb.textContent="Doğru! ✓";
-      showAnswer(true);
+      clearWeak(e.full);
+      showAnswer();
     }else{
       tries++;
       fb.className="fb no";
-      if(tries>=2){
+      if(!missFlagged){missFlagged=true;misses.push({q:enGap,a:e.full});markWeak(e.full);}
+      if(tries>=3){
         fb.textContent="Here's how it goes:";
-        if(!missFlagged){missFlagged=true;misses.push({q:e.en,a:e.full});}
-        showAnswer(false);
+        showAnswer();
       }else{
-        fb.textContent="Not quite — rearrange, or Check again to see why.";
-        if(!missFlagged){missFlagged=true;misses.push({q:e.en,a:e.full});}
+        fb.textContent=`Not quite — try again (${3-tries} ${3-tries===1?"try":"tries"} left).`;
       }
     }
   };
@@ -458,9 +478,9 @@ function wireChoices(opts,ans,missObj,onDone){
     b.onclick=()=>{
       if(box.dataset.done)return;box.dataset.done="1";
       const fb=document.getElementById("fb");
-      if(o===ans){b.classList.add("correct");score++;updateScore();fb.className="fb ok";fb.textContent="Doğru! ✓";}
+      if(o===ans){b.classList.add("correct");score++;updateScore();fb.className="fb ok";fb.textContent="Doğru! ✓";clearWeak(missObj.q);}
       else{b.classList.add("wrong");[...box.children].forEach(c=>{if(c.textContent===ans)c.classList.add("correct");});
-        fb.className="fb no";fb.textContent="Not this one";misses.push(missObj);}
+        fb.className="fb no";fb.textContent="Not this one";misses.push(missObj);markWeak(missObj.q);}
       [...box.children].forEach(c=>{if(!c.classList.contains("correct")&&!c.classList.contains("wrong"))c.classList.add("dim");});
       if(onDone)onDone();
       document.getElementById("ctrl").classList.remove("hidden");
@@ -511,18 +531,25 @@ function roundExchange(e){
     bank.appendChild(b);
   });
   document.getElementById("undo").onclick=()=>{const last=placed.pop();if(!last)return;last.el.classList.remove("used");redraw();};
+  let tries=0;
+  const showEx=()=>{
+    const rev=document.getElementById("rev");rev.classList.remove("hidden");
+    rev.innerHTML=`<span class="full">${e.full}</span><button class="spk" id="hear">🔊</button><div class="ren">${e.fen}</div>`;
+    document.getElementById("hear").onclick=()=>speak(e.full);speak(e.full);
+    document.getElementById("ctrl").innerHTML='<button class="btn btn-primary" id="nextBtn">Next ›</button>';
+    document.getElementById("nextBtn").onclick=nextQ;
+  };
   document.getElementById("check").onclick=()=>{
     const fb=document.getElementById("fb");
     if(placed.map(p=>p.txt).join("|")===e.clauses.join("|")){
       score++;updateScore();fb.className="fb ok";fb.textContent="Tam isabet! ✓";
-      const rev=document.getElementById("rev");rev.classList.remove("hidden");
-      rev.innerHTML=`<span class="full">${e.full}</span><button class="spk" id="hear">🔊</button><div class="ren">${e.fen}</div>`;
-      document.getElementById("hear").onclick=()=>speak(e.full);speak(e.full);
-      document.getElementById("ctrl").innerHTML='<button class="btn btn-primary" id="nextBtn">Next ›</button>';
-      document.getElementById("nextBtn").onclick=nextQ;
+      clearWeak(e.full);showEx();
     }else{
-      fb.className="fb no";fb.textContent="Close — check the order.";
-      if(!missFlagged){missFlagged=true;misses.push({q:"“"+e.says+"”",a:e.full});}
+      tries++;
+      fb.className="fb no";
+      if(!missFlagged){missFlagged=true;misses.push({q:"“"+e.says+"”",a:e.full});markWeak(e.full);}
+      if(tries>=3){fb.textContent="Here's the natural reply:";showEx();}
+      else fb.textContent=`Close — check the order (${3-tries} ${3-tries===1?"try":"tries"} left).`;
     }
   };
 }
