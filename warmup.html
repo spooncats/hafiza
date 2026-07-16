@@ -191,45 +191,45 @@ const BANK=[
 
 /* ===== JOINING WORDS (recognition) ===== */
 const CONNECT=[
-{scen:["date","caf"],full:"Senin *için* bir şey aldım.",fen:"I got something for you.",gloss:"for (someone)"},
-{scen:["caf","meet"],full:"Seninle *beraber* gidelim.",fen:"Let's go together.",gloss:"together with"},
-{scen:["bar","caf"],full:"Maçtan *sonra* bir yere gidelim.",fen:"Let's go somewhere after the match.",gloss:"after"},
-{scen:["date","caf"],full:"Yemekten *önce* bir şeyler içelim.",fen:"Let's have a drink before dinner.",gloss:"before"},
-{scen:["meet","date"],full:"Sana *göre* en iyi yer neresi?",fen:"In your view, where's the best place?",gloss:"according to / for you"},
-{scen:["caf","bar"],full:"Yağmura *rağmen* dışarı çıktık.",fen:"We went out despite the rain.",gloss:"despite"},
-{scen:["meet","caf"],full:"İş *hakkında* konuşmayalım bu akşam.",fen:"Let's not talk about work tonight.",gloss:"about / concerning"},
-{scen:["date","meet"],full:"Sen*siz* olmaz.",fen:"It's no good without you.",gloss:"without"},
-{scen:["bar","caf"],full:"Saat ona *kadar* buradayız.",fen:"We're here until ten.",gloss:"until / up to"},
-{scen:["caf","date"],full:"Kahve *yerine* çay içelim.",fen:"Let's have tea instead of coffee.",gloss:"instead of"},
-{scen:["meet","caf"],full:"Müziğin *dışında* neler seviyorsun?",fen:"Besides music, what do you like?",gloss:"besides / apart from"},
-{scen:["date","caf"],full:"Senin *sayende* çok eğlendim.",fen:"I had a great time thanks to you.",gloss:"thanks to"},
+{scen:["date","caf"],full:"Senin *için* bir şey aldım.",fen:"I got something for you.",gloss:"for (someone)",gram:"<b>için</b> takes the genitive on pronouns: <i>senin için</i> ('for you'), <i>benim için</i>. With plain nouns it takes no ending: <i>Ali için</i>."},
+{scen:["caf","meet"],full:"Seninle *beraber* gidelim.",fen:"Let's go together.",gloss:"together with",gram:"<b>beraber</b> pairs with the instrumental <i>-le/ile</i>: <i>sen+in+le beraber</i>. Often <i>beraber</i> is dropped and <i>seninle</i> alone means 'with you'."},
+{scen:["bar","caf"],full:"Maçtan *sonra* bir yere gidelim.",fen:"Let's go somewhere after the match.",gloss:"after",gram:"<b>sonra</b> takes the ablative <i>-den</i>: <i>maç-tan sonra</i> ('after the match'). Same pattern: <i>bundan sonra</i>, 'from now on'."},
+{scen:["date","caf"],full:"Yemekten *önce* bir şeyler içelim.",fen:"Let's have a drink before dinner.",gloss:"before",gram:"<b>önce</b> also takes the ablative <i>-den</i>: <i>yemek-ten önce</i> ('before dinner'). Mirror image of <i>sonra</i>."},
+{scen:["meet","date"],full:"Sana *göre* en iyi yer neresi?",fen:"In your view, where's the best place?",gloss:"according to / for you",gram:"<b>göre</b> takes the dative <i>-e</i>: <i>san-a göre</i> ('according to you'). Also 'compared to': <i>ona göre büyük</i>."},
+{scen:["caf","bar"],full:"Yağmura *rağmen* dışarı çıktık.",fen:"We went out despite the rain.",gloss:"despite",gram:"<b>rağmen</b> takes the dative <i>-e</i>: <i>yağmur-a rağmen</i> ('despite the rain'). A high-register Arabic borrowing but very common."},
+{scen:["meet","caf"],full:"İş *hakkında* konuşmayalım bu akşam.",fen:"Let's not talk about work tonight.",gloss:"about / concerning",gram:"<b>hakkında</b> = 'about', built from <i>hak</i>+possessive+locative. Attaches to a bare noun: <i>iş hakkında</i>; with pronouns, genitive: <i>senin hakkında</i>."},
+{scen:["date","meet"],full:"Sen*siz* olmaz.",fen:"It's no good without you.",gloss:"without",gram:"<b>-siz</b> is a suffix, not a separate word — 'without'. Attaches straight to the noun with harmony: <i>sen+siz</i>, <i>şeker+siz</i> (sugar-free)."},
+{scen:["bar","caf"],full:"Saat ona *kadar* buradayız.",fen:"We're here until ten.",gloss:"until / up to",gram:"<b>kadar</b> takes the dative <i>-e</i> for 'until/up to': <i>on-a kadar</i> ('until ten'). Also means 'as much as': <i>senin kadar</i>."},
+{scen:["caf","date"],full:"Kahve *yerine* çay içelim.",fen:"Let's have tea instead of coffee.",gloss:"instead of",gram:"<b>yerine</b> = 'instead of', from <i>yer</i>+possessive+dative. Bare noun before it: <i>kahve yerine</i>; pronoun genitive: <i>benim yerime</i>."},
+{scen:["meet","caf"],full:"Müziğin *dışında* neler seviyorsun?",fen:"Besides music, what do you like?",gloss:"besides / apart from",gram:"<b>dışında</b> = 'besides/outside of', takes the genitive: <i>müziğ-in dışında</i>. Literally 'outside of music'."},
+{scen:["date","caf"],full:"Senin *sayende* çok eğlendim.",fen:"I had a great time thanks to you.",gloss:"thanks to",gram:"<b>sayende</b> = 'thanks to you', from <i>saye</i> (shade/protection)+possessive+locative, with genitive owner: <i>senin sayende</i>."},
 ];
 
 /* ===== QUESTIONS & FOLLOW-UPS ===== */
 const SOCIAL=[
-{grp:"open",scen:["meet","bar"],tr:"Buralara sık gelir misin?",en:"Do you come here often?",tip:"Classic low-stakes opener. Works anywhere with a smile."},
-{grp:"open",scen:["meet","date"],tr:"Nasıl tanışıyorsunuz?",en:"How do you two know each other?",tip:"Great in a group — gets someone talking about a shared connection."},
-{grp:"open",scen:["meet","bar"],tr:"Buranın en iyi neyi var?",en:"What's this place best for?",tip:"Warms things up and gets a recommendation at the same time."},
-{grp:"open",scen:["date","meet"],tr:"Boş zamanında ne yaparsın?",en:"What do you do in your free time?",tip:"Softer than 'what's your job' — invites the person, not the CV."},
-{grp:"open",scen:["caf","meet"],tr:"Ne var ne yok?",en:"What's new, how are things?",tip:"The warm all-purpose catch-up opener. Sounds instantly local."},
+{grp:"open",scen:["meet","bar"],tr:"Buralara sık gelir misin?",en:"Do you come here often?",tip:"Classic low-stakes opener. Works anywhere with a smile.",gram:"<b>gelir misin</b>: aorist <i>gel-ir</i> (habitual 'do you come') + question <i>misin</i>. <b>Buralara</b> = bura+lar+a, plural + dative — 'to these parts', softer than a bare 'here'."},
+{grp:"open",scen:["meet","date"],tr:"Nasıl tanışıyorsunuz?",en:"How do you two know each other?",tip:"Great in a group — gets someone talking about a shared connection.",gram:"<b>tanışıyorsunuz</b>: reciprocal <i>tanış-</i> ('know one another') + present continuous <i>-ıyor</i> + 2nd-plural <i>-sunuz</i>. Continuous because it's an ongoing state of acquaintance."},
+{grp:"open",scen:["meet","bar"],tr:"Buranın en iyi neyi var?",en:"What's this place best for?",tip:"Warms things up and gets a recommendation at the same time.",gram:"<b>Buranın</b>: genitive 'of this place'. <b>neyi var</b> = 'what does it have' (ne+yi, accusative + <i>var</i>). <b>en iyi</b> = superlative 'the best'."},
+{grp:"open",scen:["date","meet"],tr:"Boş zamanında ne yaparsın?",en:"What do you do in your free time?",tip:"Softer than 'what's your job' — invites the person, not the CV.",gram:"<b>yaparsın</b>: aorist <i>yap-ar-sın</i> — habitual 'what do you (generally) do'. <b>zamanında</b> = zaman+ın+da, possessive 'your' + locative 'in'."},
+{grp:"open",scen:["caf","meet"],tr:"Ne var ne yok?",en:"What's new, how are things?",tip:"The warm all-purpose catch-up opener. Sounds instantly local.",gram:"Fixed idiom: <b>var/yok</b> = 'there is / there isn't' paired for 'what's about'. No verb — the two existentials carry the whole meaning. Pure set phrase."},
 
-{grp:"follow",scen:["date","meet"],tr:"Nasıl yani, biraz anlatsana?",en:"How do you mean — tell me more?",tip:"The most useful follow-up. Shows interest, hands them the floor."},
-{grp:"follow",scen:["caf","date"],tr:"Sonra ne oldu?",en:"And then what happened?",tip:"Keeps a story rolling. People love being asked to go on."},
-{grp:"follow",scen:["meet","date"],tr:"Sen ne düşünüyorsun peki?",en:"And what do you think?",tip:"Turns a topic into a two-way exchange, not a monologue."},
-{grp:"follow",scen:["date","caf"],tr:"En sevdiğin hangisi?",en:"Which is your favourite?",tip:"Narrows a broad topic to something personal and easy."},
-{grp:"follow",scen:["meet","caf"],tr:"Nasıl başladın buna?",en:"How did you get into that?",tip:"Invites an origin story — almost everyone enjoys this one."},
+{grp:"follow",scen:["date","meet"],tr:"Nasıl yani, biraz anlatsana?",en:"How do you mean — tell me more?",tip:"The most useful follow-up. Shows interest, hands them the floor.",gram:"<b>anlatsana</b>: softened imperative <i>anlat + sana</i> — 'why don't you tell'. Back-vowel <i>anlat</i> → <i>-sana</i>. <b>yani</b> = 'I mean' filler that buys warmth."},
+{grp:"follow",scen:["caf","date"],tr:"Sonra ne oldu?",en:"And then what happened?",tip:"Keeps a story rolling. People love being asked to go on.",gram:"<b>oldu</b>: witnessed past of <i>ol-</i> ('happened'). <b>Sonra</b> = 'then/after' framing the question in sequence — invites the next story beat."},
+{grp:"follow",scen:["meet","date"],tr:"Sen ne düşünüyorsun peki?",en:"And what do you think?",tip:"Turns a topic into a two-way exchange, not a monologue.",gram:"<b>düşünüyorsun</b>: present continuous <i>düşün-üyor-sun</i> — continuous because opinion is treated as an ongoing state, not a one-off act. <b>peki</b> = 'so then / and…?', a turn-taking tag that hands the floor over. Fronting <b>Sen</b> adds emphasis ('and YOU?')."},
+{grp:"follow",scen:["date","caf"],tr:"En sevdiğin hangisi?",en:"Which is your favourite?",tip:"Narrows a broad topic to something personal and easy.",gram:"<b>sevdiğin</b>: object participle <i>sev-diğ-in</i> — 'the one you love'. <b>hangisi</b> = hangi+si, 'which of them'. <b>en</b> makes it superlative."},
+{grp:"follow",scen:["meet","caf"],tr:"Nasıl başladın buna?",en:"How did you get into that?",tip:"Invites an origin story — almost everyone enjoys this one.",gram:"<b>başladın</b>: witnessed past <i>başla-dı-n</i>, 2nd-person. <b>buna</b> = bu+n+a, dative — <i>başlamak</i> governs the dative ('start TO/into it')."},
 
-{grp:"warmreact",scen:["bar","caf"],tr:"Yok artık, cidden mi?",en:"No way, seriously?",tip:"Shows you're engaged. Turkish talk loves an expressive reaction."},
-{grp:"warmreact",scen:["date","caf"],tr:"Aa, ne güzel!",en:"Oh, how lovely!",tip:"Warm genuine delight. The 'aa' up front makes it sound native."},
-{grp:"warmreact",scen:["caf","meet"],tr:"Vay be, helal!",en:"Wow, good on you!",tip:"Admiration for something someone pulled off. Lands warmly."},
-{grp:"warmreact",scen:["date","meet"],tr:"Sana çok yakışmış.",en:"That really suits you.",tip:"A warm, specific compliment — better than a generic 'nice'."},
-{grp:"warmreact",scen:["caf","date"],tr:"Çok haklısın.",en:"You're so right.",tip:"Validates warmly without agreeing blankly."},
+{grp:"warmreact",scen:["bar","caf"],tr:"Yok artık, cidden mi?",en:"No way, seriously?",tip:"Shows you're engaged. Turkish talk loves an expressive reaction.",gram:"<b>Yok artık</b>: idiom, literally 'no more!' = 'no way'. <b>cidden mi</b> = 'seriously?' — <i>cidden</i> (adverb) + question <i>mi</i>. No verb needed; pure reaction."},
+{grp:"warmreact",scen:["date","caf"],tr:"Aa, ne güzel!",en:"Oh, how lovely!",tip:"Warm genuine delight. The 'aa' up front makes it sound native.",gram:"<b>ne güzel</b>: exclamatory <i>ne</i> + adjective = 'how lovely!'. <b>Aa</b> is the genuine-surprise interjection that makes it land as felt, not polite."},
+{grp:"warmreact",scen:["caf","meet"],tr:"Vay be, helal!",en:"Wow, good on you!",tip:"Admiration for something someone pulled off. Lands warmly.",gram:"<b>Vay be</b> = admiration interjection. <b>helal</b> (Arabic-origin) here = 'good on you / well-deserved'. Both are set exclamations — no grammar to inflect, which is why they sound effortless."},
+{grp:"warmreact",scen:["date","meet"],tr:"Sana çok yakışmış.",en:"That really suits you.",tip:"A warm, specific compliment — better than a generic 'nice'.",gram:"<b>yakışmış</b>: <i>-mış</i> on <i>yakış-</i> ('suit') — the inferential, 'it turns out it suits you'. <b>Sana</b> = dative, because <i>yakışmak</i> governs dative ('suits TO you')."},
+{grp:"warmreact",scen:["caf","date"],tr:"Çok haklısın.",en:"You're so right.",tip:"Validates warmly without agreeing blankly.",gram:"<b>haklısın</b>: <i>hak+lı</i> ('right/justified', adjective from <i>hak</i> 'right') + 2nd-person <i>-sın</i>. Note it's an adjective + personal ending, not a verb."},
 
-{grp:"deflect",scen:["date","meet"],tr:"Ya sen, senden ne haber?",en:"And you — how about you?",tip:"The graceful turn-back. Stops you monologuing, shows curiosity."},
-{grp:"deflect",scen:["meet","date"],tr:"Sen olsan ne yapardın?",en:"What would you do in my place?",tip:"Pulls them into the topic. Collaborative, not interrogating."},
-{grp:"deflect",scen:["bar","meet"],tr:"Sen nereden biliyorsun bak!",en:"Look at you knowing that!",tip:"Playful deflection that compliments and keeps it light."},
-{grp:"deflect",scen:["date","caf"],tr:"Sen anlat, ben hep konuşuyorum.",en:"You tell me — I've talked the whole time.",tip:"Warm, self-aware way to rebalance a lopsided chat."},
-{grp:"deflect",scen:["meet","caf"],tr:"Sana kalırsa nasıl?",en:"How about from your side?",tip:"Light, natural way to bounce the question back."},
+{grp:"deflect",scen:["date","meet"],tr:"Ya sen, senden ne haber?",en:"And you — how about you?",tip:"The graceful turn-back. Stops you monologuing, shows curiosity.",gram:"<b>senden</b>: ablative 'from you'. <b>ne haber</b> = 'what news' idiom. <b>Ya</b> = 'and (what about)…', the classic turn-back opener. Whole thing bounces focus back."},
+{grp:"deflect",scen:["meet","date"],tr:"Sen olsan ne yapardın?",en:"What would you do in my place?",tip:"Pulls them into the topic. Collaborative, not interrogating.",gram:"<b>olsan</b>: conditional <i>ol-sa-n</i> ('if you were'). <b>yapardın</b>: aorist + past = the 'would' conditional ('what would you do'). Pairs a -sa clause with an aorist-past main clause — the standard hypothetical frame."},
+{grp:"deflect",scen:["bar","meet"],tr:"Sen nereden biliyorsun bak!",en:"Look at you knowing that!",tip:"Playful deflection that compliments and keeps it light.",gram:"<b>biliyorsun</b>: present continuous of <i>bil-</i>. <b>nereden</b> = ablative 'from where'. <b>bak</b> tacked on = 'look at you!', playful. Fronted <b>Sen</b> = teasing emphasis."},
+{grp:"deflect",scen:["date","caf"],tr:"Sen anlat, ben hep konuşuyorum.",en:"You tell me — I've talked the whole time.",tip:"Warm, self-aware way to rebalance a lopsided chat.",gram:"<b>anlat</b>: bare imperative 'you tell'. <b>konuşuyorum</b>: present continuous — 'I've been talking' (Turkish continuous covers this). <b>hep</b> = 'always/the whole time'."},
+{grp:"deflect",scen:["meet","caf"],tr:"Sana kalırsa nasıl?",en:"How about from your side?",tip:"Light, natural way to bounce the question back.",gram:"<b>kalırsa</b>: aorist conditional <i>kal-ır-sa</i> — the idiom <i>sana kalırsa</i> = 'if it's left to you' = 'in your view'. Dative <b>Sana</b> because <i>kalmak</i> takes it here."},
 ];
 
 /* ===== LINKED EXCHANGES ===== */
@@ -444,8 +444,13 @@ function roundRecognize(e){
     <div class="ren" style="text-align:center;font-size:13px;color:#8a7a63;font-style:italic;font-family:var(--serif)">${e.fen}</div>
     <div class="choices" id="choices"></div>
     <div class="fb" id="fb"></div>
+    <div class="revline hidden" id="rev"></div>
     <div class="controls hidden" id="ctrl"><button class="btn btn-primary" id="nextBtn">Next ›</button></div>`;
-  wireChoices(opts,ans,{q:e.full.replace(/\*/g,""),a:ans},()=>speak(e.full));
+  wireChoices(opts,ans,{q:e.full.replace(/\*/g,""),a:ans},()=>{
+    speak(e.full);
+    if(e.gram){const rev=document.getElementById("rev");rev.classList.remove("hidden");
+      rev.innerHTML=`<div class="tip"><span style="color:var(--burg);font-weight:600">Grammar · </span>${e.gram}</div>`;}
+  });
 }
 
 function roundSocial(e){
@@ -467,7 +472,9 @@ function roundSocial(e){
   wireChoices(opts,ans,{q:e.tr,a:e.en},()=>{
     speak(e.tr);
     const rev=document.getElementById("rev");rev.classList.remove("hidden");
-    rev.innerHTML=`<div class="full" style="font-size:16px">${e.tr}</div><div class="ren">${e.en}</div><div class="tip">${e.tip}</div>`;
+    rev.innerHTML=`<div class="full" style="font-size:16px">${e.tr}</div><div class="ren">${e.en}</div>`
+      +(e.gram?`<div class="tip"><span style="color:var(--burg);font-weight:600">Grammar · </span>${e.gram}</div>`:"")
+      +`<div class="tip" style="background:rgba(47,93,87,.08);border-left-color:var(--teal)"><span style="color:var(--teal);font-weight:600">When to use · </span>${e.tip}</div>`;
   });
 }
 
