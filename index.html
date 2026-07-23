@@ -120,6 +120,7 @@ footer a{color:var(--burg);cursor:pointer;text-decoration:underline;text-underli
 </style>
 </head>
 <body>
+<script src="srs.js"></script>
 <div class="wrap">
   <header>
     <div class="kicker">Aralıklı Tekrar · Spaced Repetition</div>
@@ -794,50 +795,21 @@ const DECK = [
 
 ];
 
-/* ---------- SRS ENGINE (SM-2 lite + leeches) ---------- */
-const KEY="hafiza_tr_v3";
-const DAY=864e5;
+/* ---------- SRS ENGINE (shared with game.html & warmup.html via srs.js) ---------- */
 const SESSION_CAP=20;       // cards per daily mix
 const NEW_PER_SESSION=6;    // unseen cards introduced per session
-const LEECH_AT=4;           // lapses before a card is flagged a leech
-let state=load();
+let store=HafizaSRS.init(DECK);
 
-function load(){
-  let raw=null;try{raw=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  const s=raw||{cards:{}};
-  DECK.forEach((c,i)=>{
-    if(!s.cards[i]) s.cards[i]={ease:2.5,interval:0,reps:0,due:0,seen:false,lapses:0,leech:false};
-    else{ // backfill new fields if upgrading
-      if(s.cards[i].lapses===undefined)s.cards[i].lapses=0;
-      if(s.cards[i].leech===undefined)s.cards[i].leech=false;
-    }
-  });
-  return s;
-}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+/* per-card record, looked up by stable id (domain+tr) rather than array
+   index — a wrong answer in one of the games moves the same record */
+function rec(i){return HafizaSRS.getRecord(store,DECK[i]);}
 
-function grade(i,q){ // q: 0 again,1 hard,2 good,3 easy
-  const c=state.cards[i]; c.seen=true;
-  if(q===0){
-    c.lapses++;                               // a miss = a lapse
-    if(c.lapses>=LEECH_AT)c.leech=true;       // flag chronic failures
-    c.reps=0;c.interval=0;c.due=Date.now()+(1/24)*DAY; // resurface ~1h
-  }else{
-    c.reps++;
-    if(c.reps===1)c.interval=1;
-    else if(c.reps===2)c.interval=q===3?6:3;
-    else c.interval=Math.round(c.interval*(q===1?1.25:q===3?c.ease+0.15:c.ease));
-    c.ease=Math.max(1.3,c.ease+(q===3?0.1:q===1?-0.15:0));
-    c.due=Date.now()+c.interval*DAY;
-    if(c.leech&&q>=2&&c.reps>=2)c.leech=false; // recovered → clear flag
-  }
-  save();
-}
+function grade(i,q){HafizaSRS.gradeFlashcard(store,DECK[i],q);} // q: 0 again,1 hard,2 good,3 easy
 
 /* card is "mature" once it has survived a few reps → flip to production */
 function hasCloze(i){return /\*[^*]+\*/.test(DECK[i].ex[0]);}
 function dirFor(i){
-  const reps=state.cards[i].reps;
+  const reps=rec(i).reps;
   // stage 3: cloze (produce in context) once well-matured AND a blank exists
   if(reps>=5&&hasCloze(i))return"cloze";
   // stage 2: production (EN→TR) once it has survived a few reps
@@ -870,15 +842,15 @@ let sessionDone=0;
 function buildSession(){
   const now=Date.now();
   const pool=indices();
-  const due=pool.filter(i=>state.cards[i].seen&&state.cards[i].due<=now);
+  const due=pool.filter(i=>rec(i).seen&&rec(i).due<=now);
   // weak first: leeches, then by lapse count, then earliest due
   due.sort((a,b)=>{
-    const A=state.cards[a],B=state.cards[b];
+    const A=rec(a),B=rec(b);
     if(A.leech!==B.leech)return A.leech?-1:1;
     if(A.lapses!==B.lapses)return B.lapses-A.lapses;
     return A.due-B.due;
   });
-  const fresh=pool.filter(i=>!state.cards[i].seen).slice(0,NEW_PER_SESSION);
+  const fresh=pool.filter(i=>!rec(i).seen).slice(0,NEW_PER_SESSION);
   // interleave new cards after the first few reviews so they don't clump
   const sess=due.slice(0,SESSION_CAP);
   const room=SESSION_CAP-sess.length;
@@ -929,10 +901,10 @@ function norm(s){
 
 function refreshStats(){
   const now=Date.now(),pool=indices();
-  document.getElementById("sDue").textContent=pool.filter(i=>state.cards[i].seen&&state.cards[i].due<=now).length;
-  document.getElementById("sNew").textContent=pool.filter(i=>!state.cards[i].seen).length;
-  document.getElementById("sLearn").textContent=pool.filter(i=>state.cards[i].reps>=1).length;
-  const leeches=pool.filter(i=>state.cards[i].leech).length;
+  document.getElementById("sDue").textContent=pool.filter(i=>rec(i).seen&&rec(i).due<=now).length;
+  document.getElementById("sNew").textContent=pool.filter(i=>!rec(i).seen).length;
+  document.getElementById("sLearn").textContent=pool.filter(i=>rec(i).reps>=1).length;
+  const leeches=pool.filter(i=>rec(i).leech).length;
   const el=document.getElementById("sLeech");
   if(el)el.textContent=leeches;
 }
@@ -966,7 +938,7 @@ function next(){
 }
 
 function drawCard(){
-  const c=DECK[cur],mode=dirFor(cur),st=state.cards[cur];
+  const c=DECK[cur],mode=dirFor(cur),st=rec(cur);
   let face,ans,dirLabel,backExTR,backExEN,sayThis;
   backExEN=c.ex[1];
 
@@ -1054,7 +1026,7 @@ function typedFeedback(mode,ans){
     : `<div class="tf no">✗ you typed: ${typedVal}</div>`;
 }
 function gradesHTML(){
-  const c=state.cards[cur];
+  const c=rec(cur);
   const lbl=q=>{
     if(q===0)return"&lt;1h";
     let iv;const e=c.ease;
@@ -1079,7 +1051,7 @@ document.addEventListener("keydown",e=>{
 });
 
 document.getElementById("reset").onclick=()=>{
-  if(confirm("Reset all progress?")){localStorage.removeItem(KEY);state=load();queue=[];render();}
+  if(confirm("Reset all progress?")){HafizaSRS.resetProgress();store=HafizaSRS.init(DECK);queue=[];render();}
 };
 
 render();

@@ -32,6 +32,8 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1;margin:
   cursor:pointer;transition:.13s;box-shadow:0 12px 28px -18px var(--shadow)}
 .mixbtn:active{transform:scale(.985)}.mixbtn:hover{background:var(--burg-d)}
 .mixbtn small{display:block;font-weight:400;font-size:11.5px;opacity:.75;margin-top:3px}
+.mixbtn.weak{background:var(--teal);margin-top:10px}
+.mixbtn.weak:hover{background:#234540}
 
 .scenarios{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
 .scen{font-size:11.5px;padding:7px 13px;border-radius:30px;border:1px solid var(--line);
@@ -124,6 +126,10 @@ h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1;margin:
 .hidden{display:none!important}
 footer{text-align:center;margin-top:24px;font-size:11px;color:#b3a489}
 footer a{color:var(--burg);text-decoration:none;border-bottom:1px solid var(--line)}
+
+.errbox{text-align:center;padding:14px;color:#7a6a55;font-size:13px;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;margin-top:10px}
+.statline{text-align:center;font-size:11.5px;color:#8a7a63;margin:10px 0 2px}
 </style>
 </head>
 <body>
@@ -136,6 +142,9 @@ footer a{color:var(--burg);text-decoration:none;border-bottom:1px solid var(--li
     </header>
 
     <button class="mixbtn" id="mixBtn">Karıştır · Mix it up<small>8 quick prompts across everything</small></button>
+    <button class="mixbtn weak" id="weakBtn">⚑ Zayıf kelimeler · Weak words<small id="weakBtnSub">practice only what's tripped you up</small></button>
+    <div id="homeMsg"></div>
+    <div class="statline" id="statLine"></div>
 
     <div class="scenarios" id="scenChips"></div>
     <div class="scennote" id="scenNote"></div>
@@ -154,8 +163,10 @@ footer a{color:var(--burg);text-decoration:none;border-bottom:1px solid var(--li
   </div>
 </div>
 
+<script src="srs.js"></script>
 <script>
 const SCENARIOS={caf:"Catching up",meet:"Meeting people",date:"On a date",bar:"Bar / club"};
+let store=null;
 
 /* ===== GRAMMAR BY FUNCTION (build-the-chain) ===== */
 const BANK=[
@@ -281,6 +292,7 @@ async function loadVocab(){
     const txt=await res.text();
     const m=txt.match(/const DECK\s*=\s*(\[[\s\S]*?\n\]);/);if(!m)return;
     const deck=Function('"use strict";return ('+m[1]+')')();
+    store=HafizaSRS.init(deck); // full deck, so legacy-progress migration maps correctly
     vocabPool=deck.filter(c=>VOCAB_DECKS.includes(c.d)&&!c.note&&c.tr&&c.en);
   }catch(e){}
 }
@@ -315,6 +327,15 @@ function weakFirst(items){ // items: [{kind,e}] — stable-ish sort: weak (by co
   return[...weak,...rest];
 }
 
+/* like weakFirst() but for DECK vocab cards, using the ledger shared
+   with the flashcards & practice games instead of this page's own map */
+function sharedWeakFirst(cards){
+  if(!store)return shuffle(cards);
+  const weak=cards.filter(c=>HafizaSRS.isWeak(HafizaSRS.getRecord(store,c)));
+  const rest=shuffle(cards.filter(c=>!weak.includes(c)));
+  return[...shuffle(weak),...rest];
+}
+
 function scenOK(e){return !activeScen||(e.scen&&e.scen.includes(activeScen));}
 function grammarFor(grp){return BANK.filter(e=>e.grp===grp&&scenOK(e));}
 function connectFor(){return CONNECT.filter(scenOK);}
@@ -328,7 +349,7 @@ function buildSession(id,kind){
     const c=shuffle(connectFor()).map(e=>({kind:"connect",e}));
     const s=shuffle(SOCIAL.filter(scenOK)).map(e=>({kind:"social",e}));
     const x=shuffle(exchangeFor()).map(e=>({kind:"exchange",e}));
-    const v=vocabPool.length>=4?shuffle(vocabPool).slice(0,3).map(e=>({kind:"vocab",e})):[];
+    const v=vocabPool.length>=4?sharedWeakFirst(vocabPool).slice(0,3).map(e=>({kind:"vocab",e})):[];
     let picks=[...g.slice(0,4),...s.slice(0,2),...x.slice(0,1),...c.slice(0,1),...v.slice(0,1)];
     picks=shuffle(picks);
     while(picks.length<SESSION_LEN&&g.length)picks.push(rnd(g));
@@ -339,7 +360,12 @@ function buildSession(id,kind){
   else if(kind==="connect")arr=wrap(connectFor(),"connect");
   else if(kind==="exchange")arr=wrap(exchangeFor(),"exchange");
   else if(kind==="social")arr=wrap(socialFor(id),"social");
-  else if(kind==="vocab")arr=shuffle(vocabPool).slice(0,SESSION_LEN).map(e=>({kind:"vocab",e}));
+  else if(kind==="vocab"){
+    arr=sharedWeakFirst(vocabPool).slice(0,SESSION_LEN).map(e=>({kind:"vocab",e}));
+    if(!arr.length)return[];
+    while(arr.length<SESSION_LEN)arr=arr.concat(shuffle(arr));
+    return arr.slice(0,SESSION_LEN);
+  }
   if(!arr.length)return[];
   let out=weakFirst(arr);
   while(out.length<SESSION_LEN)out=out.concat(shuffle(arr));
@@ -355,8 +381,48 @@ function startSession(id,title,kind){
   document.getElementById("gTitle").textContent=title;
   updateScore();nextQ();
 }
+
+/* ---- weak-words quick session: pulls from the local grammar/social/
+   exchange weak map plus the vocab ledger shared with the other pages ---- */
+function weakVocab(){return store?vocabPool.filter(c=>HafizaSRS.isWeak(HafizaSRS.getRecord(store,c))):[];}
+function buildWeakSession(){
+  const wm=weakMap();
+  const g=BANK.filter(scenOK).filter(e=>wm[e.full]).map(e=>({kind:"grammar",e}));
+  const s=SOCIAL.filter(scenOK).filter(e=>wm[e.tr]).map(e=>({kind:"social",e}));
+  const x=EXCHANGE.filter(scenOK).filter(e=>wm[e.full]).map(e=>({kind:"exchange",e}));
+  const v=weakVocab().map(e=>({kind:"vocab",e}));
+  let picks=shuffle([...g,...s,...x,...v]);
+  if(picks.length<2)return[];
+  while(picks.length<SESSION_LEN)picks=picks.concat(shuffle(picks));
+  return picks.slice(0,SESSION_LEN);
+}
+function weakTotalCount(){
+  const wm=weakMap();
+  return BANK.filter(e=>wm[e.full]).length+SOCIAL.filter(e=>wm[e.tr]).length
+    +EXCHANGE.filter(e=>wm[e.full]).length+weakVocab().length;
+}
+function startWeak(){
+  const s=buildWeakSession();
+  if(!s.length){flashMsg("Nothing flagged yet — mistakes here or in the practice games will show up here.");return;}
+  session=s;qIdx=0;score=0;misses=[];mode="weak";modeKind="weak";
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  document.getElementById("gTitle").textContent="⚑ Zayıf kelimeler";
+  updateScore();nextQ();
+}
+function flashMsg(t){
+  const el=document.getElementById("homeMsg");
+  if(!el)return;
+  el.innerHTML=`<div class="errbox">${t}</div>`;
+  setTimeout(()=>{el.innerHTML="";},3200);
+}
+
 function updateScore(){document.getElementById("gScore").textContent=`${score} · ${Math.min(qIdx,SESSION_LEN)}/${SESSION_LEN}`;}
-function goHome(){document.getElementById("game").classList.add("hidden");document.getElementById("home").classList.remove("hidden");}
+function goHome(){
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
+  renderHome();
+}
 function nextQ(){
   if(qIdx>=SESSION_LEN){showSummary();return;}
   const item=session[qIdx];qIdx++;updateScore();
@@ -478,14 +544,16 @@ function roundSocial(e){
   });
 }
 
-function wireChoices(opts,ans,missObj,onDone){
+function wireChoices(opts,ans,missObj,onDone,srsCard){
   const box=document.getElementById("choices");
   opts.forEach(o=>{
     const b=document.createElement("button");b.className="choice";b.textContent=o;
     b.onclick=()=>{
       if(box.dataset.done)return;box.dataset.done="1";
       const fb=document.getElementById("fb");
-      if(o===ans){b.classList.add("correct");score++;updateScore();fb.className="fb ok";fb.textContent="Doğru! ✓";clearWeak(missObj.q);}
+      const ok=o===ans;
+      if(srsCard&&store)HafizaSRS.recordGameAnswer(store,srsCard,ok);
+      if(ok){b.classList.add("correct");score++;updateScore();fb.className="fb ok";fb.textContent="Doğru! ✓";clearWeak(missObj.q);}
       else{b.classList.add("wrong");[...box.children].forEach(c=>{if(c.textContent===ans)c.classList.add("correct");});
         fb.className="fb no";fb.textContent="Not this one";misses.push(missObj);markWeak(missObj.q);}
       [...box.children].forEach(c=>{if(!c.classList.contains("correct")&&!c.classList.contains("wrong"))c.classList.add("dim");});
@@ -509,7 +577,7 @@ function roundVocab(card){
     <div class="fb" id="fb"></div>
     <div class="controls hidden" id="ctrl"><button class="btn btn-primary" id="nextBtn">Next ›</button></div>`;
   document.getElementById("hear").onclick=()=>speak(card.tr);
-  wireChoices(opts,ans,{q:card.tr,a:card.en},()=>speak(card.tr));
+  wireChoices(opts,ans,{q:card.tr,a:card.en},()=>speak(card.tr),card);
 }
 
 function roundExchange(e){
@@ -575,7 +643,10 @@ function showSummary(){
         <button class="btn btn-primary" id="again">One more ›</button>
       </div>
     </div>`;
-  document.getElementById("again").onclick=()=>{session=buildSession(mode,modeKind);qIdx=0;score=0;misses=[];updateScore();nextQ();};
+  document.getElementById("again").onclick=()=>{
+    session=(mode==="weak")?buildWeakSession():buildSession(mode,modeKind);
+    qIdx=0;score=0;misses=[];updateScore();nextQ();
+  };
   document.getElementById("toCats").onclick=goHome;
 }
 
@@ -620,8 +691,27 @@ function renderHome(){
     </div></div>`;
   area.innerHTML=html;
   area.querySelectorAll(".cat").forEach(el=>{el.onclick=()=>startSession(el.dataset.c,el.dataset.n,el.dataset.k);});
+  renderWeakAndStats();
 }
+
+function renderWeakAndStats(){
+  const wn=weakTotalCount();
+  const sub=document.getElementById("weakBtnSub");
+  if(sub)sub.textContent=wn?`${wn} item${wn!==1?"s":""} need another look`:"nothing flagged yet — nice work";
+  const wbtn=document.getElementById("weakBtn");
+  if(wbtn)wbtn.style.opacity=wn?"1":".55";
+  const statEl=document.getElementById("statLine");
+  if(statEl&&store){
+    const s=store.stats;
+    const acc=s.overall.seen>=5?Math.round(100*s.overall.correct/s.overall.seen):null;
+    let stat=acc===null?"":`Lifetime accuracy ${acc}%`;
+    if(s.streak.count>1)stat+=(stat?" · ":"")+`🔥 ${s.streak.count}-day streak`;
+    statEl.textContent=stat;
+  }
+}
+
 document.getElementById("mixBtn").onclick=()=>startSession("mix","Karıştır","mix");
+document.getElementById("weakBtn").onclick=startWeak;
 document.getElementById("backBtn").onclick=goHome;
 
 (async function init(){renderHome();await loadVocab();renderHome();})();

@@ -5,8 +5,8 @@
    - Offline: serve the last cached copy.
    localStorage (your SRS progress) is untouched by any of this. */
 
-const CACHE = "hafiza-v1";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
+const CACHE = "hafiza-v2";
+const ASSETS = ["./", "./index.html", "./game.html", "./warmup.html", "./srs.js", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));

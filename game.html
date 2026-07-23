@@ -71,6 +71,15 @@ select{
 .loading,.errbox{text-align:center;padding:50px 20px;color:#7a6a55;font-size:14px}
 .errbox b{color:var(--burg);font-family:var(--serif)}
 
+.weakbtn{display:block;width:100%;margin:18px 0 4px;padding:15px 18px;border:none;border-radius:14px;
+  background:var(--burg);color:var(--paper);font-family:var(--sans);font-size:14.5px;font-weight:600;
+  cursor:pointer;transition:.13s;box-shadow:0 10px 24px -18px var(--shadow);text-align:left}
+.weakbtn:hover{background:var(--burg-d)}
+.weakbtn:active{transform:scale(.99)}
+.weakbtn small{display:block;font-weight:400;font-size:11px;opacity:.8;margin-top:3px}
+.weakbtn.empty{background:var(--paper2);color:#7a6a55;box-shadow:none}
+.statline{text-align:center;font-size:11.5px;color:#8a7a63;margin:10px 0 2px}
+
 /* ---------- IN-GAME SHELL ---------- */
 .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
 .back{background:none;border:1px solid var(--line);border-radius:30px;padding:8px 15px;
@@ -193,6 +202,7 @@ footer a{color:var(--burg)}
       <select id="deck"><option>Loading…</option></select>
     </div>
 
+    <div id="weakArea"></div>
     <div id="modeGrid" class="modes"></div>
     <div id="homeMsg"></div>
 
@@ -210,10 +220,12 @@ footer a{color:var(--burg)}
   </div>
 </div>
 
+<script src="srs.js"></script>
 <script>
 /* ============ DATA: read the deck from the flashcard file ============ */
 let DECK=[], DECKS=[], activeDeck="Hepsi", curMode=null, score=0, round=null;
 let qNum=0, misses=[], curMiss=null;
+let store=null, weakOnly=false;
 const ROUND_LEN=10;
 
 const FLASHCARD_FILE="index.html"; // same repo
@@ -241,8 +253,15 @@ function buildDeckList(){
   sel.onchange=()=>{activeDeck=sel.value;};
 }
 
-/* pool for the active deck */
-function pool(){return DECK.filter(c=>activeDeck==="Hepsi"||c.d===activeDeck);}
+/* pool for the active deck — narrowed to weak words when a weak drill is running */
+function isWeakCard(c){return store?HafizaSRS.isWeak(HafizaSRS.getRecord(store,c)):false;}
+function weakPool(){return DECK.filter(isWeakCard);}
+function pool(){
+  const base=DECK.filter(c=>activeDeck==="Hepsi"||c.d===activeDeck);
+  if(!weakOnly)return base;
+  const w=base.filter(isWeakCard);
+  return w.length?w:weakPool(); // fall back across all decks if this deck has no weak words
+}
 /* cards whose example has a *marked* target */
 function clozePool(){return pool().filter(c=>c.ex&&/\*[^*]+\*/.test(c.ex[0]));}
 function notePool(){return pool().filter(c=>c.note);}
@@ -251,6 +270,25 @@ function casePool(){return pool().filter(c=>/\((DAT|ABL|INSTR|LOC|ACC)\)/.test(c
 /* helpers */
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+/* weighted pick that favours leeches, lapsed and overdue cards — so words
+   you keep getting wrong (here or in the flashcards) come up more often */
+function cardWeight(c){
+  const r=HafizaSRS.getRecord(store,c);
+  let w=1;
+  if(r.leech)w+=6;
+  w+=Math.min(r.lapses||0,5)*1.4;
+  if(r.seen&&r.due&&r.due<=Date.now())w+=2;
+  if(!r.seen)w+=0.6; // small nudge so unseen words still surface
+  return w;
+}
+function weightedPick(arr){
+  if(!arr.length)return null;
+  const ws=arr.map(cardWeight);
+  let total=0;for(const w of ws)total+=w;
+  let r=Math.random()*total;
+  for(let i=0;i<arr.length;i++){r-=ws[i];if(r<=0)return arr[i];}
+  return arr[arr.length-1];
+}
 function clean(s){return s.replace(/\*/g,"");}
 function target(ex){const m=ex.match(/\*([^*]+)\*/);return m?m[1]:"";}
 function blanked(ex){return ex.replace(/\*([^*]+)\*/,'<span class="gap" id="gap">_____</span>');}
@@ -297,10 +335,24 @@ function startMode(id){
     flashHomeMsg(`Not enough cards in “${activeDeck==="Hepsi"?"All decks":activeDeck}” for ${m.name}. Try another deck.`);
     return;
   }
+  weakOnly=false;
   curMode=id;score=0;qNum=0;misses=[];
   document.getElementById("home").classList.add("hidden");
   document.getElementById("game").classList.remove("hidden");
   document.getElementById("gTitle").textContent=m.name;
+  updateScore();
+  nextRound();
+}
+function startWeak(){
+  if(weakPool().length<2){
+    flashHomeMsg("No weak words flagged yet — mistakes here or in the flashcards will show up here.");
+    return;
+  }
+  weakOnly=true;
+  curMode="weak";score=0;qNum=0;misses=[];
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  document.getElementById("gTitle").textContent="⚑ Zayıf kelimeler";
   updateScore();
   nextRound();
 }
@@ -314,12 +366,42 @@ function goHome(){
   document.getElementById("game").classList.add("hidden");
   document.getElementById("home").classList.remove("hidden");
   document.getElementById("homeMsg").innerHTML="";
+  weakOnly=false;
+  renderWeakArea();
 }
 function recordMiss(){if(curMiss)misses.push(curMiss);}
+
+/* ---------- WEAK WORDS DRILL + LIFETIME STATS ---------- */
+function renderWeakArea(){
+  const el=document.getElementById("weakArea");
+  if(!el||!store)return;
+  const n=weakPool().length;
+  const s=store.stats;
+  const acc=s.overall.seen>=5?Math.round(100*s.overall.correct/s.overall.seen):null;
+  const weakest=Object.entries(s.byDomain)
+    .filter(([,v])=>v.seen>=5)
+    .map(([d,v])=>[d,v.correct/v.seen])
+    .sort((a,b)=>a[1]-b[1]).slice(0,2);
+  let stat=acc===null?"Play a few rounds to see your stats here.":`Lifetime accuracy ${acc}%`;
+  if(s.streak.count>1)stat+=` · 🔥 ${s.streak.count}-day streak`;
+  if(weakest.length)stat+=` · weakest: ${weakest.map(([d,r])=>`${d} (${Math.round(r*100)}%)`).join(", ")}`;
+  el.innerHTML=`
+    <button class="weakbtn${n?"":" empty"}" id="weakBtn">⚑ Zayıf kelimeler · Weak words drill
+      <small>${n?`${n} word${n!==1?"s":""} keep tripping you up — practice just those`:"nothing flagged yet — nice work"}</small>
+    </button>
+    <div class="statline">${stat}</div>`;
+  document.getElementById("weakBtn").onclick=startWeak;
+}
 
 function nextRound(){
   if(qNum>=ROUND_LEN){showSummary();return;}
   qNum++;updateScore();curMiss=null;
+  if(curMode==="weak"){
+    const opts=["match","listen"];
+    if(clozePool().length>=2)opts.push("blank");
+    ({blank:roundBlank,match:roundMatch,listen:roundListen})[rnd(opts)]();
+    return;
+  }
   const dispatch={blank:roundBlank,match:roundMatch,scramble:roundScramble,case:roundCase,grammar:roundGrammar,listen:roundListen,write:roundWrite};
   dispatch[curMode]();
 }
@@ -349,7 +431,7 @@ function showSummary(){
 /* ---------- MODE 1: FILL THE BLANK ---------- */
 function roundBlank(){
   const cp=clozePool();
-  const card=rnd(cp);
+  const card=weightedPick(cp);
   const ans=target(card.ex[0]);
   curMiss={q:clean(card.ex[0]),a:ans};
   // distractors: other target words, deduped against the answer and each other
@@ -380,6 +462,7 @@ function roundBlank(){
     b.onclick=()=>{
       if(box.dataset.done)return;box.dataset.done="1";
       const gap=document.getElementById("gap");
+      HafizaSRS.recordGameAnswer(store,card,o===ans);
       if(o===ans){
         b.classList.add("correct");score++;updateScore();
         if(gap){gap.textContent=o;gap.classList.add("filled");}
@@ -401,7 +484,7 @@ function roundBlank(){
 /* ---------- MODE 2: MEANING MATCH ---------- */
 function roundMatch(){
   const p=pool();
-  const card=rnd(p);
+  const card=weightedPick(p);
   const tr2en=Math.random()<0.5;
   const q=tr2en?card.tr:card.en;
   const ans=tr2en?card.en:card.tr;
@@ -429,6 +512,7 @@ function roundMatch(){
     const b=document.createElement("button");b.className="choice";b.textContent=o;
     b.onclick=()=>{
       if(box.dataset.done)return;box.dataset.done="1";
+      HafizaSRS.recordGameAnswer(store,card,o===ans);
       if(o===ans){b.classList.add("correct");score++;updateScore();feedback(true);}
       else{b.classList.add("wrong");[...box.children].forEach(c=>{if(c.textContent===ans)c.classList.add("correct");});feedback(false);recordMiss();}
       [...box.children].forEach(c=>{if(!c.classList.contains("correct")&&!c.classList.contains("wrong"))c.classList.add("dim");});
@@ -445,7 +529,7 @@ function roundScramble(){
   const cp=clozePool();
   // prefer sentences of a friendly length
   const cands=cp.filter(c=>{const w=clean(c.ex[0]).split(/\s+/).length;return w>=3&&w<=8;});
-  const card=rnd(cands.length?cands:cp);
+  const card=weightedPick(cands.length?cands:cp);
   const sentence=clean(card.ex[0]).replace(/[.!?]$/,"");
   curMiss={q:card.ex[1]||"—",a:sentence};
   let missFlagged=false;
@@ -484,13 +568,14 @@ function roundScramble(){
     const built=[...asm.children].map(c=>c.textContent).join(" ");
     const fb=document.getElementById("fb");
     if(norm(built)===norm(sentence)){
+      HafizaSRS.recordGameAnswer(store,card,true);
       score++;updateScore();fb.className="fb ok";fb.textContent="Doğru! ✓";
       speak(sentence);
       document.getElementById("ctrl").innerHTML='<button class="btn btn-primary" id="nextBtn">Next ›</button>';
       document.getElementById("nextBtn").onclick=nextRound;
     }else{
       fb.className="fb no";fb.textContent="Not quite — try rearranging.";
-      if(!missFlagged){missFlagged=true;recordMiss();}
+      if(!missFlagged){missFlagged=true;recordMiss();HafizaSRS.recordGameAnswer(store,card,false);}
     }
   };
 }
@@ -505,7 +590,7 @@ const CASES=[
 ];
 function roundCase(){
   const cp=casePool();
-  const card=rnd(cp);
+  const card=weightedPick(cp);
   const k=(card.en.match(/\((DAT|ABL|INSTR|LOC|ACC)\)/)||[])[1];
   const correct=CASES.find(c=>c.k===k);
   const others=shuffle(CASES.filter(c=>c.k!==k)).slice(0,3);
@@ -528,6 +613,7 @@ function roundCase(){
     const b=document.createElement("button");b.className="choice";b.innerHTML=`${o.label} <span style="font-size:13px;color:#8a7a63">· ${o.gloss}</span>`;
     b.onclick=()=>{
       if(box.dataset.done)return;box.dataset.done="1";
+      HafizaSRS.recordGameAnswer(store,card,o.k===correct.k);
       if(o.k===correct.k){b.classList.add("correct");score++;updateScore();feedback(true);}
       else{b.classList.add("wrong");[...box.children].forEach(c=>{if(c.textContent.includes(correct.label))c.classList.add("correct");});feedback(false);recordMiss();}
       [...box.children].forEach(c=>{if(!c.classList.contains("correct")&&!c.classList.contains("wrong"))c.classList.add("dim");});
@@ -544,7 +630,7 @@ function roundCase(){
 /* ---------- MODE 5: GRAMMAR CHECK ---------- */
 function roundGrammar(){
   const np=notePool();
-  const card=rnd(np);
+  const card=weightedPick(np);
   const ans=card.tr; // the rule name
   curMiss={q:clean(card.ex[0]),a:ans};
   const seen=new Set([ans]);
@@ -569,6 +655,7 @@ function roundGrammar(){
     const b=document.createElement("button");b.className="choice";b.style.fontSize="17px";b.textContent=o;
     b.onclick=()=>{
       if(box.dataset.done)return;box.dataset.done="1";
+      HafizaSRS.recordGameAnswer(store,card,o===ans);
       if(o===ans){b.classList.add("correct");score++;updateScore();feedback(true);}
       else{b.classList.add("wrong");[...box.children].forEach(c=>{if(c.textContent===ans)c.classList.add("correct");});feedback(false);recordMiss();}
       [...box.children].forEach(c=>{if(!c.classList.contains("correct")&&!c.classList.contains("wrong"))c.classList.add("dim");});
@@ -581,7 +668,7 @@ function roundGrammar(){
 /* ---------- MODE: LISTEN & PICK ---------- */
 function roundListen(){
   const p=pool();
-  const card=rnd(p);
+  const card=weightedPick(p);
   const ans=card.tr;
   curMiss={q:"🔊 "+(card.en||""),a:ans};
   const seen=new Set([ans]);
@@ -611,6 +698,7 @@ function roundListen(){
     const b=document.createElement("button");b.className="choice";b.textContent=o;
     b.onclick=()=>{
       if(box.dataset.done)return;box.dataset.done="1";
+      HafizaSRS.recordGameAnswer(store,card,o===ans);
       if(o===ans){b.classList.add("correct");score++;updateScore();feedback(true);}
       else{b.classList.add("wrong");[...box.children].forEach(c=>{if(c.textContent===ans)c.classList.add("correct");});feedback(false);recordMiss();}
       [...box.children].forEach(c=>{if(!c.classList.contains("correct")&&!c.classList.contains("wrong"))c.classList.add("dim");});
@@ -625,7 +713,7 @@ function roundListen(){
 /* ---------- MODE 6: WRITE & CHECK (pencil) ---------- */
 function roundWrite(){
   const p=pool();
-  const card=rnd(p);
+  const card=weightedPick(p);
   curMiss={q:card.en,a:card.tr};
   const stage=document.getElementById("stage");
   stage.innerHTML=`
@@ -652,8 +740,8 @@ function roundWrite(){
         <button class="btn btn-no" id="gNo">Missed it</button>
         <button class="btn btn-ok" id="gOk">Got it ✓</button>
       </div>`;
-    document.getElementById("gOk").onclick=()=>{score++;updateScore();nextRound();};
-    document.getElementById("gNo").onclick=()=>{recordMiss();nextRound();};
+    document.getElementById("gOk").onclick=()=>{HafizaSRS.recordGameAnswer(store,card,true);score++;updateScore();nextRound();};
+    document.getElementById("gNo").onclick=()=>{HafizaSRS.recordGameAnswer(store,card,false);recordMiss();nextRound();};
   };
 }
 
@@ -688,8 +776,10 @@ document.getElementById("reloadLink").onclick=()=>location.reload();
     </div>`;
     return;
   }
+  store=HafizaSRS.init(DECK);
   buildDeckList();
   renderHome();
+  renderWeakArea();
 })();
 </script>
 </body>
