@@ -1055,6 +1055,13 @@ document.getElementById("reset").onclick=()=>{
 };
 
 render();
+
+/* ---------- PWA: offline service worker ---------- */
+if("serviceWorker"in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  });
+}
 </script>
 </body>
 </html>

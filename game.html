@@ -781,6 +781,12 @@ document.getElementById("reloadLink").onclick=()=>location.reload();
   renderHome();
   renderWeakArea();
 })();
+
+if("serviceWorker"in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  });
+}
 </script>
 </body>
 </html>
